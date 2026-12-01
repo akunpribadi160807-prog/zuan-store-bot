@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Member - Zuan Store</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* [BLOK 1: TEMA & WARNA] */
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: rgba(255, 255, 255, 0.035);
+            --bg-glass: rgba(15, 23, 42, 0.72);
+            --border-glass: rgba(255, 255, 255, 0.09);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #7f5af0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: radial-gradient(circle at 12% 18%, rgba(127, 90, 240, 0.16) 0%, transparent 45%),
+                              radial-gradient(circle at 88% 80%, rgba(0, 242, 254, 0.12) 0%, transparent 45%);
+            min-height: 100vh;
+        }
+
+        /* [BLOK 2: NAVBAR TRANSPARAN] */
+        nav {
+            position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 1150px; background: var(--bg-glass);
+            backdrop-filter: blur(18px); border: 1px solid var(--border-glass);
+            border-radius: 50px; padding: 14px 28px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+        .logo {
+            font-weight: 800; font-size: 1.3rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none;
+        }
+        .nav-actions { display: flex; gap: 12px; align-items: center; }
+        .btn-order-new {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: #fff; padding: 9px 20px; border-radius: 30px;
+            text-decoration: none; font-weight: 700; font-size: 0.85rem;
+        }
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5; padding: 9px 18px; border-radius: 30px;
+            font-weight: 700; font-size: 0.85rem; cursor: pointer;
+        }
+
+        /* [BLOK 3: KONTEN, TABEL & MODAL QRIS] */
+        .container { max-width: 1150px; margin: 0 auto; padding: 120px 20px 60px; }
+        .welcome-banner { margin-bottom: 30px; }
+        .welcome-banner h1 { font-size: 1.9rem; font-weight: 800; }
+        .welcome-banner h1 span { color: var(--primary); }
+        .welcome-banner p { color: var(--text-muted); font-size: 0.95rem; margin-top: 5px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .glass-card { background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: 22px; padding: 26px; }
+        .stat-label { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+        .stat-value { font-size: 1.85rem; font-weight: 800; margin: 8px 0 4px; color: var(--primary); }
+        .table-wrapper { overflow-x: auto; margin-top: 18px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--border-glass); font-size: 0.92rem; }
+        th { color: var(--text-muted); font-weight: 600; font-size: 0.84rem; text-transform: uppercase; }
+        .badge-status { padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+        .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-active { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .btn-action {
+            background: rgba(0, 242, 254, 0.12); border: 1px solid rgba(0, 242, 254, 0.35);
+            color: var(--primary); padding: 6px 14px; border-radius: 10px;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: #0f172a; border: 1px solid var(--border-glass);
+            border-radius: 24px; padding: 28px; max-width: 420px; width: 100%; text-align: center;
+        }
+        .qris-box {
+            background: #ffffff; padding: 12px; border-radius: 16px;
+            width: 190px; height: 190px; margin: 16px auto;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qris-box img { width: 100%; height: 100%; object-fit: contain; }
+    </style>
+</head>
+<body>
+
+    <!-- [BLOK 4: STRUKTUR HTML DASHBOARD & MODAL] -->
+    <nav>
+        <a href="/" class="logo">ZUAN STORE</a>
+        <div class="nav-actions">
+            <a href="/#katalog" class="btn-order-new">+ Order Layanan</a>
+            <button class="btn-logout" onclick="handleLogout()">Keluar</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-banner">
+            <h1>Halo, <span id="user-name">Memuat...</span> 👋</h1>
+            <p>Semua transaksi dan status layanan Bot Telegram, VPS, dan Panel diproses mandiri secara online di sini.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="glass-card">
+                <div class="stat-label">Total Layanan</div>
+                <div class="stat-value" id="total-orders">0</div>
+                <small style="color: var(--text-muted);">Tercatat di database server</small>
+            </div>
+            <div class="glass-card">
+                <div class="stat-label">Total Transaksi</div>
+                <div class="stat-value" id="total-spent">Rp 0</div>
+                <small style="color: var(--text-muted);">Akumulasi nilai pesanan</small>
+            </div>
+            <div class="glass-card">
+                <div class="stat-label">Akun Terdaftar</div>
+                <div class="stat-value" style="font-size: 1.2rem; color: #fff;" id="user-email">-</div>
+                <small style="color: var(--primary);">Status: Member Aktif</small>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2 style="font-size: 1.25rem; font-weight: 800;">Daftar Pesanan & Layanan Aktif</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Invoice</th>
+                            <th>Produk / Paket</th>
+                            <th>Total Harga</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Detail / Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">Mengambil data dari server...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="pay-modal">
+        <div class="modal-box">
+            <h3 style="font-size: 1.35rem; font-weight: 800;">Pembayaran Online</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">Scan QRIS di bawah ini sesuai nominal tagihan</p>
+            <div class="qris-box">
+                <img id="qris-img" src="https://qrserver.com" alt="QRIS Pembayaran">
+            </div>
+            <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: 14px; text-align: left; font-size: 0.88rem; margin-bottom: 18px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: var(--text-muted);">Invoice:</span>
+                    <strong id="modal-inv">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: var(--text-muted);">Produk:</span>
+                    <strong id="modal-prod">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-glass); padding-top: 6px;">
+                    <span style="color: var(--text-muted);">Total Tagihan:</span>
+                    <strong id="modal-price" style="color: var(--primary); font-size: 1.05rem;">Rp 0</strong>
+                </div>
+            </div>
+            <button class="btn-action" style="width: 100%; padding: 12px; font-size: 0.92rem;" onclick="closePayModal()">Tutup Jendela</button>
+        </div>
+    </div>
+
+    <!-- [BLOK 5: JAVASCRIPT API REAL-TIME] -->
+    <script>
+        async function loadDashboardData() {
+            try {
+                const res = await fetch('/api/me');
+                if (res.status === 401) { window.location.href = '/login.html'; return; }
+                const data = await res.json();
+                if (!data.loggedIn) { window.location.href = '/login.html'; return; }
+
+                document.getElementById('user-name').innerText = data.user.name;
+                document.getElementById('user-email').innerText = data.user.email;
+                const orders = data.orders;
+document.getElementById('total-orders').innerText = orders.length;
+const totalNominal = orders.reduce((acc, item) => acc + item.price, 0);
+document.getElementById('total-spent').innerText = 'Rp ' + totalNominal.toLocaleString('id-ID');
+const tbody = document.getElementById('orders-table-body');
+if (orders.length === 0) {
+tbody.innerHTML = <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">Belum ada pesanan aktif. Klik tombol <strong>+ Order Layanan</strong> di atas untuk mulai memesan.</td></tr>;
+return;
+}
+tbody.innerHTML = orders.map(order => {
+const isPaid = order.status.toLowerCase().includes('aktif') || order.status.toLowerCase().includes('lunas');
+const badgeClass = isPaid ? 'status-active' : 'status-pending';
+const actionBtn = isPaid
+? <span style="color: var(--success); font-weight: 700; font-size: 0.85rem;">✓ Layanan Aktif</span>
+: <button class="btn-action" onclick="openPayModal('${order.order_code}', '${order.package_name}', ${order.price})">Bayar Sekarang</button>;
+return `
+${order.order_code}
+${order.package_name}Rp ${order.price.toLocaleString('id-ID')}${new Date(order.created_at).toLocaleDateString('id-ID')}${order.status}${actionBtn}`;
+}).join('');
+} catch (err) {
+console.error('Gagal memuat dashboard:', err);
+}
+}
+function openPayModal(inv, prod, price) {
+document.getElementById('modal-inv').innerText = inv;
+document.getElementById('modal-prod').innerText = prod;
+document.getElementById('modal-price').innerText = 'Rp ' + price.toLocaleString('id-ID');
+document.getElementById('pay-modal').classList.add('open');
+}
+function closePayModal() {
+document.getElementById('pay-modal').classList.remove('open');
+}
+async function handleLogout() {
+await fetch('/api/logout', { method: 'POST' });
+window.location.href = '/login.html';
+}
+loadDashboardData();

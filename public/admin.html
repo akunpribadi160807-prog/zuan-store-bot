@@ -5,8 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Zuan Store</title>
     <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- [BLOK 1: TELEGRAM WEBAPP SDK & CONFIG VPS] -->
+    <script src="https://telegram.org"></script>
+    <script src="./config.js"></script>
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+            tg.setHeaderColor('#070b14');
+            tg.setBackgroundColor('#070b14');
+        }
+    </script>
+    <!-- === [AKHIR BLOK 1] === -->
+
     <style>
-        /* [BLOK 1: TEMA & WARNA] */
+        /* [BLOK 2: TEMA & WARNA] */
         :root {
             --bg-dark: #070b14;
             --bg-card: rgba(255, 255, 255, 0.035);
@@ -22,16 +37,16 @@
         body {
             background-color: var(--bg-dark); color: var(--text-main);
             background-image: radial-gradient(circle at 20% 20%, rgba(127, 90, 240, 0.16) 0%, transparent 45%);
-            min-height: 100vh; padding: 30px 20px;
+            min-height: 100vh; padding: 25px 16px;
         }
 
-        /* [BLOK 2: KOMPONEN KARTU, FORM & TABEL] */
+        /* [BLOK 3: KOMPONEN KARTU, FORM & TABEL] */
         .container { max-width: 1150px; margin: 0 auto; }
         .glass-card {
             background: var(--bg-card); backdrop-filter: blur(16px);
-            border: 1px solid var(--border-glass); border-radius: 22px; padding: 26px; margin-bottom: 24px;
+            border: 1px solid var(--border-glass); border-radius: 22px; padding: 24px; margin-bottom: 20px;
         }
-        .login-box { max-width: 400px; margin: 100px auto; text-align: center; }
+        .login-box { max-width: 400px; margin: 80px auto; text-align: center; }
         .input-key {
             width: 100%; padding: 13px 16px; margin: 16px 0; border-radius: 12px;
             background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass);
@@ -39,38 +54,37 @@
         }
         .btn-primary {
             background: linear-gradient(135deg, #4facfe, var(--accent)); color: #fff;
-            border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer;
+            border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; cursor: pointer;
         }
         .btn-approve {
             background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
-            color: var(--success); padding: 6px 14px; border-radius: 10px;
-            font-weight: 700; font-size: 0.82rem; cursor: pointer;
+            color: var(--success); padding: 6px 12px; border-radius: 10px;
+            font-weight: 700; font-size: 0.8rem; cursor: pointer;
         }
-        .btn-approve:hover { background: var(--success); color: #070b14; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--border-glass); font-size: 0.9rem; }
-        th { color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; }
-        .badge { padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--border-glass); font-size: 0.88rem; }
+        th { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
         .pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
         .active { background: rgba(16, 185, 129, 0.15); color: var(--success); }
     </style>
 </head>
 <body>
 
-    <!-- [BLOK 3: FORM KUNCI AKSES ADMIN] -->
+    <!-- [BLOK 4: FORM KUNCI AKSES ADMIN] -->
     <div id="admin-auth" class="glass-card login-box">
         <h2 style="font-weight: 800; color: var(--primary);">Admin Control Panel</h2>
-        <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 6px;">Masukkan Kunci Rahasia Admin untuk mengelola pesanan</p>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 6px;">Masukkan Kunci Rahasia Admin untuk kelola pesanan</p>
         <input type="password" id="admin-key-input" class="input-key" placeholder="Masukkan Admin Key...">
         <button class="btn-primary" style="width: 100%;" onclick="loadAdminOrders()">Buka Panel Admin</button>
     </div>
 
-    <!-- [BLOK 4: DASHBOARD PESANAN ADMIN] -->
+    <!-- [BLOK 5: DASHBOARD PESANAN ADMIN] -->
     <div id="admin-panel" class="container" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
             <div>
-                <h1 style="font-size: 1.8rem; font-weight: 800;">Panel Owner - Zuan Store</h1>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Kelola dan verifikasi seluruh pesanan member secara real-time</p>
+                <h1 style="font-size: 1.6rem; font-weight: 800;">Panel Owner - Zuan Store</h1>
+                <p style="color: var(--text-muted); font-size: 0.88rem;">Verifikasi pembayaran dan aktifkan pesanan member</p>
             </div>
             <button class="btn-primary" onclick="loadAdminOrders()">↻ Refresh Data</button>
         </div>
@@ -92,7 +106,7 @@
         </div>
     </div>
 
-    <!-- [BLOK 5: JAVASCRIPT API ADMIN] -->
+    <!-- [BLOK 6: JAVASCRIPT API ADMIN VIA CONFIG.JS] -->
     <script>
         let savedAdminKey = '';
 
@@ -101,11 +115,7 @@
             if (inputKey) savedAdminKey = inputKey;
 
             try {
-                const res = await fetch('/api/admin/orders', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ adminKey: savedAdminKey })
-                });
+                const res = await apiRequest('/api/admin/orders', 'POST', { adminKey: savedAdminKey });
                 const data = await res.json();
 
                 if (!data.success) {
@@ -133,28 +143,23 @@
                             <td><span class="badge ${isDone ? 'active' : 'pending'}">${o.status}</span></td>
                             <td>
                                 ${isDone 
-                                    ? '<span style="color: var(--success); font-size: 0.85rem;">✓ Terverifikasi</span>' 
+                                    ? '<span style="color: var(--success); font-size: 0.82rem;">✓ Terverifikasi</span>' 
                                     : `<button class="btn-approve" onclick="approveOrder(${o.id})">Setujui & Aktifkan</button>`}
                             </td>
                         </tr>
                     `;
                 }).join('');
             } catch (err) {
-                alert('Gagal terhubung ke server');
+                alert('Gagal terhubung ke server VPS.');
             }
         }
 
         async function approveOrder(orderId) {
             if (!confirm('Setujui pembayaran dan aktifkan layanan ini?')) return;
-            const res = await fetch('/api/admin/approve', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ adminKey: savedAdminKey, orderId })
-            });
+            const res = await apiRequest('/api/admin/approve', 'POST', { adminKey: savedAdminKey, orderId });
             const data = await res.json();
             if (data.success) loadAdminOrders();
         }
     </script>
 </body>
 </html>
-  

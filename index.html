@@ -204,6 +204,186 @@ input,select{width:100%;background:#fff;border:1px solid #d1d5db;color:#111827;p
 .modal.open{display:flex}
 .modal-box{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:14px;width:100%;max-width:420px;text-align:center}
 .modal-box img{width:100%;border:1px solid #e5e7eb;border-radius:12px;margin:10px 0}
+/* ============================================================
+   EFEK POUR - SEMUA TOMBOL JADI CAIRAN NAIK (NOMER 2)
+============================================================ */
+button, .btn, .buy, .pilih-btn, .rakit-btn, .lanjut-btn,
+.checkout-order-btn, .keranjang-btn, .cs-btn, .nav-item,
+.cat-big, .pay-btn, .lokasi-btn, .os-btn, .stat-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  transition: transform .2s ease, border-color .2s ease !important;
+}
+
+/* Cairannya - awalnya ngumpet di bawah */
+button::before, .btn::before, .buy::before, .pilih-btn::before,
+.rakit-btn::before, .lanjut-btn::before,
+.checkout-order-btn::before, .keranjang-btn::before,
+.cs-btn::before, .cat-big::before, .pay-btn::before,
+.lokasi-btn::before, .os-btn::before, .stat-btn::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -100%;
+  height: 120%;
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  border-radius: 45% 55% 0 0 / 30px 30px 0 0;
+  transform: translateY(10%) rotate(-2deg);
+  transition: bottom .45s cubic-bezier(.2,.8,.2,1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Tombol gelap -> cairannya biru terang, tombol terang -> cairannya biru gelap biar keliatan */
+.checkout-order-btn::before, .cs-btn::before, .cat-big::before {
+  background: linear-gradient(180deg, #60a5fa, #1d4ed8);
+}
+
+/* PAS DITEKAN / DI-HOVER - CAIRAN NAIK */
+button:active::before, .btn:active::before, .buy:active::before,
+.pilih-btn:active::before, .rakit-btn:active::before,
+.lanjut-btn:active::before, .checkout-order-btn:active::before,
+.keranjang-btn:active::before, .cs-btn:active::before,
+.cat-big:active::before, .pay-btn:active::before,
+.lokasi-btn:active::before, .os-btn:active::before,
+.stat-btn:active::before,
+button:hover::before, .btn:hover::before {
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+}
+
+/* Tombolnya dikit membesar kaya di video */
+button:active, .btn:active, .buy:active, .pilih-btn:active,
+.rakit-btn:active, .lanjut-btn:active,
+.checkout-order-btn:active, .keranjang-btn:active {
+  transform: scale(1.02);
+}
+
+/* Biar teksnya tetep keliatan pas cairan naik */
+button:active, .pay-btn:active, .lokasi-btn:active {
+  color: #fff !important;
+}
+button:active small, button:active span {
+  color: #dbeafe !important;
+   }
+/* ============================================================
+   GLASSY DASHBOARD V24 - ZUAN STORE
+   Persis kaya di foto: Kaca + Glow Biru + Kartu Merah
+============================================================ */
+.glass-wrap{
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #fdf2f8 100%);
+  border-radius: 20px;
+  padding: 14px;
+  margin: 12px;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 10px 30px rgba(59,130,246,.12);
+}
+.glass-top{
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 4px 4px 12px;
+}
+.glass-top b{ font-size:17px; color:#111827; line-height:1.2; }
+.glass-top p{ font-size:11px; color:#6b7280; margin-top:3px; }
+.glass-top .pill{
+  background:#111827; color:#fff; font-size:11px; font-weight:700;
+  padding:7px 11px; border-radius:999px; white-space:nowrap;
+}
+.glass-hero{
+  background: linear-gradient(135deg, #fb7185, #f97316 55%, #ef4444);
+  border-radius: 18px; padding: 16px; color:#fff;
+  display:flex; gap:12px; align-items:center;
+  box-shadow: 0 12px 28px rgba(239,68,68,.35);
+  position:relative; overflow:hidden;
+}
+.glass-hero::after{
+  content:""; position:absolute; width:140px; height:140px;
+  background: rgba(255,255,255,.18); border-radius:50%;
+  right:-30px; top:-40px;
+}
+.glass-hero h3{ font-size:16px; line-height:1.3; font-weight:800; }
+.glass-hero h3 i{ font-family:serif; font-weight:400; }
+.glass-hero p{ font-size:11px; color:#ffe4e6; margin-top:6px; line-height:1.5; }
+.glass-ring{
+  width:68px; height:68px; min-width:68px; border-radius:50%;
+  background: conic-gradient(#fff 0 68%, rgba(255,255,255,.3) 68% 100%);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+}
+.glass-ring::before{
+  content:""; position:absolute; inset:8px; background:#ef4444; border-radius:50%;
+}
+.glass-ring b{ position:relative; z-index:1; font-size:15px; }
+.glass-hero-btns{ display:flex; gap:8px; margin-top:12px; }
+.glass-hero-btns button{
+  background:#fff !important; color:#111 !important; border:none !important;
+  border-radius:999px !important; padding:8px 12px !important;
+  font-size:11px !important; font-weight:700 !important;
+}
+.glass-grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px; }
+.glass-card{
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 16px; padding: 13px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+.glass-card small{ font-size:11px; color:#6b7280; font-weight:600; }
+.glass-card b{ font-size:17px; display:block; margin-top:4px; color:#111827; }
+.glass-card span{ font-size:11px; color:#16a34a; font-weight:700; }
+.glass-cal{
+  background:#fff; border-radius:16px; padding:13px;
+  border:1px solid #f3f4f6; box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+.glass-cal b{ font-size:22px; color:#ef4444; }
+.glass-cal p{ font-size:11px; color:#6b7280; margin-top:2px; line-height:1.5; }
+/* ===== 1. SIDEBAR KIRI KAYA DI VIDEO ===== */
+body{ padding-left:72px !important; }
+.bottom-nav{
+  position:fixed !important; left:10px !important; top:50% !important;
+  transform:translateY(-50%) !important; bottom:auto !important; right:auto !important;
+  width:60px !important; height:auto !important; display:flex !important;
+  flex-direction:column !important; gap:6px !important; padding:10px 8px !important;
+  background:rgba(255,255,255,.88) !important; backdrop-filter:blur(12px) !important;
+  border:1px solid #e5e7eb !important; border-radius:20px !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.12) !important; z-index:999 !important;
+  overflow:hidden !important; transition:width .25s ease !important;
+}
+.bottom-nav:hover{ width:190px !important; }
+.bottom-nav .nav-item{
+  display:flex !important; align-items:center !important; gap:10px !important;
+  width:100% !important; padding:10px 12px !important; border-radius:12px !important;
+  white-space:nowrap !important; color:#6b7280 !important; font-size:13px !important;
+  font-weight:600 !important; background:transparent !important; border:none !important;
+  cursor:pointer !important; justify-content:flex-start !important;
+}
+.bottom-nav .nav-item .nav-ico{ font-size:18px !important; min-width:22px !important; text-align:center !important; }
+.bottom-nav .nav-item .nav-label{ opacity:0 !important; transition:.2s !important; }
+.bottom-nav:hover .nav-item .nav-label{ opacity:1 !important; }
+.bottom-nav .nav-item.active{ background:#111827 !important; color:#fff !important; }
+.bottom-nav .nav-item.active .nav-label{ opacity:1 !important; }
+@media (max-width:480px){ body{ padding-left:68px !important; } .bottom-nav{ left:8px !important; } }
+
+/* ===== 2. THANKS TO - 3 KARTU KAYA DI VIDEO ===== */
+.thanks-page{ padding:10px 4px 80px; }
+.thanks-head{ text-align:center; margin:6px 0 14px; }
+.thanks-head h2{ font-size:20px; font-weight:800; }
+.thanks-head p{ font-size:12px; color:#6b7280; }
+.thanks-grid{ display:flex; flex-direction:column; gap:16px; max-width:360px; margin:0 auto; }
+.thanks-card{ background:#fff; border:1px solid #e5e7eb; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.thanks-img-wrap{ overflow:hidden; height:300px; position:relative; }
+.thanks-img-wrap img{ width:100%; height:100%; object-fit:cover; transition:.5s ease; }
+.thanks-card:hover .thanks-img-wrap img{ transform:scale(1.08); }
+.thanks-badge{ position:absolute; top:10px; left:10px; background:rgba(0,0,0,.6); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; border-radius:20px; backdrop-filter:blur(6px); }
+.thanks-body{ padding:16px; }
+.thanks-body small{ color:#dc2626; font-weight:700; font-size:11px; letter-spacing:.5px; }
+.thanks-body h3{ font-size:17px; font-weight:800; margin-top:2px; }
+.thanks-body p{ font-size:13px; line-height:1.6; color:#374151; margin-top:8px; }
+.thanks-btns{ display:flex; gap:8px; margin-top:12px; }
+.thanks-btns button{ flex:1; padding:10px; border-radius:12px; border:none; font-weight:700; font-size:12px; cursor:pointer; }
+.btn-ganti{ background:#111827; color:#fff; }
+.btn-wa{ background:#25D366; color:#fff; }
 </style>
 </head>
 <body>
@@ -247,16 +427,39 @@ input,select{width:100%;background:#fff;border:1px solid #d1d5db;color:#111827;p
     <div class="admin-btns"><button onclick="go('toko')">Edit Harga / Produk</button><button onclick="tambahProduk()">Tambah Produk</button></div>
     <div id="admin-approve-notif" style="margin-top:12px;background:#fff;color:#111827;border-radius:10px;padding:10px;font-weight:700;font-size:13px;display:none;cursor:pointer" onclick="go('riwayat')">Ada order baru butuh approve — Klik untuk cek</div>
   </div>
-  <div class="card3d">
-    <div class="dash-title"><h3>Dashboard Member</h3><span class="live"><span class="live-dot"></span>LIVE</span></div>
-    <p style="font-size:12px;color:#6b7280;margin-top:4px" id="dash-update">Update: baru saja</p>
-    <div class="dash-grid"><div class="dash-box"><p>Dompet Masuk</p><b class="green" id="dash-masuk">Rp 0</b></div><div class="dash-box"><p>Dompet Keluar</p><b class="red" id="dash-keluar">Rp 0</b></div><div class="dash-box"><p>Total Order</p><b id="dash-order">0 Order</b></div><div class="dash-box"><p>Total Belanja</p><b id="dash-total">Rp 0</b></div></div>
-    <p style="font-size:12px;margin-top:12px;font-weight:700">Progress ke SILVER • <span id="prog-text">0 / 5 order</span></p>
-    <div class="prog"><div class="prog-fill" id="prog-fill"></div></div>
-    <div class="chart" id="live-chart"><div class="bar" style="height:14px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:34px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:42px"></div><div class="bar" style="height:28px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:24px"></div><div class="bar" style="height:46px"></div></div>
-    <p style="font-size:11px;color:#9ca3af;text-align:center;margin-top:6px">Grafik order 10 hari terakhir • Live</p>
-    <div class="live-feed"><b>Aktivitas Live — Toko</b><div id="live-feed-list"><div class="live-feed-item"><span class="dot"></span><span>Baru saja • Ada yang melihat Panel 1GB</span></div><div class="live-feed-item"><span class="dot" style="background:#f59e0b"></span><span>2 menit lalu • Order VPS 4GB berhasil</span></div><div class="live-feed-item"><span class="dot" style="background:#1d4ed8"></span><span>5 menit lalu • Ada yang top up saldo</span></div></div></div>
-    <div class="ref-box"><b>Kode Referral Anda — Ajak Teman = +50 Poin</b><p>Teman Anda order pakai kode ini, Anda dapat +50 Poin.</p><div class="ref-code" id="ref-code">ZUAN-XXXX</div><div class="ref-btns"><button onclick="salinRef()">Salin Kode</button><button onclick="bagikanToko()">Bagikan +20 Poin</button></div></div>
+  <div class="glass-wrap">
+  <div class="glass-top">
+    <div><b>Good afternoon, <span id="glass-name">zuan</span></b><p id="dash-update">Update: baru saja • LIVE</p></div>
+    <div class="pill">+ Invite Member</div>
+  </div>
+  <div class="glass-hero">
+    <div style="flex:1; position:relative; z-index:1;">
+      <h3>Your store is on a <i>roll</i> this week</h3>
+      <p><span id="prog-text">0 / 5 order</span> • Makin sering order, makin naik level ke SILVER</p>
+      <div class="glass-hero-btns">
+        <button onclick="go('toko')">View Order →</button>
+        <button onclick="bagikanToko()">+ Bagikan Toko</button>
+      </div>
+    </div>
+    <div class="glass-ring"><b>68%</b></div>
+  </div>
+  <div class="glass-grid2">
+    <div class="glass-card"><small>💰 Dompet Masuk</small><b id="dash-masuk">Rp 0</b><span>▲ Live</span></div>
+    <div class="glass-card"><small>💸 Dompet Keluar</small><b id="dash-keluar">Rp 0</b><span style="color:#dc2626">▼ Live</span></div>
+    <div class="glass-card"><small>📦 Total Order</small><b id="dash-order">0 Order</b><span id="order-bulan-text">0 Order</span></div>
+    <div class="glass-card"><small>👑 Total Belanja</small><b id="dash-total">Rp 0</b><span>Member Setia</span></div>
+  </div>
+  <div class="glass-grid2">
+    <div class="glass-card"><small>⭐ Poin Kamu</small><b id="stat-point">0</b><span>+50 = Ajak Teman</span></div>
+    <div class="glass-cal"><b id="cal-tgl">01</b><p id="cal-hari">Hari ini<br>Admin Fast Respon</p></div>
+  </div>
+  <div style="margin-top:12px; background:rgba(255,255,255,.8); border-radius:14px; padding:12px;">
+    <p style="font-size:12px; font-weight:700;">Progress ke SILVER</p>
+    <div class="prog" style="margin-top:8px;"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="chart" id="live-chart" style="margin-top:12px;"><div class="bar" style="height:14px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:34px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:42px"></div><div class="bar" style="height:28px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:24px"></div><div class="bar" style="height:46px"></div></div>
+    <div class="live-feed" style="margin-top:10px;"><b>Aktivitas Live — Toko</b><div id="live-feed-list"></div></div>
+    <div class="ref-box" style="margin-top:10px;"><b>Kode Referral Anda — Ajak Teman = +50 Poin</b><p>Teman Anda order pakai kode ini, Anda dapat +50 Poin.</p><div class="ref-code" id="ref-code">ZUAN-XXXX</div><div class="ref-btns"><button onclick="salinRef()">Salin Kode</button><button onclick="bagikanToko()">Bagikan +20 Poin</button></div></div>
+  </div>
   </div>
   <div class="livechat" onclick="hubungiAdmin()"><h3>Live Chat</h3><p>Admin fast respon, klik untuk chat →</p></div>
   <div class="promo" onclick="go('toko')"><span class="promo-tag">Promo Hari Ini</span><h2>Top Up Saldo Instan + Bonus Poin</h2><p>Top up via QRIS, saldo masuk otomatis, dapat +10 Poin per top up.</p></div>
@@ -291,20 +494,62 @@ input,select{width:100%;background:#fff;border:1px solid #d1d5db;color:#111827;p
       <div id="payment-box" style="display:none"></div>
     </div>
   </div>
-  <input id="search" placeholder="Cari panel 1GB, VPS 2GB..." oninput="renderProducts()" style="margin-top:12px">
+  <input id="search" placeholder="Klik Disini..." oninput="renderProducts()" style="margin-top:12px">
 </div>
 <div class="sec" id="checkout" style="display:none"><h3>Checkout — Data Anda</h3><div class="box"><b id="ck-nama">-</b><br><small id="ck-desc"></small><br><b id="ck-harga"></b><br><br><input id="ck-username" placeholder="Username Panel *Wajib"><input id="ck-tele" placeholder="Username Telegram (@username) *Wajib"><input id="ck-catatan" placeholder="Catatan: Request tambahan"><select id="ck-bayar"><option>QRIS</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>SALDO APP</option></select><button class="btn" onclick="buatOrder()">Buat Pesanan →</button></div></div>
 <div class="sec" id="bayar-box" style="display:none"><h3>Bayar / Isi Saldo</h3><div class="box" style="text-align:center"><b id="bayar-title">Scan QRIS</b><p id="bayar-total">Total: -</p><div style="background:#f3f4f6;height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:32px">📷</div><br><button class="btn" onclick="sudahTopup()">Saya Sudah Bayar / Topup +10 Poin</button></div><br><button class="btn" onclick="kirimBukti()">Saya Sudah Bayar Order</button></div></div></div>
 <div id="page-riwayat" class="page"><div class="sec"><h3>Riwayat / Keranjang Order</h3><p style="font-size:12px;color:#6b7280;margin-bottom:10px" id="riwayat-sub">Order yang masih PENDING tersimpan di sini. Klik Lanjut Bayar untuk selesaikan pembayaran.</p><div id="riwayat-list"></div><div class="empty" id="riwayat-empty">Belum ada order — Yuk order dulu!</div><button class="step-back" style="margin-top:14px" onclick="go('home')">‹ Kembali ke Home</button></div></div>
 <div id="page-member" class="page"><div class="sec"><h3>Member</h3><div class="box" style="text-align:center"><div style="font-size:32px">👤</div><h3 style="margin:8px 0">Member Area</h3><p>Total Poin: <b id="stat-point2">0</b> • Saldo: <b id="stat-saldo2">Rp 0</b></p><br><button class="btn" onclick="klikSaldo()">Isi Saldo</button><br><br><button class="btn" onclick="bagikanToko()" style="background:#fff">Bagikan Toko +20 Poin</button></div></div></div>
 <div id="page-lainnya" class="page"><div class="sec"><h3>Lainnya</h3><div class="box" onclick="hubungiAdmin()">Hubungi Admin ›</div><div class="box">Cara Order Panel / VPS ›</div><div class="box">Garansi: Panel error diganti 1x24 jam.</div></div></div>
-<div class="bottom">
-  <div class="nav-item active" onclick="go('home',this)"><div>🏠</div>Home</div>
-  <div class="nav-item" onclick="go('toko',this)"><div>🛒</div>Toko</div>
-  <div class="nav-item" onclick="go('toko',this)"><div>📄</div>API</div>
-  <div class="nav-item" onclick="go('member',this)"><div>💸</div>Tarik</div>
-  <div class="nav-item" onclick="go('member',this)"><div>👤</div>Profil</div>
-  <div class="nav-item" onclick="go('lainnya',this)"><div>🤖</div>Ubot</div>
+<!-- HALAMAN THANKS TO - 3 KARTU -->
+<div class="page" id="page-thanks" style="display:none">
+  <div class="thanks-page">
+    <div class="thanks-head"><h2>❤️ Thanks To</h2><p>Untuk semua yang udah berjuang bareng ZUAN STORE</p></div>
+    <div class="thanks-grid">
+
+      <!-- KARTU 1 - OWNER -->
+      <div class="thanks-card">
+        <div class="thanks-img-wrap"><span class="thanks-badge">👑 OWNER UTAMA</span><img id="thanks-photo-1" src="owner.jpg" alt="Owner"></div>
+        <div class="thanks-body">
+          <small>✦ FOUNDER & OWNER UTAMA</small><h3>Zuan - Owner ZUAN STORE</h3>
+          <p>Terima kasih dari hati yang paling dalam. 🙏<br><br>Toko ini dulu bukan apa-apa. Gak ada yang kenal, gak ada yang percaya. Tapi kalian yang pertama datang, pertama order, pertama bilang <b>"Gass bang, tokonya bagus!"</b><br><br>Kalian bukan cuma pembeli. Kalian yang ikut ngebangun toko ini bata demi bata, sampe hari ini akhirnya rame pembeli, rame orderan, rame yang percaya.<br><br><b>Terima kasih sudah jadi bagian dari cerita ini. Toko ini milik kita bersama. ❤️</b></p>
+          <div class="thanks-btns"><button class="btn-ganti" onclick="document.getElementById('thanks-file-1').click()">📸 Ganti Foto</button><button class="btn-wa" onclick="bagikanToko()">Bagikan</button></div>
+          <input type="file" id="thanks-file-1" accept="image/*" style="display:none" onchange="gantiFotoThanks(event,1)">
+        </div>
+      </div>
+
+      <!-- KARTU 2 - ADMIN -->
+      <div class="thanks-card">
+        <div class="thanks-img-wrap"><span class="thanks-badge">⚡ ADMIN & TIM</span><img id="thanks-photo-2" src="admin.jpg" alt="Admin"></div>
+        <div class="thanks-body">
+          <small>✦ TIM DI BALIK LAYAR</small><h3>Admin ZUAN STORE</h3>
+          <p>Terima kasih buat tim yang gak pernah tidur. 🌙<br><br>Yang balesin chat satu-satu, yang ngecek orderan malem-malem, yang sabar ngadepin komplain, yang tetep senyum walau lagi capek.<br><br>Tanpa kalian, toko ini cuma nama doang. Kalian yang bikin toko ini hidup, yang bikin pembeli ngerasa dilayanin kaya keluarga.<br><br><b>Kalian pahlawan yang gak keliatan, tapi jasanya keliatan banget. Terima kasih ya! ❤️</b></p>
+          <div class="thanks-btns"><button class="btn-ganti" onclick="document.getElementById('thanks-file-2').click()">📸 Ganti Foto</button><button class="btn-wa" onclick="bagikanToko()">Bagikan</button></div>
+          <input type="file" id="thanks-file-2" accept="image/*" style="display:none" onchange="gantiFotoThanks(event,2)">
+        </div>
+      </div>
+
+      <!-- KARTU 3 - MEMBER -->
+      <div class="thanks-card">
+        <div class="thanks-img-wrap"><span class="thanks-badge">💎 MEMBER PERTAMA</span><img id="thanks-photo-3" src="member.jpg" alt="Member"></div>
+        <div class="thanks-body">
+          <small>✦ MEMBER SETIA PERTAMA</small><h3>Member Setia Pertama</h3>
+          <p>Terima kasih buat kalian yang udah setia dari awal. 🥹<br><br>Waktu toko ini masih sepi, kalian yang dateng. Waktu belum ada yang percaya, kalian yang percaya duluan. Order pertama kalian itu bukan cuma orderan, itu bukti kalo mimpi ini bisa jalan.<br><br>Kalian yang share ke temen-temen, yang ngajak yang lain order, yang bikin toko ini akhirnya rame kaya sekarang.<br><br><b>Dari sepi jadi rame, itu karena kalian. Terima kasih udah setia dari hari pertama! ❤️</b></p>
+          <div class="thanks-btns"><button class="btn-ganti" onclick="document.getElementById('thanks-file-3').click()">📸 Ganti Foto</button><button class="btn-wa" onclick="bagikanToko()">Bagikan</button></div>
+          <input type="file" id="thanks-file-3" accept="image/*" style="display:none" onchange="gantiFotoThanks(event,3)">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="go('home',this)"><span class="nav-ico">🏠</span><span class="nav-label">HOME</span></button>
+  <button class="nav-item" onclick="go('toko',this)"><span class="nav-ico">🛒</span><span class="nav-label">TOKO ORDER</span></button>
+  <button class="nav-item" onclick="go('riwayat',this)"><span class="nav-ico">📦</span><span class="nav-label">RIWAYAT</span></button>
+  <button class="nav-item" onclick="go('profil',this)"><span class="nav-ico">👤</span><span class="nav-label">PROFIL</span></button>
+  <button class="nav-item" onclick="go('lainnya',this)"><span class="nav-ico">⋯</span><span class="nav-label">Lainnya</span></button>
+  <button class="nav-item" onclick="go('thanks',this)"><span class="nav-ico">❤️</span><span class="nav-label">THANKS TO</span></button>
 </div>
 <div class="modal" id="bukti-modal" onclick="this.classList.remove('open')"><div class="modal-box" onclick="event.stopPropagation()"><b id="modal-title">Bukti Pembayaran</b><img id="modal-img" src=""><p id="modal-desc" style="font-size:12px;color:#6b7280"></p><button class="btn" onclick="document.getElementById('bukti-modal').classList.remove('open')">Tutup</button></div></div>
 <script>
@@ -444,6 +689,61 @@ renderProducts();renderRiwayat();updateHome();
 setInterval(()=>{ animateChart(); document.getElementById('dash-update').innerText='Update: '+new Date().toLocaleTimeString('id-ID')+' • LIVE'; }, 2000);
 setInterval(pushFeed, 5000);
 setInterval(updateHome, 5000);
+// THANKS TO - AUTO SYNC DARI LOGIN
+function loadThanksPhotos(){
+  // 1. Cek dulu ada foto manual apa ngga
+  for(var i=1;i<=3;i++){
+    var saved = localStorage.getItem('zuan_thanks_photo_'+i);
+    if(saved){ document.getElementById('thanks-photo-'+i).src = saved; }
+  }
+  // 2. Abis itu sync dari yang login terakhir
+  syncThanksFromLogin();
+}
+
+function syncThanksFromLogin(){
+  // Coba baca data user yang login dari localStorage
+  // (Gue cek 3 nama yang paling sering dipake)
+  var userStr = localStorage.getItem('zuan_user') || localStorage.getItem('user') || localStorage.getItem('currentUser');
+  if(!userStr) return;
+  try{ var u = JSON.parse(userStr); } catch(e){ return; }
+
+  // PP-nya bisa di field photo / avatar / pp / foto
+  var pp = u.photo || u.avatar || u.pp || u.foto || u.profilePic || u.image;
+  var role = (u.role || u.level || u.tipe || '').toLowerCase();
+  if(!pp) return;
+
+  // Kalo yang login ADMIN -> masuk Kartu 2
+  if(role.includes('admin') || role.includes('tim') || role.includes('staff')){
+    document.getElementById('thanks-photo-2').src = pp;
+    localStorage.setItem('zuan_thanks_photo_2', pp);
+    localStorage.setItem('zuan_last_admin_name', u.name || u.nama || 'Admin');
+  }
+  // Kalo yang login MEMBER -> masuk Kartu 3
+  else if(role.includes('member') || role.includes('user') || role.includes('pelanggan')){
+    document.getElementById('thanks-photo-3').src = pp;
+    localStorage.setItem('zuan_thanks_photo_3', pp);
+    localStorage.setItem('zuan_last_member_name', u.name || u.nama || 'Member');
+  }
+  // Kalo yang login OWNER -> masuk Kartu 1
+  else if(role.includes('owner') || role.includes('founder')){
+    document.getElementById('thanks-photo-1').src = pp;
+    localStorage.setItem('zuan_thanks_photo_1', pp);
+  }
+}
+
+// Ganti foto manual tetep bisa
+function gantiFotoThanks(e, no){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    document.getElementById('thanks-photo-'+no).src = ev.target.result;
+    localStorage.setItem('zuan_thanks_photo_'+no, ev.target.result);
+    alert('Foto Kartu '+no+' berhasil diganti & tersimpan permanen!');
+  };
+  reader.readAsDataURL(file);
+}
+loadThanksPhotos();
 </script>
 </body>
 </html>

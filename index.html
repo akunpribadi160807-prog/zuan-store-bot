@@ -3,313 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZUAN STORE</title>
+<title>ZUAN STORE — Panel & VPS</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 /* ============================================================
-   0. SETTING DASAR - JANGAN DIUBAH KALO GAK NGERTI
-   Warna dasar, font, body
+   0. SETTING DASAR - VERSI SERIUS
+   Putih, Abu, Navy. No kartun, no border tebel, no shadow 3D
 ============================================================ */
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0f0f1a;color:#fff;padding-bottom:100px;overflow-x:hidden}
-.home-bg{background:radial-gradient(600px 300px at 20% 0%, #2a1a4a 0%, transparent 60%),radial-gradient(500px 300px at 90% 10%, #0a3a5a 0%, transparent 60%),linear-gradient(180deg,#0f0f1a,#141428);padding-bottom:14px}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f6f7f9;color:#111827;padding-bottom:96px;overflow-x:hidden}
+.home-bg{background:#f6f7f9;padding-bottom:12px}
 /* ============================================================
-   1. HEADER - LOGO + TOMBOL MENU + SETTING
+   1. HEADER - SERIUS
 ============================================================ */
-.header{position:sticky;top:0;z-index:20;background:rgba(15,15,26,.85);backdrop-filter:blur(12px);padding:10px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
-.btn-menu{width:48px;height:48px;background:linear-gradient(145deg,#ffe45e,#ffc400);border:3px solid #000;border-radius:14px;font-size:22px;box-shadow:0 5px 0 #000;cursor:pointer}
-.emblem{flex:1;position:relative;background:linear-gradient(135deg,#4db2ff 0%,#2563eb 45%,#7c3aed 100%);border:3px solid #000;border-radius:999px;padding:8px 10px;text-align:center;box-shadow:0 5px 0 #000;overflow:hidden}
-.emblem:before{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
-@keyframes shine{0%{left:-60%}60%,100%{left:120%}}
-.emblem b{font-size:20px;letter-spacing:2px;color:#fff;text-shadow:2px 2px 0 #000;position:relative}
-.emblem span{display:block;font-size:9px;letter-spacing:3px;color:#ffe45e;text-shadow:1px 1px 0 #000;position:relative}
-.btn-set{width:48px;height:48px;background:linear-gradient(145deg,#ffe45e,#ffc400);border:3px solid #000;border-radius:14px;font-size:20px;box-shadow:0 3px 0 #000;cursor:pointer}
-
+.header{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #e5e7eb;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.btn-menu{width:40px;height:40px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:10px;font-size:18px;cursor:pointer;color:#111827}
+.emblem{flex:1;text-align:left}
+.emblem b{font-size:17px;letter-spacing:.5px;color:#0f172a;font-weight:800}
+.emblem span{display:block;font-size:10px;letter-spacing:1.5px;color:#6b7280;font-weight:600;margin-top:1px}
+.btn-set{width:40px;height:40px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:10px;font-size:16px;cursor:pointer}
 /* ============================================================
-   2. HOME - PROFIL, SALDO, INFO TOKO, DASHBOARD, PROMO
-   Edit Home disini aja, jangan ke bawah-bawah
+   2. HOME - SERIUS
 ============================================================ */
-.card3d{background:#fff;color:#111;border:3px solid #000;border-radius:22px;padding:16px;box-shadow:0 6px 0 #000;margin:12px;overflow:hidden}
+.card3d{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin:12px}
 .profile{display:flex;gap:12px;align-items:center}
-.avatar{width:68px;height:68px;border:3px solid #000;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 4px 0 #000;background:#ffd600;display:flex;align-items:center;justify-content:center;font-size:30px}
+.avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-size:22px;color:#1d4ed8;font-weight:800}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-size:22px;font-weight:900;line-height:1}
-.profile-sub{font-size:12px;color:#666;margin-top:3px}
-.badges{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
-.badge{font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;border:2px solid #000}
-.badge-bronze{background:#ffd600}.badge-member{background:#7CFC9A}.badge-ref{background:#e0e7ff}
-.badge-owner{background:#111;color:#ffd600}.badge-owner2{background:#2563eb;color:#fff}
-.greet{margin-top:14px;background:linear-gradient(135deg,#111,#2a1a4a);color:#fff;border-radius:14px;padding:12px;border:2px solid #000}
-.greet b{font-size:15px}.greet p{font-size:12px;color:#ccc;margin-top:3px;line-height:1.5}
+.profile-name{font-size:19px;font-weight:800;line-height:1}
+.profile-sub{font-size:12px;color:#6b7280;margin-top:3px}
+.badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #e5e7eb}
+.badge-bronze{background:#fef3c7;color:#92400e;border-color:#fde68a}.badge-member{background:#dcfce7;color:#166534;border-color:#bbf7d0}.badge-ref{background:#f3f4f6;color:#374151}
+.badge-owner{background:#111827;color:#fff}.badge-owner2{background:#1d4ed8;color:#fff}
+.greet{margin-top:14px;background:#0f172a;color:#fff;border-radius:12px;padding:14px}
+.greet b{font-size:14px}.greet p{font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.6}
 .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.stat-btn{background:#fff;border:3px solid #000;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 5px 0 #000;cursor:pointer;position:relative}
-.stat-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
-.stat-btn small{font-size:11px;font-weight:800;color:#666;display:block}.stat-btn b{font-size:15px;display:block;margin-top:2px}
-.plus{position:absolute;top:-8px;right:-6px;width:24px;height:24px;background:#ffd600;border:2px solid #000;border-radius:50%;font-weight:900;font-size:14px;line-height:20px;box-shadow:0 2px 0 #000}
-.stat-hint{font-size:11px;color:#888;text-align:center;margin-top:8px}
-.search{width:100%;margin-top:12px;background:#f8f8f8;border:3px solid #000;border-radius:999px;padding:13px 16px;font-size:14px;font-weight:600;outline:none;box-shadow:0 4px 0 #000}
-.api-row{font-size:11px;color:#666;margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.btn-ganti{background:#fff;border:2px solid #000;border-radius:8px;padding:3px 8px;font-weight:800;font-size:11px;box-shadow:0 3px 0 #000;cursor:pointer}
-.table-card{margin:12px;background:#fff;color:#111;border:3px solid #000;border-radius:22px;box-shadow:0 6px 0 #000;overflow:hidden}
-.table-head{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.table-head h3{font-size:16px;font-weight:900}.table-head span{font-size:11px;font-weight:900;color:#16a34a;background:#dcfce7;padding:4px 8px;border-radius:999px}
-.table-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:2px solid #eee;cursor:pointer}
-.table-row:active{background:#fff7cc}
-.table-left{display:flex;gap:10px;align-items:center}
-.table-ico{width:44px;height:44px;border:2px solid #000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 3px 0 #000;flex-shrink:0}
-.table-left b{font-size:14px;display:block}.table-left small{font-size:11px;color:#888}
-.table-right{text-align:right}.table-right b{font-size:16px;display:block}.table-right span{font-size:11px;font-weight:800}
-.cs-btn{width:100%;background:#25D366;color:#fff;border:3px solid #000;border-radius:14px;padding:12px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #000}
-.admin-box{margin:12px;background:#111;color:#fff;border:3px solid #000;border-radius:20px;padding:14px;box-shadow:0 6px 0 #000;display:none}
-.admin-box h3{font-size:16px}.admin-box p{font-size:12px;color:#ccc;margin-top:4px;line-height:1.5}
-.admin-btns{display:flex;gap:8px;margin-top:10px}.admin-btns button{flex:1;background:#ffd600;color:#000;border:2px solid #000;border-radius:10px;padding:10px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
-.dash-title{display:flex;justify-content:space-between;align-items:center}.dash-title h3{font-size:19px;font-weight:900}
-.live{font-size:11px;font-weight:900;color:#16a34a;background:#dcfce7;border:2px solid #000;padding:3px 8px;border-radius:999px}
+.stat-btn{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;position:relative}
+.stat-btn small{font-size:11px;font-weight:600;color:#6b7280;display:block;text-transform:uppercase;letter-spacing:.5px}.stat-btn b{font-size:15px;display:block;margin-top:4px;color:#111827}
+.plus{position:absolute;top:-6px;right:-4px;width:20px;height:20px;background:#1d4ed8;color:#fff;border-radius:50%;font-weight:700;font-size:12px;line-height:20px}
+.stat-hint{font-size:11px;color:#9ca3af;text-align:center;margin-top:10px}
+.search{width:100%;margin-top:12px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;font-size:14px;outline:none;color:#111827}
+.api-row{font-size:11px;color:#6b7280;margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn-ganti{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:4px 9px;font-weight:700;font-size:11px;cursor:pointer;color:#111827}
+.table-card{margin:12px;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden}
+.table-head{background:#fff;color:#111827;padding:16px;border-bottom:1px solid #f3f4f6;display:flex;justify-content:space-between;align-items:center}
+.table-head h3{font-size:15px;font-weight:800}.table-head span{font-size:11px;font-weight:700;color:#166534;background:#dcfce7;padding:4px 9px;border-radius:999px}
+.table-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #f3f4f6;cursor:pointer}
+.table-left{display:flex;gap:12px;align-items:center}
+.table-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:#f3f4f6}
+.table-left b{font-size:14px;display:block}.table-left small{font-size:11px;color:#9ca3af}
+.table-right{text-align:right}.table-right b{font-size:15px;display:block}.table-right span{font-size:11px;font-weight:600;color:#6b7280}
+.cs-btn{width:100%;background:#111827;color:#fff;border:1px solid #111827;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.admin-box{margin:12px;background:#0f172a;color:#fff;border-radius:16px;padding:16px;display:none}
+.admin-box h3{font-size:15px}.admin-box p{font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.6}
+.admin-btns{display:flex;gap:8px;margin-top:12px}.admin-btns button{flex:1;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.dash-title{display:flex;justify-content:space-between;align-items:center}.dash-title h3{font-size:17px;font-weight:800}
+.live{font-size:11px;font-weight:700;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;padding:4px 9px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.live-dot{display:inline-block;width:7px;height:7px;background:#16a34a;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.dash-box{background:#f8f8f8;border:2px solid #000;border-radius:14px;padding:11px;box-shadow:0 3px 0 #000}
-.dash-box p{font-size:12px;color:#666}.dash-box b{font-size:16px}
-.green{color:#16a34a}.red{color:#e11d48}
-.chart{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:12px}.bar{background:#111;width:100%;border-radius:4px 4px 0 0}
-.prog{height:10px;background:#eee;border:2px solid #000;border-radius:999px;overflow:hidden;margin-top:8px}.prog-fill{height:100%;background:linear-gradient(90deg,#ffd600,#ff8a00);width:0%}
-.ref-box{margin-top:12px;background:#111;color:#fff;border-radius:14px;padding:12px;border:2px solid #000}
-.ref-box b{font-size:13px}.ref-box p{font-size:11px;color:#ccc;margin-top:3px;line-height:1.5}
-.ref-code{background:#fff;color:#111;border-radius:10px;padding:9px;text-align:center;font-weight:900;letter-spacing:2px;margin-top:8px;border:2px dashed #000}
-.ref-btns{display:flex;gap:8px;margin-top:8px}.ref-btns button{flex:1;background:#ffd600;border:2px solid #000;border-radius:10px;padding:9px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
-.livechat{background:linear-gradient(135deg,#aee2ff,#4db2ff);border:3px solid #000;border-radius:20px;padding:16px;box-shadow:0 6px 0 #000;margin:12px;cursor:pointer;color:#111}
-.promo{background:#111;border:3px solid #000;border-radius:20px;padding:16px;box-shadow:0 6px 0 #000;margin:12px;color:#fff;cursor:pointer}
-.promo-tag{display:inline-block;background:#4db2ff;color:#fff;font-weight:900;font-size:12px;padding:6px 10px;border-radius:8px}
-.promo h2{font-size:22px;margin-top:10px}.promo p{font-size:12px;color:#ccc;margin-top:6px;line-height:1.5}
-.about{background:linear-gradient(135deg,#fff,#fff7cc);border:3px solid #000;border-radius:20px;padding:16px;box-shadow:0 6px 0 #000;margin:12px;color:#111}
-.about h3{font-size:18px;font-weight:900}.about p{font-size:13px;line-height:1.6;margin-top:8px;color:#444}
-.about ul{margin:10px 0 0 16px;font-size:13px;line-height:1.7}
-
-/* ============================================================
-   3. TOKO - SEMUA TAMPILAN TOKO / PRODUK / SPESIFIKASI
-   List, Spesifikasi, Lokasi, OS, Rincian, Payment
-============================================================ */
-.sec{padding:0 12px;margin-top:10px}.sec h3{font-size:16px;margin-bottom:10px}
+.dash-box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.dash-box p{font-size:12px;color:#6b7280}.dash-box b{font-size:16px;color:#111827}
+.green{color:#16a34a}.red{color:#dc2626}
+.chart{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:12px}.bar{background:#1d4ed8;width:100%;border-radius:4px 4px 0 0;transition:height .8s ease;min-height:6px;opacity:.9}
+.prog{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}.prog-fill{height:100%;background:#1d4ed8;width:0%;transition:width 1.2s ease}
+.ref-box{margin-top:12px;background:#0f172a;color:#fff;border-radius:12px;padding:14px}
+.ref-box b{font-size:13px}.ref-box p{font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.6}
+.ref-code{background:#fff;color:#111827;border-radius:10px;padding:10px;text-align:center;font-weight:800;letter-spacing:1px;margin-top:10px}
+.ref-btns{display:flex;gap:8px;margin-top:10px}.ref-btns button{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:9px;font-weight:700;cursor:pointer;color:#111827}
+.livechat{background:#eff6ff;border:1px solid #dbeafe;border-radius:16px;padding:16px;margin:12px;cursor:pointer;color:#111827}
+.promo{background:#111827;border-radius:16px;padding:18px;margin:12px;color:#fff;cursor:pointer}
+.promo-tag{display:inline-block;background:#1d4ed8;color:#fff;font-weight:700;font-size:11px;padding:5px 9px;border-radius:999px}
+.promo h2{font-size:19px;margin-top:10px;font-weight:800}.promo p{font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.6}
+.about{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin:12px;color:#111827}
+.about h3{font-size:16px;font-weight:800}.about p{font-size:13px;line-height:1.6;margin-top:8px;color:#4b5563}
+.about ul{margin:10px 0 0 16px;font-size:13px;line-height:1.7;color:#4b5563}
+.live-feed{margin-top:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.live-feed b{font-size:13px;color:#111827}
+.live-feed-item{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.5;margin-top:8px;color:#374151;animation:feedIn .5s ease}
+@keyframes feedIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.live-feed-item .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:#16a34a}
+.marquee{overflow:hidden;white-space:nowrap;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;margin:12px 12px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:marquee 20s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+/* 3. TOKO - SERIUS */
+.sec{padding:0 12px;margin-top:10px}.sec h3{font-size:16px;margin-bottom:10px;color:#111827}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:3px solid #000;border-radius:16px;padding:12px;box-shadow:0 5px 0 #000;color:#111}
-.card .ico{font-size:28px}.card h4{font-size:13px;margin:8px 0 4px;min-height:34px}.card small{font-size:11px;color:#666;display:block}
-.price{font-weight:900;margin-top:6px}.price s{color:#999;font-size:11px}
-.buy{width:100%;margin-top:10px;background:#ffd600;color:#000;border:3px solid #000;padding:9px;border-radius:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000}
-.edit-btn{width:100%;margin-top:8px;background:#fff;color:#000;border:2px solid #000;padding:8px;border-radius:10px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #000}
-.box{background:#fff;border:3px solid #000;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 5px 0 #000;color:#111}
-input,select{width:100%;background:#fff;border:3px solid #000;color:#111;padding:11px;border-radius:12px;margin-bottom:10px;outline:none;box-shadow:0 4px 0 #000;font-weight:600}
-.btn{width:100%;background:#ffd600;color:#000;border:3px solid #000;padding:12px;border-radius:14px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #000}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;color:#111827}
+.card .ico{font-size:24px}.card h4{font-size:13px;margin:8px 0 4px;min-height:34px;font-weight:700}.card small{font-size:11px;color:#6b7280;display:block}
+.price{font-weight:800;margin-top:6px}
+.buy{width:100%;margin-top:10px;background:#111827;color:#fff;border:1px solid #111827;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.edit-btn{width:100%;margin-top:8px;background:#fff;color:#111827;border:1px solid #e5e7eb;padding:8px;border-radius:10px;font-weight:700;cursor:pointer}
+.box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-top:12px;color:#111827}
+input,select{width:100%;background:#fff;border:1px solid #d1d5db;color:#111827;padding:11px;border-radius:10px;margin-bottom:10px;outline:none}
+.btn{width:100%;background:#111827;color:#fff;border:1px solid #111827;padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
 .toko-wrap{padding:12px}
-.katalog-card{background:#fff;color:#111;border:3px solid #000;border-radius:20px;box-shadow:0 6px 0 #000;padding:16px}
-.katalog-card h2{font-size:19px;font-weight:900}
-.katalog-sub{font-size:12px;color:#888;margin-top:6px}
-.toko-item{background:#fff;color:#111;border:3px solid #000;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 0 #000}
+.katalog-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
+.katalog-card h2{font-size:18px;font-weight:800}
+.katalog-sub{font-size:12px;color:#6b7280;margin-top:6px}
+.toko-item{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:12px}
 .toko-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.toko-item b{font-size:16px;display:block}.toko-item small{font-size:12px;color:#666;line-height:1.6;display:block;white-space:pre-line;margin-top:4px}
-.toko-item .harga{font-size:16px;font-weight:900;white-space:nowrap;text-align:right}
-.toko-item .harga small{font-size:11px;color:#888;font-weight:600}
-.pilih-btn{width:100%;margin-top:12px;background:#ffd600;color:#000;border:3px solid #000;border-radius:12px;padding:11px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 0 #000}
-.edit-mini{font-size:11px;font-weight:900;background:#fff;border:2px solid #000;border-radius:8px;padding:4px 8px;margin-top:8px;display:inline-block;cursor:pointer}
-.step-back{width:100%;background:#fff;color:#111;border:3px solid #000;border-radius:12px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #000;margin-bottom:10px}
-.spec-card{background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 6px 0 #000;margin-top:12px}
+.toko-item b{font-size:15px;display:block}.toko-item small{font-size:12px;color:#6b7280;line-height:1.6;display:block;white-space:pre-line;margin-top:4px}
+.toko-item .harga{font-size:15px;font-weight:800;white-space:nowrap;text-align:right}
+.toko-item .harga small{font-size:11px;color:#6b7280;font-weight:500}
+.pilih-btn{width:100%;margin-top:12px;background:#111827;color:#fff;border:1px solid #111827;border-radius:10px;padding:11px;font-weight:700;font-size:14px;cursor:pointer}
+.edit-mini{font-size:11px;font-weight:700;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:4px 8px;margin-top:8px;display:inline-block;cursor:pointer;color:#111827}
+.step-back{width:100%;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px}
+.spec-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:12px}
 .spec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.spec-head b{font-size:17px;line-height:1.2}.spec-head p{font-size:12px;color:#666;margin-top:4px;line-height:1.5}
-.spec-badge{font-size:12px;font-weight:900;background:#e0e7ff;border:2px solid #000;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.spec-head b{font-size:16px;line-height:1.2}.spec-head p{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5}
+.spec-badge{font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:4px 9px;white-space:nowrap}
 .spec-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
-.spec-box{background:#f1f5ff;border:2px solid #e0e7ff;border-radius:14px;padding:12px 6px;text-align:center}
-.spec-box .s-ico{font-size:20px}.spec-box b{font-size:18px;display:block;margin-top:4px}.spec-box span{font-size:11px;color:#666}
-.spec-list{margin-top:14px;font-size:13px;line-height:2;color:#111}
+.spec-box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px 6px;text-align:center}
+.spec-box .s-ico{font-size:18px}.spec-box b{font-size:17px;display:block;margin-top:4px}.spec-box span{font-size:11px;color:#6b7280}
+.spec-list{margin-top:14px;font-size:13px;line-height:1.9;color:#374151}
 .spec-list b{color:#16a34a}
-.rakit-btn{width:100%;margin-top:14px;background:#2563eb;color:#fff;border:3px solid #000;border-radius:14px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #000}
-.lokasi-card{background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 6px 0 #000;margin-top:12px}
+.rakit-btn{width:100%;margin-top:14px;background:#1d4ed8;color:#fff;border:1px solid #1d4ed8;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer}
+.lokasi-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:12px}
 .lokasi-head{display:flex;gap:10px;align-items:flex-start}
-.lokasi-num{width:32px;height:32px;min-width:32px;background:#2563eb;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #000;box-shadow:0 3px 0 #000}
-.lokasi-head b{font-size:17px}.lokasi-head p{font-size:12px;color:#666;margin-top:2px;line-height:1.5}
-.lokasi-btn{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:3px solid #000;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;box-shadow:0 5px 0 #000}
-.lokasi-btn .flag{font-size:28px}
-.lokasi-btn b{font-size:15px;display:block}.lokasi-btn small{font-size:12px;color:#555;display:block;margin-top:3px;line-height:1.4}
-.lokasi-btn .cek{margin-left:auto;font-size:18px;font-weight:900;opacity:0}
-.lokasi-btn.active{transform:translateY(-2px);box-shadow:0 7px 0 #000}
+.lokasi-num{width:32px;height:32px;min-width:32px;background:#1d4ed8;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.lokasi-head b{font-size:16px}.lokasi-head p{font-size:12px;color:#6b7280;margin-top:2px;line-height:1.5}
+.lokasi-btn{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #e5e7eb;background:#fff;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+.lokasi-btn .flag{font-size:22px}
+.lokasi-btn b{font-size:14px;display:block}.lokasi-btn small{font-size:12px;color:#6b7280;display:block;margin-top:3px;line-height:1.4}
+.lokasi-btn .cek{margin-left:auto;font-size:16px;font-weight:800;opacity:0;color:#1d4ed8}
+.lokasi-btn.active{border-color:#1d4ed8;background:#eff6ff}
 .lokasi-btn.active .cek{opacity:1}
-.lokasi-id{background:#ff2d55;color:#fff}.lokasi-sg{background:#fff3c4;color:#111}.lokasi-eu{background:#dbeafe;color:#111}
-.lokasi-spec{background:#f8f8f8;border:2px solid #000;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;line-height:1.8;color:#111}
-.lanjut-btn{width:100%;margin-top:14px;background:#16a34a;color:#fff;border:3px solid #000;border-radius:14px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #000}
-.os-card{background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 6px 0 #000;margin-top:12px}
+.lokasi-spec{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.8;color:#374151}
+.lanjut-btn{width:100%;margin-top:14px;background:#16a34a;color:#fff;border:1px solid #16a34a;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer}
+.os-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:12px}
 .os-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.os-btn{background:#fff;border:2px solid #dbeafe;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #cbd5e1;position:relative}
-.os-btn .os-ico{font-size:26px;line-height:1}.os-btn b{font-size:12px;display:block;margin-top:6px;line-height:1.2}.os-btn span{font-size:11px;color:#888;display:block;margin-top:2px}
-.os-btn.active{border-color:#2563eb;background:#eff6ff;transform:translateY(-3px) scale(1.03);box-shadow:0 7px 0 #2563eb}
-.os-btn.active:after{content:"✓";position:absolute;top:-8px;right:-6px;width:22px;height:22px;background:#2563eb;color:#fff;border:2px solid #000;border-radius:50%;font-size:12px;font-weight:900;line-height:18px}
-.os-versi-wrap{margin-top:14px}.os-versi-label{font-size:13px;color:#666}
-.versi-pill{display:inline-block;background:#fff;color:#111;border:2px solid #e5e7eb;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;margin:6px 6px 0 0;cursor:pointer;box-shadow:0 3px 0 #e5e7eb}
-.versi-pill.active{background:#2563eb;color:#fff;border-color:#000;box-shadow:0 4px 0 #000}
-.rincian-card{background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 6px 0 #000;margin-top:12px}
-.rincian-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:2px dashed #eee;font-size:13px}
-.rincian-row span{color:#666}.rincian-row b{text-align:right}
-.rincian-total{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;border-radius:12px;padding:12px;margin-top:12px}
-.rincian-total b{font-size:18px}.rincian-total span{font-size:12px;color:#ccc}
-.checkout-order-btn{width:100%;margin-top:10px;background:#ffd600;color:#000;border:3px solid #000;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #000}
-.keranjang-btn{width:100%;margin-top:10px;background:#111;color:#fff;border:3px solid #000;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #000}
-.pay-card{background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 6px 0 #000;margin-top:12px}
-.pay-thanks{background:linear-gradient(135deg,#fff7cc,#ffe45e);border:2px solid #000;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:#111;margin-top:12px}
-.pay-total{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;border-radius:12px;padding:13px;margin-top:12px}
-.pay-total b{font-size:19px}.pay-total span{font-size:12px;color:#ccc}
-.pay-btn{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:3px solid #000;border-radius:14px;padding:13px;margin-top:10px;cursor:pointer;box-shadow:0 5px 0 #000}
-.pay-btn.active{transform:translateY(-1px);box-shadow:0 7px 0 #000;background:#eff6ff}
-.pay-btn b{font-size:14px;display:block}.pay-btn small{font-size:12px;color:#555}
-.pay-detail{background:#f8f8f8;border:2px solid #000;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.8}
-.qris-img{width:100%;max-width:280px;display:block;margin:10px auto;border:3px solid #000;border-radius:12px}
-.salin-btn{background:#111;color:#fff;border:2px solid #000;border-radius:8px;padding:4px 10px;font-weight:900;font-size:11px;cursor:pointer;margin-left:6px}
+.os-btn{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;position:relative}
+.os-btn .os-ico{font-size:22px;line-height:1}.os-btn b{font-size:12px;display:block;margin-top:6px;line-height:1.2}.os-btn span{font-size:11px;color:#9ca3af;display:block;margin-top:2px}
+.os-btn.active{border-color:#1d4ed8;background:#eff6ff}
+.versi-pill{display:inline-block;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13px;margin:6px 6px 0 0;cursor:pointer}
+.versi-pill.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.rincian-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:12px}
+.rincian-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:13px}
+.rincian-row span{color:#6b7280}.rincian-row b{text-align:right}
+.rincian-total{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.rincian-total b{font-size:18px}.rincian-total span{font-size:12px;color:#cbd5e1}
+.checkout-order-btn{width:100%;margin-top:10px;background:#111827;color:#fff;border:1px solid #111827;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.keranjang-btn{width:100%;margin-top:10px;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.pay-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:12px}
+.pay-thanks{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:#374151;margin-top:12px}
+.pay-total{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.pay-total b{font-size:18px}.pay-total span{font-size:12px;color:#cbd5e1}
+.pay-btn{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #e5e7eb;background:#fff;border-radius:12px;padding:13px;margin-top:10px;cursor:pointer}
+.pay-btn.active{border-color:#1d4ed8;background:#eff6ff}
+.pay-btn b{font-size:14px;display:block}.pay-btn small{font-size:12px;color:#6b7280}
+.pay-detail{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.8}
+.qris-img{width:100%;max-width:280px;display:block;margin:10px auto;border:1px solid #e5e7eb;border-radius:12px}
+.salin-btn{background:#111827;color:#fff;border:1px solid #111827;border-radius:8px;padding:4px 9px;font-weight:700;font-size:11px;cursor:pointer;margin-left:6px}
 .dana-off{opacity:.55;pointer-events:none}
-.bukti-box{border:2px dashed #000;border-radius:14px;padding:14px;margin-top:14px;text-align:center;background:#fff7cc}
-.bukti-preview{width:100%;max-width:260px;border:3px solid #000;border-radius:12px;margin:10px auto;display:none}
-.upload-btn{width:100%;background:#fff;color:#111;border:3px solid #000;border-radius:12px;padding:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000;margin-top:8px}
-.cek-btn{width:100%;margin-top:10px;border:3px solid #000;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 0 #000}
-.cek-btn:disabled{background:#e5e7eb;color:#999;box-shadow:0 3px 0 #ccc;cursor:not-allowed}
-.cek-btn.enabled{background:#16a34a;color:#fff}
-
-/* ============================================================
-   4. RIWAYAT - KERANJANG + APPROVE ADMIN
-============================================================ */
-.order-card{background:#fff;border:3px solid #000;border-radius:16px;padding:14px;margin-bottom:12px;color:#111;box-shadow:0 5px 0 #000}
+.bukti-box{border:1px dashed #d1d5db;border-radius:12px;padding:14px;margin-top:14px;text-align:center;background:#f9fafb}
+.bukti-preview{width:100%;max-width:260px;border:1px solid #e5e7eb;border-radius:12px;margin:10px auto;display:none}
+.upload-btn{width:100%;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;margin-top:8px}
+.cek-btn{width:100%;margin-top:10px;border:1px solid #e5e7eb;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer;background:#f3f4f6;color:#6b7280}
+.cek-btn:disabled{background:#f3f4f6;color:#9ca3af;cursor:not-allowed}
+.cek-btn.enabled{background:#16a34a;color:#fff;border-color:#16a34a}
+/* 4. RIWAYAT */
+.order-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:12px;color:#111827}
 .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.badge-pending{background:#ffd600;border:2px solid #000;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px}
-.badge-verif{background:#aee2ff;border:2px solid #000;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px}
-.badge-proses{background:#ff9f43;border:2px solid #000;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px}
-.badge-tolak{background:#ff6b6b;color:#fff;border:2px solid #000;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px}
-.badge-selesai{background:#16a34a;color:#fff;border:2px solid #000;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px}
-.lanjut-bayar-btn{width:100%;margin-top:12px;background:#16a34a;color:#fff;border:3px solid #000;border-radius:12px;padding:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000}
-.approve-box{background:#fff7cc;border:2px solid #000;border-radius:12px;padding:12px;margin-top:12px}
+.badge-pending{background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.badge-verif{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.badge-proses{background:#ffedd5;color:#9a3412;border:1px solid #fed7aa;border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.badge-tolak{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.badge-selesai{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.lanjut-bayar-btn{width:100%;margin-top:12px;background:#16a34a;color:#fff;border:1px solid #16a34a;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.approve-box{background:#fef9c3;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px}
 .approve-btns{display:flex;gap:8px;margin-top:10px}
-.approve-btns button{flex:1;border:3px solid #000;border-radius:12px;padding:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000}
-.btn-terima{background:#16a34a;color:#fff}.btn-tolak{background:#e11d48;color:#fff}.btn-liat{background:#fff;color:#111}
-.vps-data-box{background:#dcfce7;border:2px solid #000;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.9}
-.panel-spec-box{background:#fff7cc;border:2px solid #000;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.8;color:#111}
-.durasi-card{background:#fff;color:#111;border:3px solid #000;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 0 #000;cursor:pointer}
-.durasi-card.open{border-color:#2563eb;background:#eff6ff}
+.approve-btns button{flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
+.btn-terima{background:#16a34a;color:#fff}.btn-tolak{background:#dc2626;color:#fff}.btn-liat{background:#fff;color:#111827}
+.vps-data-box{background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.9;color:#111827}
+.panel-spec-box{background:#fef9c3;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.8;color:#374151}
+.durasi-card{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.durasi-card.open{border-color:#1d4ed8;background:#eff6ff}
 .durasi-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.durasi-head b{font-size:15px}.durasi-head span{font-size:12px;color:#666}
+.durasi-head b{font-size:14px}.durasi-head span{font-size:12px;color:#6b7280}
 .durasi-list{margin-top:12px;display:none}
 .durasi-card.open .durasi-list{display:block}
-.durasi-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #000;border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer;box-shadow:0 3px 0 #000}
-.durasi-row.active{background:#ffd600}
-.durasi-row b{font-size:14px}.durasi-row span{font-size:12px;color:#666}
-
-/* ============================================================
-   5. KATEGORI BESAR DI TOKO + BANNER
-============================================================ */
-.cat-big{border:3px solid #000;border-radius:18px;padding:16px;margin-top:12px;cursor:pointer;box-shadow:0 6px 0 #000;display:flex;gap:12px;align-items:center;color:#111}
-.cat-big .ico{width:56px;height:56px;min-width:56px;border:3px solid #000;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#fff;box-shadow:0 3px 0 #000}
-.cat-big b{font-size:16px;line-height:1.2;display:block}.cat-big small{font-size:12px;color:#555;display:block;margin-top:4px;line-height:1.4}
-.cat-big .arrow{margin-left:auto;font-size:20px;font-weight:900}
-.cat-panel{background:linear-gradient(135deg,#fff7cc,#ffe45e)}
-.cat-vps{background:linear-gradient(135deg,#dbeafe,#aee2ff)}
-.cat-topup{background:linear-gradient(135deg,#dcfce7,#7CFC9A)}
-.cat-ptero{background:linear-gradient(135deg,#ffd6e8,#ff9ecf)}
-.back-btn{background:#fff;border:3px solid #000;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #000;color:#111;margin-bottom:12px}
-.vps-banner{background:#111;color:#fff;border-radius:14px;padding:14px;text-align:center;border:2px solid #000;margin-bottom:12px}
-.vps-banner b{font-size:15px}.vps-banner p{font-size:12px;color:#ccc;margin-top:4px;line-height:1.5}
-.empty{text-align:center;color:#aaa;font-size:13px;padding:20px}
-
-/* ============================================================
-   6. BOTTOM NAV + MODAL BUKTI
-============================================================ */
+.durasi-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer}
+.durasi-row.active{background:#eff6ff;border-color:#1d4ed8}
+.durasi-row b{font-size:14px}.durasi-row span{font-size:12px;color:#6b7280}
+/* 5. KATEGORI + 6. BOTTOM */
+.cat-big{border:1px solid #e5e7eb;background:#fff;border-radius:14px;padding:16px;margin-top:12px;cursor:pointer;display:flex;gap:12px;align-items:center;color:#111827}
+.cat-big .ico{width:48px;height:48px;min-width:48px;border:1px solid #e5e7eb;background:#f9fafb;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cat-big b{font-size:15px;line-height:1.2;display:block}.cat-big small{font-size:12px;color:#6b7280;display:block;margin-top:4px;line-height:1.4}
+.cat-big .arrow{margin-left:auto;font-size:18px;font-weight:700;color:#9ca3af}
+.back-btn{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;color:#111827;margin-bottom:12px}
+.vps-banner{background:#0f172a;color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px}
+.vps-banner b{font-size:14px}.vps-banner p{font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.5}
+.empty{text-align:center;color:#9ca3af;font-size:13px;padding:20px}
 .page{display:none}.page.active{display:block}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:3px solid #000;display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.nav-item{text-align:center;padding:8px 2px;cursor:pointer;font-size:12px;font-weight:800;color:#111}
-.nav-item.active{background:#ffd600;border-radius:14px;margin:4px;border:2px solid #000;box-shadow:0 3px 0 #000}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{text-align:center;padding:10px 2px;cursor:pointer;font-size:11px;font-weight:600;color:#6b7280}
+.nav-item.active{color:#1d4ed8}
 .nav-item div{font-size:18px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.modal-box{background:#fff;color:#111;border:3px solid #000;border-radius:16px;padding:14px;width:100%;max-width:420px;box-shadow:0 6px 0 #000;text-align:center}
-.modal-box img{width:100%;border:3px solid #000;border-radius:12px;margin:10px 0}
+.modal-box{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:16px;padding:14px;width:100%;max-width:420px;text-align:center}
+.modal-box img{width:100%;border:1px solid #e5e7eb;border-radius:12px;margin:10px 0}
 </style>
 </head>
 <body>
-<!-- ============================================================
-     1. HEADER
-============================================================ -->
 <div class="header">
   <button class="btn-menu" onclick="alert('Menu - nanti kita bikin drawer')">☰</button>
-  <div class="emblem"><b>✦ ZUAN STORE ✦</b><span>PREMIUM PANEL • VPS • SERVICE</span></div>
+  <div class="emblem"><b>ZUAN STORE</b><span>PANEL • VPS • SERVICE</span></div>
   <button class="btn-set" onclick="go('lainnya')">⚙️</button>
 </div>
-
-<!-- ============================================================
-     2. HOME - EDIT TULISAN HOME DISINI
-============================================================ -->
 <div id="page-home" class="page active"><div class="home-bg">
   <div class="card3d">
     <div class="profile">
-      <div class="avatar" id="member-avatar">👤</div>
+      <div class="avatar" id="member-avatar">Z</div>
       <div style="flex:1;min-width:0">
         <div class="profile-name" id="member-name">zuan</div>
         <div class="profile-sub" id="member-id">ID: - • @-</div>
-        <div class="badges"><span class="badge badge-bronze" id="member-level">🏅 BRONZE</span><span class="badge badge-member" id="role-badge">MEMBER</span><span class="badge badge-ref" id="ref-badge">REF: -</span></div>
+        <div class="badges"><span class="badge badge-bronze" id="member-level">BRONZE</span><span class="badge badge-member" id="role-badge">MEMBER</span><span class="badge badge-ref" id="ref-badge">REF: -</span></div>
       </div>
     </div>
-    <div class="greet"><b id="greet-text">Selamat datang kembali, zuan 👋</b><p id="greet-sub">Seneng banget lu mampir lagi. Panel & VPS lu udah siap, tinggal gas order. Butuh apa hari ini?</p></div>
+    <div class="greet"><b id="greet-text">Selamat datang kembali, zuan</b><p id="greet-sub">Panel & VPS Anda sudah siap. Silakan lanjutkan pemesanan Anda.</p></div>
     <div class="stat-row">
-      <div class="stat-btn" onclick="klikSaldo()"><span class="plus">+</span><small>SALDO</small><b id="stat-saldo">Rp 0</b></div>
-      <div class="stat-btn" onclick="klikPoin()"><span class="plus">+</span><small>POIN</small><b id="stat-point">0</b></div>
-      <div class="stat-btn" onclick="go('riwayat')"><span class="plus">›</span><small>AKTIF</small><b id="stat-order">0</b></div>
+      <div class="stat-btn" onclick="klikSaldo()"><span class="plus">+</span><small>Saldo</small><b id="stat-saldo">Rp 0</b></div>
+      <div class="stat-btn" onclick="klikPoin()"><span class="plus">+</span><small>Poin</small><b id="stat-point">0</b></div>
+      <div class="stat-btn" onclick="go('riwayat')"><span class="plus">›</span><small>Aktif</small><b id="stat-order">0</b></div>
     </div>
-    <div class="stat-hint" id="stat-hint">Klik SALDO untuk isi saldo • Klik POIN untuk liat cara dapet poin</div>
-    <input class="search" placeholder="🔍 Cari panel 1GB, VPS 2GB, domain..." oninput="document.getElementById('search').value=this.value;renderProducts();go('toko')">
+    <div class="stat-hint" id="stat-hint">Klik Saldo untuk isi saldo • Klik Poin untuk melihat cara mendapatkan poin</div>
+    <input class="search" placeholder="Cari panel 1GB, VPS 2GB..." oninput="document.getElementById('search').value=this.value;renderProducts();go('toko')">
     <div class="api-row"><span>API Key: <b id="api-key-text">ZUAN-DEMO-123</b></span><button class="btn-ganti" onclick="gantiApi()">GANTI</button></div>
   </div>
   <div class="table-card">
-    <div class="table-head"><h3>📋 Info Toko - Real Time</h3><span>● LIVE</span></div>
-    <div class="table-row"><div class="table-left"><div class="table-ico" style="background:#ffe45e">👥</div><div><b>Total Pelanggan</b><small>Yang asli, pernah order • Bukan demo</small></div></div><div class="table-right"><b id="total-pelanggan">0</b><span>Pelanggan</span></div></div>
-    <div class="table-row"><div class="table-left"><div class="table-ico" style="background:#7CFC9A">💰</div><div><b>Pendapatan Bulan Ini</b><small id="bulan-text">Bulan ini • Real-time</small></div></div><div class="table-right"><b id="pendapatan-bulan" style="color:#16a34a">Rp 0</b><span id="order-bulan-text">0 Order</span></div></div>
-    <div class="table-row" onclick="hubungiAdmin()"><div class="table-left"><div class="table-ico" style="background:#aee2ff">💬</div><div><b>Customer Service</b><small>Online • Fast Respon • Klik untuk chat</small></div></div><div class="table-right"><b style="color:#16a34a">● Online</b><span>Chat Sekarang ›</span></div></div>
-    <div class="table-row"><div class="table-left"><div class="table-ico" style="background:#e0e7ff">👑</div><div><b>Role Kamu</b><small id="role-desc">Kamu login sebagai Member</small></div></div><div class="table-right"><b id="role-text">MEMBER</b><span id="role-sub">Pelanggan Setia</span></div></div>
-    <div style="padding:12px 16px 16px"><button class="cs-btn" onclick="hubungiAdmin()">💬 CHAT CUSTOMER SERVICE SEKARANG</button></div>
+    <div class="table-head"><h3>Info Toko — Real Time</h3><span><span class="live-dot"></span>LIVE</span></div>
+    <div class="marquee"><span>PANEL 1GB Rp 1.000 / HARI &nbsp;•&nbsp; VPS 4GB PALING LARIS &nbsp;•&nbsp; GARANSI GANTI 1x24 JAM &nbsp;•&nbsp; ADMIN FAST RESPON &nbsp;•&nbsp; TOPUP SALDO INSTAN + POIN &nbsp;•&nbsp;</span></div>
+    <div class="table-row"><div class="table-left"><div class="table-ico">👥</div><div><b>Total Pelanggan</b><small>Pelanggan yang pernah order</small></div></div><div class="table-right"><b id="total-pelanggan">0</b><span>Pelanggan</span></div></div>
+    <div class="table-row"><div class="table-left"><div class="table-ico">💰</div><div><b>Pendapatan Bulan Ini</b><small id="bulan-text">Bulan ini • Real-time</small></div></div><div class="table-right"><b id="pendapatan-bulan" style="color:#16a34a">Rp 0</b><span id="order-bulan-text">0 Order</span></div></div>
+    <div class="table-row" onclick="hubungiAdmin()"><div class="table-left"><div class="table-ico">💬</div><div><b>Customer Service</b><small>Online • Fast Respon • Klik untuk chat</small></div></div><div class="table-right"><b style="color:#16a34a">Online</b><span>Chat Sekarang ›</span></div></div>
+    <div class="table-row"><div class="table-left"><div class="table-ico">👑</div><div><b>Role Anda</b><small id="role-desc">Anda login sebagai Member</small></div></div><div class="table-right"><b id="role-text">MEMBER</b><span id="role-sub">Pelanggan Setia</span></div></div>
+    <div style="padding:12px 16px 16px"><button class="cs-btn" onclick="hubungiAdmin()">Chat Customer Service</button></div>
   </div>
   <div class="admin-box" id="admin-box">
-    <h3>🛠️ Panel Admin - <span id="admin-role-text">OWNER</span></h3>
-    <p id="admin-desc">Lu bisa ubah harga & produk. Pendapatan lu disensor **** buat Owner 2.</p>
-    <div class="admin-btns"><button onclick="go('toko')">✏️ EDIT HARGA / PRODUK</button><button onclick="tambahProduk()">➕ TAMBAH PRODUK</button></div>
-    <div id="admin-approve-notif" style="margin-top:12px;background:#ffd600;color:#000;border-radius:10px;padding:10px;font-weight:900;font-size:13px;display:none;cursor:pointer" onclick="go('riwayat')">🔔 ADA ORDER BARU BUTUH APPROVE - KLIK UNTUK CEK</div>
+    <h3>Panel Admin — <span id="admin-role-text">OWNER</span></h3>
+    <p id="admin-desc">Anda dapat mengubah harga & produk. Pendapatan disensor **** untuk Owner 2.</p>
+    <div class="admin-btns"><button onclick="go('toko')">Edit Harga / Produk</button><button onclick="tambahProduk()">Tambah Produk</button></div>
+    <div id="admin-approve-notif" style="margin-top:12px;background:#fff;color:#111827;border-radius:10px;padding:10px;font-weight:700;font-size:13px;display:none;cursor:pointer" onclick="go('riwayat')">Ada order baru butuh approve — Klik untuk cek</div>
   </div>
   <div class="card3d">
-    <div class="dash-title"><h3>📊 Dashboard Member</h3><span class="live">● LIVE</span></div>
-    <p style="font-size:12px;color:#666;margin-top:4px" id="dash-update">Update: baru saja</p>
+    <div class="dash-title"><h3>Dashboard Member</h3><span class="live"><span class="live-dot"></span>LIVE</span></div>
+    <p style="font-size:12px;color:#6b7280;margin-top:4px" id="dash-update">Update: baru saja</p>
     <div class="dash-grid"><div class="dash-box"><p>Dompet Masuk</p><b class="green" id="dash-masuk">Rp 0</b></div><div class="dash-box"><p>Dompet Keluar</p><b class="red" id="dash-keluar">Rp 0</b></div><div class="dash-box"><p>Total Order</p><b id="dash-order">0 Order</b></div><div class="dash-box"><p>Total Belanja</p><b id="dash-total">Rp 0</b></div></div>
-    <p style="font-size:12px;margin-top:12px;font-weight:800">Progress ke SILVER • <span id="prog-text">0 / 5 order</span></p>
+    <p style="font-size:12px;margin-top:12px;font-weight:700">Progress ke SILVER • <span id="prog-text">0 / 5 order</span></p>
     <div class="prog"><div class="prog-fill" id="prog-fill"></div></div>
-    <div class="chart"><div class="bar" style="height:10px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:30px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:24px"></div><div class="bar" style="height:32px"></div><div class="bar" style="height:20px"></div><div class="bar" style="height:36px"></div></div>
-    <div class="ref-box"><b>🎁 Kode Referral Lu - Ajak Temen = +50 Poin</b><p>Temen lu order pake kode ini, lu dapet +50 Poin. Share ke story / grup!</p><div class="ref-code" id="ref-code">ZUAN-XXXX</div><div class="ref-btns"><button onclick="salinRef()">📋 SALIN KODE</button><button onclick="bagikanToko()">🔗 BAGIKAN +20 POIN</button></div></div>
+    <div class="chart" id="live-chart"><div class="bar" style="height:14px"></div><div class="bar" style="height:26px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:34px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:42px"></div><div class="bar" style="height:28px"></div><div class="bar" style="height:38px"></div><div class="bar" style="height:24px"></div><div class="bar" style="height:46px"></div></div>
+    <p style="font-size:11px;color:#9ca3af;text-align:center;margin-top:6px">Grafik order 10 hari terakhir • Live</p>
+    <div class="live-feed"><b>Aktivitas Live — Toko</b><div id="live-feed-list"><div class="live-feed-item"><span class="dot"></span><span>Baru saja • Ada yang melihat Panel 1GB</span></div><div class="live-feed-item"><span class="dot" style="background:#f59e0b"></span><span>2 menit lalu • Order VPS 4GB berhasil</span></div><div class="live-feed-item"><span class="dot" style="background:#1d4ed8"></span><span>5 menit lalu • Ada yang top up saldo</span></div></div></div>
+    <div class="ref-box"><b>Kode Referral Anda — Ajak Teman = +50 Poin</b><p>Teman Anda order pakai kode ini, Anda dapat +50 Poin.</p><div class="ref-code" id="ref-code">ZUAN-XXXX</div><div class="ref-btns"><button onclick="salinRef()">Salin Kode</button><button onclick="bagikanToko()">Bagikan +20 Poin</button></div></div>
   </div>
-  <div class="livechat" onclick="hubungiAdmin()"><h3>💬 LIVE CHAT</h3><p>Owner: Ada kendala? Tanya langsung, fast respon →</p></div>
-  <div class="promo" onclick="go('toko')"><span class="promo-tag">🔥 PROMO HARI INI 1/4</span><h2>Top Up Saldo Instan + Bonus Poin</h2><p>Top up saldo via QRIS, saldo masuk otomatis, dapet +10 Poin per top up. Klik untuk isi saldo →</p></div>
-  <div class="promo" style="background:linear-gradient(135deg,#1e1b4b,#312e81)" onclick="go('toko')"><span class="promo-tag" style="background:#ffd600;color:#000">⚡ PANEL MURAH</span><h2>Panel 1GB Cuma Rp 1.000 / Hari</h2><p>Stok terbatas. Panel private, garansi ganti 1x24 jam kalo error. Klik untuk order →</p></div>
-  <div class="about"><h3>✦ Tentang ZUAN STORE</h3><p>Zuan Store bukan sekedar toko. Kita temen nongkrong lu buat urusan server. Dari pertama lu order, kita temenin sampe panel / VPS lu jalan.</p><ul><li>⚡ <b>Proses 5-15 menit</b> - Langsung dikirim via Telegram</li><li>🛡️ <b>Garansi ganti 1x24 jam</b> - Kalo error, kita ganti</li><li>💬 <b>Admin fast respon</b> - Dibantu install sampe jalan</li><li>👑 <b>Sistem Member</b> - Makin sering order, makin murah + dapet poin</li></ul><p style="margin-top:10px"><b>Terima kasih udah percaya ZUAN STORE. ⭐</b></p></div>
-  <div class="sec"><h3 style="color:#fff">⭐ Best Seller Panel / VPS</h3><div class="grid" id="home-products"></div></div>
+  <div class="livechat" onclick="hubungiAdmin()"><h3>Live Chat</h3><p>Admin fast respon, klik untuk chat →</p></div>
+  <div class="promo" onclick="go('toko')"><span class="promo-tag">Promo Hari Ini</span><h2>Top Up Saldo Instan + Bonus Poin</h2><p>Top up via QRIS, saldo masuk otomatis, dapat +10 Poin per top up.</p></div>
+  <div class="promo" style="background:#0f172a" onclick="go('toko')"><span class="promo-tag" style="background:#fff;color:#111827">Panel Murah</span><h2>Panel 1GB Rp 1.000 / Hari</h2><p>Panel private, garansi ganti 1x24 jam jika error.</p></div>
+  <div class="about"><h3>Tentang ZUAN STORE</h3><p>Zuan Store melayani kebutuhan panel dan VPS Anda dengan proses cepat, garansi jelas, dan admin yang fast respon.</p><ul><li><b>Proses 5-15 menit</b> — Langsung dikirim via Telegram</li><li><b>Garansi ganti 1x24 jam</b> — Jika error, kami ganti</li><li><b>Admin fast respon</b> — Dibantu install sampai jalan</li><li><b>Sistem Member</b> — Makin sering order, makin banyak poin</li></ul><p style="margin-top:10px"><b>Terima kasih sudah percaya ZUAN STORE.</b></p></div>
+  <div class="sec"><h3 style="color:#111827">Best Seller Panel / VPS</h3><div class="grid" id="home-products"></div></div>
 </div></div>
-
-<!-- ============================================================
-     3. TOKO - KATEGORI + LIST + STEP STEP ORDER
-     3A = Kategori besar, 3B = Detail / Step
-============================================================ -->
 <div id="page-toko" class="page"><div class="toko-wrap">
   <div class="katalog-card">
-    <h2>KATALOG - PANEL & VPS</h2>
-    <div class="katalog-sub">Pilih kategori di bawah, langsung gas order</div>
-    <!-- 3A. KATEGORI BESAR - EDIT NAMA KATEGORI DISINI -->
+    <h2>Katalog — Panel & VPS</h2>
+    <div class="katalog-sub">Pilih kategori di bawah, langsung order</div>
     <div id="toko-main">
-      <div class="cat-big cat-panel" onclick="bukaKategori('PANEL_LEGAL')"><div class="ico">📦</div><div><b>PANEL PTERO LEGAL</b><small>Mulai Rp 1.000 / Hari • Garansi ganti 1x24 jam • Langsung aktif</small></div><div class="arrow">›</div></div>
-      <div class="cat-big cat-ptero" onclick="bukaKategori('PANEL_PTERO')"><div class="ico">🔥</div><div><b>PANEL PTERO</b><small>Mulai Rp 500 / Hari • Paling murah • Buat coba-coba & bot ringan</small></div><div class="arrow">›</div></div>
-      <div class="cat-big cat-vps" onclick="bukaKategori('VPS')"><div class="ico">☁️</div><div><b>PAKET VPS PALING LARIS</b><small>Mulai Rp 30.000/Bln • NVMe Gen4 • KVM • Full Root</small></div><div class="arrow">›</div></div>
-      <div class="cat-big cat-topup" onclick="bukaKategori('TOPUP')"><div class="ico">💳</div><div><b>TOPUP SALDO APP, LANGSUNG DAPET DISKON PERTAMA</b><small>Top up via QRIS • Saldo masuk instan • + Poin</small></div><div class="arrow">›</div></div>
-      <p id="toko-admin-hint" style="display:none;color:#b45309;font-size:12px;font-weight:800;margin-top:12px">🛠️ Mode Admin aktif - Di dalam kategori, lu bisa klik ✏️ EDIT</p>
+      <div class="cat-big" onclick="bukaKategori('PANEL_LEGAL')"><div class="ico">📦</div><div><b>PANEL PTERO LEGAL</b><small>Mulai Rp 1.000 / Hari • Garansi ganti 1x24 jam</small></div><div class="arrow">›</div></div>
+      <div class="cat-big" onclick="bukaKategori('PANEL_PTERO')"><div class="ico">🔥</div><div><b>PANEL PTERO</b><small>Mulai Rp 500 / Hari • Paling murah</small></div><div class="arrow">›</div></div>
+      <div class="cat-big" onclick="bukaKategori('VPS')"><div class="ico">☁️</div><div><b>PAKET VPS PALING LARIS</b><small>Mulai Rp 30.000 / Bln • NVMe Gen4 • KVM • Full Root</small></div><div class="arrow">›</div></div>
+      <div class="cat-big" onclick="bukaKategori('TOPUP')"><div class="ico">💳</div><div><b>TOPUP SALDO APP</b><small>Top up via QRIS • Saldo masuk instan • + Poin</small></div><div class="arrow">›</div></div>
+      <p id="toko-admin-hint" style="display:none;color:#b45309;font-size:12px;font-weight:700;margin-top:12px">Mode Admin aktif — Di dalam kategori, Anda bisa klik EDIT</p>
     </div>
-    <!-- 3B. DETAIL / STEP ORDER - JANGAN EDIT HTML NYA, EDIT DI JS DIBAWAH -->
     <div id="toko-detail" style="display:none">
       <button class="back-btn" onclick="kembaliKeToko()">‹ KEMBALI</button>
-      <h2 id="detail-title">PAKET VPS</h2>
-      <div class="katalog-sub" id="detail-sub">Pilih paket lu</div>
-      <div id="vps-banner" style="display:none"><div class="vps-banner"><b>⚡ ZUAN STORE - VPS MURAH ⚡</b><p>NVMe Gen4 | KVM | Full Root<br>Aktif 1-2 Menit. Tanpa Ribet.</p></div></div>
-      <div id="panel-banner" style="display:none"><div class="vps-banner"><b id="panel-banner-title">📦 ZUAN STORE - PANEL PTERO LEGAL 📦</b><p>Private Panel | Garansi Ganti 1x24 Jam<br>Aktif 5-15 Menit. Tanpa Ribet.</p></div></div>
+      <h2 id="detail-title">Paket VPS</h2>
+      <div class="katalog-sub" id="detail-sub">Pilih paket Anda</div>
+      <div id="vps-banner" style="display:none"><div class="vps-banner"><b>ZUAN STORE — VPS MURAH</b><p>NVMe Gen4 | KVM | Full Root<br>Aktif 1-2 Menit.</p></div></div>
+      <div id="panel-banner" style="display:none"><div class="vps-banner"><b id="panel-banner-title">ZUAN STORE — PANEL PTERO LEGAL</b><p>Private Panel | Garansi Ganti 1x24 Jam<br>Aktif 5-15 Menit.</p></div></div>
       <div id="toko-list" style="margin-top:12px"></div>
       <div id="empty-produk" class="empty" style="display:none">Produk tidak ditemukan</div>
       <div id="spec-box" style="display:none"></div>
@@ -320,45 +291,13 @@ input,select{width:100%;background:#fff;border:3px solid #000;color:#111;padding
       <div id="payment-box" style="display:none"></div>
     </div>
   </div>
-  <input id="search" placeholder="🔍 Cari panel 1GB, VPS 2GB..." oninput="renderProducts()" style="margin-top:12px">
+  <input id="search" placeholder="Cari panel 1GB, VPS 2GB..." oninput="renderProducts()" style="margin-top:12px">
 </div>
-<!-- 3B. DETAIL / STEP ORDER - JANGAN EDIT HTML NYA, EDIT DI JS DIBAWAH -->
-    <div id="toko-detail" style="display:none">
-      <button class="back-btn" onclick="kembaliKeToko()">‹ KEMBALI</button>
-      <h2 id="detail-title">PAKET VPS</h2>
-      <div class="katalog-sub" id="detail-sub">Pilih paket lu</div>
-      <div id="vps-banner" style="display:none"><div class="vps-banner"><b>⚡ ZUAN STORE - VPS MURAH ⚡</b><p>NVMe Gen4 | KVM | Full Root<br>Aktif 1-2 Menit. Tanpa Ribet.</p></div></div>
-      <div id="panel-banner" style="display:none"><div class="vps-banner"><b id="panel-banner-title">📦 ZUAN STORE - PANEL PTERO LEGAL 📦</b><p>Private Panel | Garansi Ganti 1x24 Jam<br>Aktif 5-15 Menit. Tanpa Ribet.</p></div></div>
-      <div id="toko-list" style="margin-top:12px"></div>
-      <div id="empty-produk" class="empty" style="display:none">Produk tidak ditemukan</div>
-      <div id="spec-box" style="display:none"></div>
-      <div id="durasi-box" style="display:none"></div>
-      <div id="lokasi-box" style="display:none"></div>
-      <div id="os-box" style="display:none"></div>
-      <div id="rincian-box" style="display:none"></div>
-      <div id="payment-box" style="display:none"></div>
-    </div>
-  </div>
-  <input id="search" placeholder="🔍 Cari panel 1GB, VPS 2GB..." oninput="renderProducts()" style="margin-top:12px">
-</div>
-<!-- 3C. CHECKOUT + BAYAR - FORM USERNAME / TELEGRAM -->
-<div class="sec" id="checkout" style="display:none"><h3>🧾 Checkout - Data Kamu</h3><div class="box"><b id="ck-nama">-</b><br><small id="ck-desc"></small><br><b id="ck-harga"></b><br><br><input id="ck-username" placeholder="Username Panel *Wajib"><input id="ck-tele" placeholder="Username Telegram (@username) *Wajib"><input id="ck-catatan" placeholder="Catatan: Request tambahan"><select id="ck-bayar"><option>QRIS</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>SALDO APP</option></select><button class="btn" onclick="buatOrder()">BUAT PESANAN →</button></div></div>
-<div class="sec" id="bayar-box" style="display:none"><h3>💳 Bayar / Isi Saldo</h3><div class="box" style="text-align:center"><b id="bayar-title">SCAN QRIS</b><p id="bayar-total">Total: -</p><div style="background:#eee;height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px">📷</div><br><button class="btn" onclick="sudahTopup()">✅ SAYA SUDAH BAYAR / TOPUP +10 POIN</button></div><br><button class="btn" onclick="kirimBukti()">✅ SAYA SUDAH BAYAR ORDER</button></div></div></div>
-
-<!-- ============================================================
-     4. RIWAYAT - LIST ORDER + APPROVE
-============================================================ -->
-<div id="page-riwayat" class="page"><div class="sec"><h3>🧾 Riwayat / Keranjang Order</h3><p style="font-size:12px;color:#888;margin-bottom:10px" id="riwayat-sub">Order yang masih PENDING tersimpan di sini. Klik LANJUT BAYAR untuk selesaikan pembayaran.</p><div id="riwayat-list"></div><div class="empty" id="riwayat-empty">Belum ada order - Yuk order dulu!</div><button class="step-back" style="margin-top:14px" onclick="go('home')">‹ KEMBALI KE HOME</button></div></div>
-
-<!-- ============================================================
-     5. MEMBER + LAINNYA
-============================================================ -->
-<div id="page-member" class="page"><div class="sec"><h3>👑 Member</h3><div class="box" style="text-align:center"><div style="font-size:36px">👤</div><h3 style="margin:8px 0">Member Area</h3><p>Total Poin: <b id="stat-point2">0</b> • Saldo: <b id="stat-saldo2">Rp 0</b></p><br><button class="btn" onclick="klikSaldo()">💳 ISI SALDO</button><br><br><button class="btn" onclick="bagikanToko()" style="background:#fff">🔗 BAGIKAN TOKO +20 POIN</button></div></div></div>
-<div id="page-lainnya" class="page"><div class="sec"><h3>⚙️ Lainnya</h3><div class="box" onclick="hubungiAdmin()">💬 Hubungi Admin ›</div><div class="box">❓ Cara Order Panel / VPS ›</div><div class="box">📜 Garansi: Panel error diganti 1x24 jam.</div></div></div>
-
-<!-- ============================================================
-     6. BOTTOM NAV
-============================================================ -->
+<div class="sec" id="checkout" style="display:none"><h3>Checkout — Data Anda</h3><div class="box"><b id="ck-nama">-</b><br><small id="ck-desc"></small><br><b id="ck-harga"></b><br><br><input id="ck-username" placeholder="Username Panel *Wajib"><input id="ck-tele" placeholder="Username Telegram (@username) *Wajib"><input id="ck-catatan" placeholder="Catatan: Request tambahan"><select id="ck-bayar"><option>QRIS</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>SALDO APP</option></select><button class="btn" onclick="buatOrder()">Buat Pesanan →</button></div></div>
+<div class="sec" id="bayar-box" style="display:none"><h3>Bayar / Isi Saldo</h3><div class="box" style="text-align:center"><b id="bayar-title">Scan QRIS</b><p id="bayar-total">Total: -</p><div style="background:#f3f4f6;height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:32px">📷</div><br><button class="btn" onclick="sudahTopup()">Saya Sudah Bayar / Topup +10 Poin</button></div><br><button class="btn" onclick="kirimBukti()">Saya Sudah Bayar Order</button></div></div></div>
+<div id="page-riwayat" class="page"><div class="sec"><h3>Riwayat / Keranjang Order</h3><p style="font-size:12px;color:#6b7280;margin-bottom:10px" id="riwayat-sub">Order yang masih PENDING tersimpan di sini. Klik Lanjut Bayar untuk selesaikan pembayaran.</p><div id="riwayat-list"></div><div class="empty" id="riwayat-empty">Belum ada order — Yuk order dulu!</div><button class="step-back" style="margin-top:14px" onclick="go('home')">‹ Kembali ke Home</button></div></div>
+<div id="page-member" class="page"><div class="sec"><h3>Member</h3><div class="box" style="text-align:center"><div style="font-size:32px">👤</div><h3 style="margin:8px 0">Member Area</h3><p>Total Poin: <b id="stat-point2">0</b> • Saldo: <b id="stat-saldo2">Rp 0</b></p><br><button class="btn" onclick="klikSaldo()">Isi Saldo</button><br><br><button class="btn" onclick="bagikanToko()" style="background:#fff">Bagikan Toko +20 Poin</button></div></div></div>
+<div id="page-lainnya" class="page"><div class="sec"><h3>Lainnya</h3><div class="box" onclick="hubungiAdmin()">Hubungi Admin ›</div><div class="box">Cara Order Panel / VPS ›</div><div class="box">Garansi: Panel error diganti 1x24 jam.</div></div></div>
 <div class="bottom">
   <div class="nav-item active" onclick="go('home',this)"><div>🏠</div>Home</div>
   <div class="nav-item" onclick="go('toko',this)"><div>🛒</div>Toko</div>
@@ -367,61 +306,13 @@ input,select{width:100%;background:#fff;border:3px solid #000;color:#111;padding
   <div class="nav-item" onclick="go('member',this)"><div>👤</div>Profil</div>
   <div class="nav-item" onclick="go('lainnya',this)"><div>🤖</div>Ubot</div>
 </div>
-
-<!-- ============================================================
-     7. MODAL BUKTI - POPUP LIAT BUKTI TF
-============================================================ -->
-<div class="modal" id="bukti-modal" onclick="this.classList.remove('open')"><div class="modal-box" onclick="event.stopPropagation()"><b id="modal-title">📸 Bukti Pembayaran</b><img id="modal-img" src=""><p id="modal-desc" style="font-size:12px;color:#666"></p><button class="btn" onclick="document.getElementById('bukti-modal').classList.remove('open')">TUTUP</button></div></div>
-
+<div class="modal" id="bukti-modal" onclick="this.classList.remove('open')"><div class="modal-box" onclick="event.stopPropagation()"><b id="modal-title">Bukti Pembayaran</b><img id="modal-img" src=""><p id="modal-desc" style="font-size:12px;color:#6b7280"></p><button class="btn" onclick="document.getElementById('bukti-modal').classList.remove('open')">Tutup</button></div></div>
 <script>
-/* ============================================================
-   8. DATA - EDIT HARGA DISINI AJA BANG!
-   8A = Owner, 8B = Harga Panel Legal/Ptero, 8C = List Produk
-============================================================ */
-// 8A. OWNER - GANTI ID / USERNAME DISINI
 const OWNER_ID = 8493708698;
 const OWNER2_USERNAME = "jsjsjson";
-let CURRENT_FILTER='PANEL_LEGAL';
-let PANEL_TYPE='LEGAL';
-let SELECTED_LOKASI='';
-let SELECTED_OS='Ubuntu';
-let SELECTED_VERSI='24.04 LTS';
-let SELECTED_PAY='';
-let BUKTI_UPLOADED=false;
-let BUKTI_DATA='';
-let SELECTED_DURASI='';
-let SELECTED_DURASI_HARGA=0;
-let SELECTED_PANEL_ID=null;
-let OPEN_PANEL='';
-const OS_DATA={
-  "Ubuntu":{ico:"🟠",vers:["26.04 LTS","24.04 LTS","22.04 LTS"],def:"24.04 LTS",desc:"Paling populer, tutorial paling banyak, cocok buat panel & bot"},
-  "Debian":{ico:"🔴",vers:["13","12"],def:"13",desc:"Paling stabil & irit RAM, buat server jangka panjang"},
-  "AlmaLinux":{ico:"🔵",vers:["10","9","8"],def:"10",desc:"Pengganti CentOS, cocok buat cPanel & hosting"},
-  "Rocky Linux":{ico:"🟢",vers:["10","9","8"],def:"10",desc:"RHEL 100% compatible, buat enterprise"},
-  "CentOS Stream":{ico:"⚪",vers:["10","9"],def:"9",desc:"Preview RHEL terbaru, buat testing & dev"},
-  "Fedora":{ico:"🔷",vers:["44","43"],def:"44",desc:"Paket paling baru, buat developer"},
-  "Alpine Linux":{ico:"🔷",vers:["3.24","3.22","3.21"],def:"3.24",desc:"Super ringan, buat Docker & container"},
-};
-// 8B. HARGA PANEL - EDIT HARGA DISINI, FORMAT: ["1 DAY", harga, "label"]
-const PANEL_PRICES={
-  LEGAL:{
-    "Panel 1GB":[["1 DAY",1000,"Coba dulu"],["3 DAY",2000,"Hemat"],["5 DAY",3000,"Hemat"],["7 DAY",3500,"Paling laris"],["14 DAY",4500,"⭐ HEMAT"],["30 DAY",5000,"⭐ PALING HEMAT"]],
-    "Panel 2GB":[["1 DAY",1500,"Coba dulu"],["3 DAY",3000,"Hemat"],["5 DAY",4500,"Hemat"],["7 DAY",5500,"Paling laris"],["14 DAY",7000,"⭐ HEMAT"],["30 DAY",8000,"⭐ PALING HEMAT"]],
-    "Panel 3GB":[["1 DAY",2000,"Coba dulu"],["3 DAY",4000,"Hemat"],["5 DAY",6000,"Hemat"],["7 DAY",7500,"Paling laris"],["14 DAY",9500,"⭐ HEMAT"],["30 DAY",11000,"⭐ PALING HEMAT"]],
-    "Panel 4GB":[["1 DAY",2500,"Coba dulu"],["3 DAY",5000,"Hemat"],["5 DAY",8000,"Hemat"],["7 DAY",10000,"Paling laris"],["14 DAY",13000,"⭐ HEMAT"],["30 DAY",15000,"⭐ PALING HEMAT"]],
-    "Panel 5GB":[["1 DAY",3000,"Coba dulu"],["3 DAY",6000,"Hemat"],["5 DAY",10000,"Hemat"],["7 DAY",12500,"Paling laris"],["14 DAY",16000,"⭐ HEMAT"],["30 DAY",19000,"⭐ PALING HEMAT"]],
-    "Panel Unlimited":[["1 DAY",4000,"Coba dulu"],["3 DAY",8000,"Hemat"],["5 DAY",13000,"Hemat"],["7 DAY",16000,"Paling laris"],["14 DAY",21000,"⭐ HEMAT"],["30 DAY",25000,"⭐ PALING HEMAT"]]
-  },
-  PTERO:{
-    "Panel 1GB":[["1 DAY",500,"Coba dulu"],["3 DAY",1000,"Hemat"],["5 DAY",1500,"Hemat"],["7 DAY",2000,"Paling laris"],["14 DAY",2500,"⭐ HEMAT"],["30 DAY",3000,"⭐ PALING HEMAT"]],
-    "Panel 2GB":[["1 DAY",800,"Coba dulu"],["3 DAY",1500,"Hemat"],["5 DAY",2500,"Hemat"],["7 DAY",3000,"Paling laris"],["14 DAY",4000,"⭐ HEMAT"],["30 DAY",5000,"⭐ PALING HEMAT"]],
-    "Panel 3GB":[["1 DAY",1000,"Coba dulu"],["3 DAY",2000,"Hemat"],["5 DAY",3500,"Hemat"],["7 DAY",4500,"Paling laris"],["14 DAY",6000,"⭐ HEMAT"],["30 DAY",7000,"⭐ PALING HEMAT"]],
-    "Panel 4GB":[["1 DAY",1500,"Coba dulu"],["3 DAY",3000,"Hemat"],["5 DAY",5000,"Hemat"],["7 DAY",6500,"Paling laris"],["14 DAY",8500,"⭐ HEMAT"],["30 DAY",10000,"⭐ PALING HEMAT"]],
-    "Panel 5GB":[["1 DAY",2000,"Coba dulu"],["3 DAY",4000,"Hemat"],["5 DAY",6500,"Hemat"],["7 DAY",8500,"Paling laris"],["14 DAY",11000,"⭐ HEMAT"],["30 DAY",13000,"⭐ PALING HEMAT"]],
-    "Panel Unlimited":[["1 DAY",2500,"Coba dulu"],["3 DAY",5000,"Hemat"],["5 DAY",8000,"Hemat"],["7 DAY",10000,"Paling laris"],["14 DAY",14000,"⭐ HEMAT"],["30 DAY",17000,"⭐ PALING HEMAT"]]
-  }
-};
-// 8C. LIST PRODUK - EDIT NAMA / DESKRIPSI / SPESIFIKASI PANEL & VPS DISINI
+let CURRENT_FILTER='PANEL_LEGAL';let PANEL_TYPE='LEGAL';let SELECTED_LOKASI='';let SELECTED_OS='Ubuntu';let SELECTED_VERSI='24.04 LTS';let SELECTED_PAY='';let BUKTI_UPLOADED=false;let BUKTI_DATA='';let SELECTED_DURASI='';let SELECTED_DURASI_HARGA=0;let SELECTED_PANEL_ID=null;let OPEN_PANEL='';
+const OS_DATA={"Ubuntu":{ico:"🟠",vers:["26.04 LTS","24.04 LTS","22.04 LTS"],def:"24.04 LTS",desc:"Paling populer, tutorial paling banyak, cocok buat panel & bot"},"Debian":{ico:"🔴",vers:["13","12"],def:"13",desc:"Paling stabil & irit RAM, buat server jangka panjang"},"AlmaLinux":{ico:"🔵",vers:["10","9","8"],def:"10",desc:"Pengganti CentOS, cocok buat cPanel & hosting"},"Rocky Linux":{ico:"🟢",vers:["10","9","8"],def:"10",desc:"RHEL 100% compatible, buat enterprise"},"CentOS Stream":{ico:"⚪",vers:["10","9"],def:"9",desc:"Preview RHEL terbaru, buat testing & dev"},"Fedora":{ico:"🔷",vers:["44","43"],def:"44",desc:"Paket paling baru, buat developer"},"Alpine Linux":{ico:"🔷",vers:["3.24","3.22","3.21"],def:"3.24",desc:"Super ringan, buat Docker & container"}};
+const PANEL_PRICES={LEGAL:{"Panel 1GB":[["1 DAY",1000,"Coba dulu"],["3 DAY",2000,"Hemat"],["5 DAY",3000,"Hemat"],["7 DAY",3500,"Paling laris"],["14 DAY",4500,"Hemat"],["30 DAY",5000,"Paling Hemat"]],"Panel 2GB":[["1 DAY",1500,"Coba dulu"],["3 DAY",3000,"Hemat"],["5 DAY",4500,"Hemat"],["7 DAY",5500,"Paling laris"],["14 DAY",7000,"Hemat"],["30 DAY",8000,"Paling Hemat"]],"Panel 3GB":[["1 DAY",2000,"Coba dulu"],["3 DAY",4000,"Hemat"],["5 DAY",6000,"Hemat"],["7 DAY",7500,"Paling laris"],["14 DAY",9500,"Hemat"],["30 DAY",11000,"Paling Hemat"]],"Panel 4GB":[["1 DAY",2500,"Coba dulu"],["3 DAY",5000,"Hemat"],["5 DAY",8000,"Hemat"],["7 DAY",10000,"Paling laris"],["14 DAY",13000,"Hemat"],["30 DAY",15000,"Paling Hemat"]],"Panel 5GB":[["1 DAY",3000,"Coba dulu"],["3 DAY",6000,"Hemat"],["5 DAY",10000,"Hemat"],["7 DAY",12500,"Paling laris"],["14 DAY",16000,"Hemat"],["30 DAY",19000,"Paling Hemat"]],"Panel Unlimited":[["1 DAY",4000,"Coba dulu"],["3 DAY",8000,"Hemat"],["5 DAY",13000,"Hemat"],["7 DAY",16000,"Paling laris"],["14 DAY",21000,"Hemat"],["30 DAY",25000,"Paling Hemat"]]},PTERO:{"Panel 1GB":[["1 DAY",500,"Coba dulu"],["3 DAY",1000,"Hemat"],["5 DAY",1500,"Hemat"],["7 DAY",2000,"Paling laris"],["14 DAY",2500,"Hemat"],["30 DAY",3000,"Paling Hemat"]],"Panel 2GB":[["1 DAY",800,"Coba dulu"],["3 DAY",1500,"Hemat"],["5 DAY",2500,"Hemat"],["7 DAY",3000,"Paling laris"],["14 DAY",4000,"Hemat"],["30 DAY",5000,"Paling Hemat"]],"Panel 3GB":[["1 DAY",1000,"Coba dulu"],["3 DAY",2000,"Hemat"],["5 DAY",3500,"Hemat"],["7 DAY",4500,"Paling laris"],["14 DAY",6000,"Hemat"],["30 DAY",7000,"Paling Hemat"]],"Panel 4GB":[["1 DAY",1500,"Coba dulu"],["3 DAY",3000,"Hemat"],["5 DAY",5000,"Hemat"],["7 DAY",6500,"Paling laris"],["14 DAY",8500,"Hemat"],["30 DAY",10000,"Paling Hemat"]],"Panel 5GB":[["1 DAY",2000,"Coba dulu"],["3 DAY",4000,"Hemat"],["5 DAY",6500,"Hemat"],["7 DAY",8500,"Paling laris"],["14 DAY",11000,"Hemat"],["30 DAY",13000,"Paling Hemat"]],"Panel Unlimited":[["1 DAY",2500,"Coba dulu"],["3 DAY",5000,"Hemat"],["5 DAY",8000,"Hemat"],["7 DAY",10000,"Paling laris"],["14 DAY",14000,"Hemat"],["30 DAY",17000,"Paling Hemat"]]}};
 let PRODUCTS=[
  {id:1,name:"Panel 1GB",cat:"PANEL",price:5000,old:8000,emoji:"🖥️",desc:"Panel 1GB RAM • Private • Garansi",vcpu:"50%",ram:"1GB",disk:"10GB",spec:"RAM -> 1GB\nDISK -> 10GB NVMe\nCPU -> 50%",spesifikasi:"Panel hemat buat 1 bot WA / Telegram ringan, belajar bot, dan coba-coba. Cocok buat pemula yang baru mulai.",panelFitur:"1 Bot WA / Telegram ringan • NodeJS / Python • File Manager • Console • Backup manual",panelCocok:"Pemula • Belajar bot • 1 bot ringan"},
  {id:2,name:"Panel 2GB",cat:"PANEL",price:8000,old:10000,emoji:"🖥️",desc:"Panel 2GB RAM • Private • Garansi",vcpu:"100%",ram:"2GB",disk:"20GB",spec:"RAM -> 2GB\nDISK -> 20GB NVMe\nCPU -> 100%",spesifikasi:"Panel paling laris buat 2-3 bot, bot + web kecil. Stabil, gak gampang restart sendiri.",panelFitur:"2-3 Bot • NodeJS / Python / PHP • Database MySQL • File Manager • Backup • Subdomain",panelCocok:"Jualan bot kecil • 2-3 bot • Bot + web"},
@@ -448,66 +339,47 @@ function saveAll(){localStorage.setItem('zuan_orders',JSON.stringify(ORDERS));lo
 function tambahPoin(j,n){POIN+=j;saveAll();updateHome();alert('🎉 +'+j+' Poin! '+n+'\nTotal Poin: '+POIN);}
 function getRole(id, username){ if(id===OWNER_ID) return 'OWNER'; if(username && username.toLowerCase()===OWNER2_USERNAME.toLowerCase()) return 'OWNER 2'; return 'MEMBER'; }
 function bisaEditHarga(){ return MY_ROLE==='OWNER' || MY_ROLE==='OWNER 2'; }
-try{
-  if(window.Telegram&&Telegram.WebApp){
-    Telegram.WebApp.ready();Telegram.WebApp.expand();
-    let u=Telegram.WebApp.initDataUnsafe?.user;
-    if(u){ TG_USER=u; MY_ROLE=getRole(u.id, u.username); REF_CODE='ZUAN-'+(u.id.toString().slice(-4).toUpperCase()); document.getElementById('member-name').innerText=u.first_name||'zuan'; document.getElementById('member-id').innerText='ID: '+u.id+' • @'+(u.username||'-'); document.getElementById('greet-text').innerText=MY_ROLE==='MEMBER' ? 'Selamat datang kembali, '+(u.first_name||'zuan')+' 👋' : MY_ROLE==='OWNER' ? 'Selamat datang, BOSS ZUAN 👑🔥' : 'Selamat datang, OWNER 2 👑'; document.getElementById('greet-sub').innerText=MY_ROLE==='MEMBER' ? 'Seneng banget lu mampir lagi. Panel & VPS lu udah siap, tinggal gas order. Butuh apa hari ini?' : MY_ROLE==='OWNER' ? 'Toko lu rame hari ini boss. Cek pendapatan bulan ini di bawah, ada '+ORDERS.length+' order masuk.' : 'Halo Owner 2, lu bisa ubah harga & produk ya. Pendapatan disensor ****.'; if(u.photo_url) document.getElementById('member-avatar').innerHTML='<img src="'+u.photo_url+'">'; }
-  }
-}catch(e){}
+try{ if(window.Telegram&&Telegram.WebApp){ Telegram.WebApp.ready();Telegram.WebApp.expand(); let u=Telegram.WebApp.initDataUnsafe?.user; if(u){ TG_USER=u; MY_ROLE=getRole(u.id, u.username); REF_CODE='ZUAN-'+(u.id.toString().slice(-4).toUpperCase()); document.getElementById('member-name').innerText=u.first_name||'zuan'; document.getElementById('member-id').innerText='ID: '+u.id+' • @'+(u.username||'-'); document.getElementById('greet-text').innerText=MY_ROLE==='MEMBER' ? 'Selamat datang kembali, '+(u.first_name||'zuan') : MY_ROLE==='OWNER' ? 'Selamat datang, BOSS ZUAN' : 'Selamat datang, OWNER 2'; document.getElementById('greet-sub').innerText=MY_ROLE==='MEMBER' ? 'Panel & VPS Anda sudah siap. Silakan lanjutkan pemesanan Anda.' : MY_ROLE==='OWNER' ? 'Toko Anda rame hari ini. Cek pendapatan bulan ini di bawah, ada '+ORDERS.length+' order masuk.' : 'Halo Owner 2, Anda bisa ubah harga & produk. Pendapatan disensor ****.'; if(u.photo_url) document.getElementById('member-avatar').innerHTML='<img src="'+u.photo_url+'">'; } } }catch(e){}
 document.getElementById('ref-code').innerText=REF_CODE;
 document.getElementById('ref-badge').innerText='REF: '+REF_CODE;
-
-/* ============================================================
-   9. HOME LOGIC - PINDAH HALAMAN, UPDATE SALDO, POIN, ROLE
-============================================================ */
+function animateCount(el, target, prefix){ if(!el) return; let start=0; let dur=900; let t0=performance.now(); function step(now){ let p=Math.min((now-t0)/dur,1); let eased=1-Math.pow(1-p,3); let val=Math.floor(start+(target-start)*eased); el.innerText=(prefix||'')+val.toLocaleString('id-ID'); if(p<1) requestAnimationFrame(step); } requestAnimationFrame(step); }
+function animateChart(){ document.querySelectorAll('#live-chart .bar').forEach(b=>{ let h=10+Math.floor(Math.random()*40); b.style.height=h+'px'; }); }
+const FEED_POOL=["Baru saja • Ada yang melihat Panel 1GB","Baru saja • Ada yang cek VPS 4GB","1 menit lalu • Order Panel 2GB - 7 DAY berhasil","2 menit lalu • Ada yang top up saldo 20K +20 Poin","3 menit lalu • Ada yang tanya CS soal garansi","4 menit lalu • Order Panel UNLI - 30 DAY masuk","5 menit lalu • Ada yang bagikan link toko +20 Poin","6 menit lalu • VPS 2GB aktif, siap dipake"];
+let feedIdx=0;
+function pushFeed(){ let list=document.getElementById('live-feed-list'); if(!list) return; feedIdx=(feedIdx+1)%FEED_POOL.length; let div=document.createElement('div'); div.className='live-feed-item'; div.innerHTML='<span class="dot"></span><span>'+FEED_POOL[feedIdx]+'</span>'; list.prepend(div); while(list.children.length>3) list.removeChild(list.lastChild); }
 function go(page,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));if(!document.getElementById('page-'+page))page='home';document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo({top:0});if(page==='riwayat')renderRiwayat();if(page==='home')updateHome();if(page==='toko'){kembaliKeToko();}}
 function updateHome(){
   let total=ORDERS.reduce((s,o)=>s+o.harga,0);
   let pelangganUnik=new Set(ORDERS.map(o=>(o.tele||'').toLowerCase().trim()).filter(x=>x && x!=='demo' && !x.includes('test') && !x.includes('coba'))).size;
-  document.getElementById('total-pelanggan').innerText=pelangganUnik;
+  animateCount(document.getElementById('total-pelanggan'), pelangganUnik, '');
   let now=new Date(), bln=now.getMonth(), thn=now.getFullYear();
   let orderBulan=ORDERS.filter(o=>{if(o.ts){let d=new Date(o.ts);return d.getMonth()===bln && d.getFullYear()===thn;}return true;});
   let pendapatanBulan=orderBulan.reduce((s,o)=>s+o.harga,0);
   document.getElementById('bulan-text').innerText=now.toLocaleString('id-ID',{month:'long',year:'numeric'})+' • Real-time';
-  if(MY_ROLE==='OWNER 2'){ document.getElementById('pendapatan-bulan').innerText='Rp ****'; document.getElementById('order-bulan-text').innerText='**** Order • Disensor'; document.getElementById('dash-masuk').innerText='Rp ****'; document.getElementById('dash-total').innerText='Rp ****'; } else { document.getElementById('pendapatan-bulan').innerText='Rp '+pendapatanBulan.toLocaleString('id-ID'); document.getElementById('order-bulan-text').innerText=orderBulan.length+' Order • Bulan Ini'; document.getElementById('dash-masuk').innerText='Rp '+total.toLocaleString('id-ID'); document.getElementById('dash-total').innerText='Rp '+total.toLocaleString('id-ID'); }
+  if(MY_ROLE==='OWNER 2'){ document.getElementById('pendapatan-bulan').innerText='Rp ****'; document.getElementById('order-bulan-text').innerText='**** Order • Disensor'; document.getElementById('dash-masuk').innerText='Rp ****'; document.getElementById('dash-total').innerText='Rp ****'; } else { animateCount(document.getElementById('pendapatan-bulan'), pendapatanBulan, 'Rp '); document.getElementById('order-bulan-text').innerText=orderBulan.length+' Order • Bulan Ini'; animateCount(document.getElementById('dash-masuk'), total, 'Rp '); animateCount(document.getElementById('dash-total'), total, 'Rp '); }
   document.getElementById('role-text').innerText=MY_ROLE; document.getElementById('role-badge').innerText=MY_ROLE; document.getElementById('role-badge').className='badge '+(MY_ROLE==='OWNER'?'badge-owner':MY_ROLE==='OWNER 2'?'badge-owner2':'badge-member');
-  document.getElementById('role-desc').innerText=MY_ROLE==='OWNER'?'Kamu login sebagai Owner - Pemilik Toko':MY_ROLE==='OWNER 2'?'Kamu login sebagai Owner 2 - Partner Toko (Pendapatan ****)':'Kamu login sebagai Member';
-  document.getElementById('role-sub').innerText=MY_ROLE==='OWNER'?'Pemilik Toko 👑':MY_ROLE==='OWNER 2'?'Partner Toko 👑':'Pelanggan Setia';
-  if(bisaEditHarga()){ document.getElementById('admin-box').style.display='block'; document.getElementById('admin-role-text').innerText=MY_ROLE; document.getElementById('admin-desc').innerText=MY_ROLE==='OWNER' ? 'Lu bisa ubah harga & produk. Lu liat pendapatan asli.' : 'Lu bisa ubah harga & produk. Pendapatan lu disensor ****, cuma Owner utama yang liat asli.'; document.getElementById('toko-admin-hint').style.display='block'; let need=ORDERS.filter(o=>o.status==='MENUNGGU VERIFIKASI').length; let n=document.getElementById('admin-approve-notif'); if(n){ n.style.display=need?'block':'none'; n.innerText='🔔 ADA '+need+' ORDER BARU BUTUH APPROVE - KLIK UNTUK CEK'; } }
-  document.getElementById('stat-saldo').innerText='Rp '+SALDO.toLocaleString('id-ID'); document.getElementById('stat-point').innerText=POIN; document.getElementById('stat-order').innerText=ORDERS.length;
+  document.getElementById('role-desc').innerText=MY_ROLE==='OWNER'?'Anda login sebagai Owner - Pemilik Toko':MY_ROLE==='OWNER 2'?'Anda login sebagai Owner 2 - Partner Toko (Pendapatan ****)':'Anda login sebagai Member';
+  document.getElementById('role-sub').innerText=MY_ROLE==='OWNER'?'Pemilik Toko':MY_ROLE==='OWNER 2'?'Partner Toko':'Pelanggan Setia';
+  if(bisaEditHarga()){ document.getElementById('admin-box').style.display='block'; document.getElementById('admin-role-text').innerText=MY_ROLE; document.getElementById('admin-desc').innerText=MY_ROLE==='OWNER' ? 'Anda bisa ubah harga & produk. Anda melihat pendapatan asli.' : 'Anda bisa ubah harga & produk. Pendapatan disensor ****, hanya Owner utama yang melihat asli.'; document.getElementById('toko-admin-hint').style.display='block'; let need=ORDERS.filter(o=>o.status==='MENUNGGU VERIFIKASI').length; let n=document.getElementById('admin-approve-notif'); if(n){ n.style.display=need?'block':'none'; n.innerText='ADA '+need+' ORDER BARU BUTUH APPROVE - KLIK UNTUK CEK'; } }
+  animateCount(document.getElementById('stat-saldo'), SALDO, 'Rp ');
+  animateCount(document.getElementById('stat-point'), POIN, '');
+  animateCount(document.getElementById('stat-order'), ORDERS.length, '');
   if(document.getElementById('stat-saldo2'))document.getElementById('stat-saldo2').innerText='Rp '+SALDO.toLocaleString('id-ID'); if(document.getElementById('stat-point2'))document.getElementById('stat-point2').innerText=POIN;
-  document.getElementById('dash-order').innerText=ORDERS.length+' Order'; document.getElementById('dash-update').innerText='Update: '+new Date().toLocaleTimeString('id-ID')+' • Real-time';
-  let lvl='🏅 BRONZE', prog=Math.min(ORDERS.length/5*100,100); if(MY_ROLE!=='MEMBER') lvl='👑 '+MY_ROLE; else if(ORDERS.length>=30)lvl='🏅 SULTAN';else if(ORDERS.length>=15)lvl='🏅 GOLD';else if(ORDERS.length>=5)lvl='🏅 SILVER';
-  document.getElementById('member-level').innerText=lvl; document.getElementById('prog-text').innerText=ORDERS.length+' / 5 order'; document.getElementById('prog-fill').style.width=prog+'%';
-  document.getElementById('stat-hint').innerText=SALDO===0?'Saldo lu masih 0, klik SALDO untuk isi saldo yuk':'Saldo lu ada Rp '+SALDO.toLocaleString('id-ID')+', klik SALDO untuk langsung belanja di Toko';
+  document.getElementById('dash-order').innerText=ORDERS.length+' Order';
+  document.getElementById('dash-update').innerText='Update: '+new Date().toLocaleTimeString('id-ID')+' • LIVE • Auto-refresh tiap 3 detik';
+  let lvl='BRONZE', prog=Math.min(ORDERS.length/5*100,100); if(MY_ROLE!=='MEMBER') lvl=MY_ROLE; else if(ORDERS.length>=30)lvl='SULTAN';else if(ORDERS.length>=15)lvl='GOLD';else if(ORDERS.length>=5)lvl='SILVER';
+  document.getElementById('member-level').innerText=lvl; document.getElementById('prog-text').innerText=ORDERS.length+' / 5 order'; setTimeout(()=>{document.getElementById('prog-fill').style.width=prog+'%';},100);
+  document.getElementById('stat-hint').innerText=SALDO===0?'Saldo Anda masih 0, klik Saldo untuk isi saldo':'Saldo Anda ada Rp '+SALDO.toLocaleString('id-ID')+', klik Saldo untuk langsung belanja di Toko';
 }
-function klikSaldo(){if(SALDO===0){document.getElementById('bayar-title').innerText='💳 ISI SALDO APP';document.getElementById('bayar-total').innerText='Isi saldo via QRIS. Minimal Rp 10.000';document.getElementById('bayar-box').style.display='block';go('toko');setTimeout(()=>document.getElementById('bayar-box').scrollIntoView({behavior:'smooth'}),100);}else{alert('Saldo lu ada Rp '+SALDO.toLocaleString('id-ID')+'\nGas belanja di Toko!');go('toko');}}
-function klikPoin(){alert('🎁 CARA DAPET POIN:\n1. Order berhasil = +10\n2. Top up saldo = +10\n3. Bagikan link = +20\n4. Ajak temen pake '+REF_CODE+' = +50\nTotal Poin: '+POIN);}
+function klikSaldo(){if(SALDO===0){document.getElementById('bayar-title').innerText='Isi Saldo App';document.getElementById('bayar-total').innerText='Isi saldo via QRIS. Minimal Rp 10.000';document.getElementById('bayar-box').style.display='block';go('toko');setTimeout(()=>document.getElementById('bayar-box').scrollIntoView({behavior:'smooth'}),100);}else{alert('Saldo Anda ada Rp '+SALDO.toLocaleString('id-ID')+'\nGas belanja di Toko!');go('toko');}}
+function klikPoin(){alert('CARA DAPET POIN:\n1. Order berhasil = +10\n2. Top up saldo = +10\n3. Bagikan link = +20\n4. Ajak temen pake '+REF_CODE+' = +50\nTotal Poin: '+POIN);}
 function sudahTopup(){let n=prompt('Mau top up berapa?','10000');if(!n)return;SALDO+=parseInt(n)||0;tambahPoin(10,'Top up saldo berhasil!');document.getElementById('bayar-box').style.display='none';}
 function salinRef(){if(navigator.clipboard)navigator.clipboard.writeText(REF_CODE);alert('Kode referral tersalin: '+REF_CODE);}
 function bagikanToko(){let l='https://t.me/zuanstore?start='+REF_CODE;if(navigator.clipboard)navigator.clipboard.writeText(l);tambahPoin(20,'Bagikan link toko!');}
 function gantiApi(){let k=prompt('API Key baru:','ZUAN-DEMO-123');if(k)document.getElementById('api-key-text').innerText=k;}
 function salinTeks(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('Tersalin: '+t);}
-
-/* ============================================================
-   10. TOKO LOGIC - BUKA KATEGORI, LIST PRODUK, EDIT PRODUK
-============================================================ */
 function showOnlyStep(step){ ['spec-box','durasi-box','lokasi-box','os-box','rincian-box','payment-box'].forEach(id=>{document.getElementById(id).style.display='none'}); if(step) document.getElementById(step).style.display='block'; }
-function bukaKategori(cat){
-  CURRENT_FILTER=cat;
-  if(cat==='PANEL_LEGAL') PANEL_TYPE='LEGAL';
-  if(cat==='PANEL_PTERO') PANEL_TYPE='PTERO';
-  document.getElementById('toko-main').style.display='none';
-  document.getElementById('toko-detail').style.display='block';
-  if(cat==='PANEL_LEGAL'){ document.getElementById('detail-title').innerText='📦 PANEL PTERO LEGAL'; document.getElementById('detail-sub').innerText='Mulai Rp 1.000 / Hari • Pilih paket panel lu'; document.getElementById('panel-banner').style.display='block'; document.getElementById('panel-banner-title').innerText='📦 ZUAN STORE - PANEL PTERO LEGAL 📦'; }
-  else if(cat==='PANEL_PTERO'){ document.getElementById('detail-title').innerText='🔥 PANEL PTERO'; document.getElementById('detail-sub').innerText='Mulai Rp 500 / Hari • Paling murah • Pilih paket panel lu'; document.getElementById('panel-banner').style.display='block'; document.getElementById('panel-banner-title').innerText='🔥 ZUAN STORE - PANEL PTERO (MURAH) 🔥'; }
-  else if(cat==='VPS'){ document.getElementById('detail-title').innerText='☁️ PAKET VPS PALING LARIS'; document.getElementById('detail-sub').innerText='Pilih paket VPS lu'; }
-  else { document.getElementById('detail-title').innerText='💳 TOPUP SALDO APP'; document.getElementById('detail-sub').innerText='Pilih nominal top up lu'; }
-  document.getElementById('vps-banner').style.display = cat==='VPS' ? 'block' : 'none';
-  if(cat!=='PANEL_LEGAL' && cat!=='PANEL_PTERO') document.getElementById('panel-banner').style.display='none';
-  showOnlyStep(null); renderProducts();
-}
+function bukaKategori(cat){ CURRENT_FILTER=cat; if(cat==='PANEL_LEGAL') PANEL_TYPE='LEGAL'; if(cat==='PANEL_PTERO') PANEL_TYPE='PTERO'; document.getElementById('toko-main').style.display='none'; document.getElementById('toko-detail').style.display='block'; if(cat==='PANEL_LEGAL'){ document.getElementById('detail-title').innerText='Panel Ptero Legal'; document.getElementById('detail-sub').innerText='Mulai Rp 1.000 / Hari • Pilih paket panel Anda'; document.getElementById('panel-banner').style.display='block'; document.getElementById('panel-banner-title').innerText='ZUAN STORE — PANEL PTERO LEGAL'; } else if(cat==='PANEL_PTERO'){ document.getElementById('detail-title').innerText='Panel Ptero'; document.getElementById('detail-sub').innerText='Mulai Rp 500 / Hari • Paling murah • Pilih paket panel Anda'; document.getElementById('panel-banner').style.display='block'; document.getElementById('panel-banner-title').innerText='ZUAN STORE — PANEL PTERO (MURAH)'; } else if(cat==='VPS'){ document.getElementById('detail-title').innerText='Paket VPS Paling Laris'; document.getElementById('detail-sub').innerText='Pilih paket VPS Anda'; } else { document.getElementById('detail-title').innerText='Topup Saldo App'; document.getElementById('detail-sub').innerText='Pilih nominal top up Anda'; } document.getElementById('vps-banner').style.display = cat==='VPS' ? 'block' : 'none'; if(cat!=='PANEL_LEGAL' && cat!=='PANEL_PTERO') document.getElementById('panel-banner').style.display='none'; showOnlyStep(null); renderProducts(); }
 function kembaliKeToko(){ document.getElementById('toko-main').style.display='block'; document.getElementById('toko-detail').style.display='none'; document.getElementById('checkout').style.display='none'; showOnlyStep(null); }
 function kembaliKePaketVPS(){ SELECTED_LOKASI=''; SELECTED_OS='Ubuntu'; SELECTED_VERSI='24.04 LTS'; SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA=''; window._selected=null; showOnlyStep(null); document.getElementById('checkout').style.display='none'; CURRENT_FILTER='VPS'; renderProducts(); document.getElementById('toko-list').scrollIntoView({behavior:'smooth'}); }
 function kembaliKePaketPanel(){ SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA=''; SELECTED_DURASI=''; SELECTED_DURASI_HARGA=0; window._selected=null; showOnlyStep(null); document.getElementById('checkout').style.display='none'; CURRENT_FILTER=PANEL_TYPE==='PTERO'?'PANEL_PTERO':'PANEL_LEGAL'; renderProducts(); document.getElementById('toko-list').scrollIntoView({behavior:'smooth'}); }
@@ -517,275 +389,61 @@ function kembaliKeSpesifikasi(){ showOnlyStep('spec-box'); document.getElementBy
 function kembaliKeDurasi(){ showOnlyStep('durasi-box'); document.getElementById('durasi-box').scrollIntoView({behavior:'smooth'}); }
 function kembaliKeLokasi(){ showOnlyStep('lokasi-box'); document.getElementById('lokasi-box').scrollIntoView({behavior:'smooth'}); }
 function kembaliKeRincian(){ showOnlyStep('rincian-box'); document.getElementById('rincian-box').scrollIntoView({behavior:'smooth'}); }
-function cardHTML(p){ let editBtn = bisaEditHarga() ? `<button class="edit-btn" onclick="event.stopPropagation();editProduk(${p.id})">✏️ EDIT HARGA / PRODUK</button>` : ''; return `<div class="card"><div class="ico">${p.emoji}</div><h4>${p.name}</h4><small>${p.desc}</small><div class="price">Mulai Rp 1.000 / Hari</div><button class="buy" onclick="pilihProduk(${p.id})">LIHAT SPESIFIKASI</button>${editBtn}</div>`; }
-function itemHTML(p){
-  let edit = bisaEditHarga() ? `<span class="edit-mini" onclick="event.stopPropagation();editProduk(${p.id})">✏️ EDIT</span>` : '';
-  let desc = p.spec ? p.spec : p.desc;
-  let btnText = p.cat==='VPS' ? '👁️ LIHAT SPESIFIKASI '+p.name.toUpperCase() : p.cat==='PANEL' ? '👁️ LIHAT SPESIFIKASI '+p.name.toUpperCase() : '💳 TOP UP '+p.name.toUpperCase();
-  let hargaHtml = p.cat==='PANEL' ? `<div class="harga">Mulai<br><small>Rp 1.000 / Hari</small></div>` : `<div class="harga">Rp ${p.price.toLocaleString('id-ID')}<br><small>${p.cat==='VPS'?'/Bln':'30 Hari'}</small></div>`;
-  return `<div class="toko-item"><div class="toko-item-head"><div><b>${p.emoji} ${p.name}</b><small>${desc}</small>${edit}</div>${hargaHtml}</div><button class="pilih-btn" onclick="pilihProduk(${p.id})">${btnText}</button></div>`;
-}
-function editProduk(id){ if(!bisaEditHarga()) return alert('Lu gak punya akses edit harga!'); let p=PRODUCTS.find(x=>x.id===id); let hargaBaru=prompt('Ubah harga untuk '+p.name+'\nHarga sekarang: Rp '+p.price,' '+p.price); if(hargaBaru===null) return; let namaBaru=prompt('Ubah nama produk (kosongin kalo gak mau ubah):',p.name); let descBaru=prompt('Ubah deskripsi produk:',p.desc); p.price=parseInt(hargaBaru)||p.price; if(namaBaru) p.name=namaBaru; if(descBaru) p.desc=descBaru; saveAll(); renderProducts(); updateHome(); alert('✅ Harga / Produk berhasil diubah!\n'+p.name+' jadi Rp '+p.price.toLocaleString('id-ID')); }
-function tambahProduk(){ if(!bisaEditHarga()) return alert('Gak bisa!'); let nama=prompt('Nama produk baru:','Panel 8GB'); if(!nama) return; let harga=parseInt(prompt('Harga:','20000')||'0'); if(!harga) return; let cat=prompt('Kategori: PANEL / VPS / TOPUP','PANEL')||'PANEL'; let desc=prompt('Deskripsi:','Panel 8GB RAM, 30 hari')||''; PRODUCTS.push({id:Date.now(),name:nama,cat:cat.toUpperCase(),price:harga,old:harga,emoji:cat.toUpperCase()==='VPS'?'☁️':cat.toUpperCase()==='TOPUP'?'💳':'🖥️',desc,vcpu:"-",ram:"-",disk:"-",spesifikasi:desc}); saveAll(); renderProducts(); alert('✅ Produk ditambah: '+nama); }
-function renderProducts(){
-  let q=(document.getElementById('search')?.value||'').toLowerCase();
-  let list=PRODUCTS.filter(p=> (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-  document.getElementById('home-products').innerHTML=PRODUCTS.filter(p=>p.cat==='PANEL').slice(0,6).map(cardHTML).join('');
-  let filtered=[];
-  if(CURRENT_FILTER==='PANEL_LEGAL' || CURRENT_FILTER==='PANEL_PTERO') filtered=list.filter(p=>p.cat==='PANEL');
-  else filtered=list.filter(p=>p.cat===CURRENT_FILTER);
-  document.getElementById('toko-list').innerHTML=filtered.map(itemHTML).join('');
-  document.getElementById('empty-produk').style.display=filtered.length?'none':'block';
-}
-
-/* ============================================================
-   11. PANEL LOGIC - SPESIFIKASI + DURASI 1-30 DAY
-   Mau ubah tulisan spesifikasi? Edit di PRODUCTS (8C) + PANEL_PRICES (8B)
-============================================================ */
-function pilihProduk(id){
-  let p=PRODUCTS.find(x=>x.id===id);
-  window._selected=p;
-  SELECTED_LOKASI=''; SELECTED_OS='Ubuntu'; SELECTED_VERSI='24.04 LTS'; SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA=''; SELECTED_DURASI=''; SELECTED_DURASI_HARGA=0;
-  showOnlyStep(null);
-  if(p.cat==='PANEL'){
-    let label=PANEL_TYPE==='PTERO'?'PANEL PTERO':'PANEL PTERO LEGAL';
-    let box=document.getElementById('spec-box'); box.style.display='block';
-    box.innerHTML=`
-    <button class="step-back" onclick="kembaliKeListPanel()">‹ KEMBALI KE ${label}</button>
-    <div class="spec-card">
-      <div class="spec-head"><div><b>📦 Spesifikasi ${p.name}</b><p>${label}<br>Panel Pterodactyl Private • Garansi Ganti 1x24 Jam</p></div><span class="spec-badge">📦 Panel Private</span></div>
-      <div class="spec-grid"><div class="spec-box"><div class="s-ico">🧠</div><b>${p.ram}</b><span>RAM</span></div><div class="spec-box"><div class="s-ico">💾</div><b>${p.disk}</b><span>DISK NVMe</span></div><div class="spec-box"><div class="s-ico">⚙️</div><b>${p.vcpu}</b><span>CPU</span></div></div>
-      <div class="panel-spec-box"><b>📋 SPESIFIKASI LENGKAP:</b><br>🧠 RAM: <b>${p.ram}</b> • 💾 Disk: <b>${p.disk} NVMe</b> • ⚙️ CPU: <b>${p.vcpu}</b><br>🗄️ Database: <b>${p.ram==='1GB'?'1 Database':'Unlimited Database'}</b> • 💾 Backup: <b>${p.ram==='1GB'?'1 Backup':'5 Backup'}</b> • 🌐 Subdomain: <b>Gratis</b><br>✅ File Manager • Console • FTP • Anti Down<br>✅ Garansi ganti 1x24 jam kalo error</div>
-      <div class="spec-list"><b>✓</b> ${p.panelFitur||p.spesifikasi||''}<br><b>✓</b> Cocok buat: <b>${p.panelCocok||'-'}</b><br><b>✓</b> ${p.spesifikasi||''}</div>
-      <p style="font-size:11px;color:#888;text-align:center;margin-top:10px">Harga baru muncul di step berikutnya, setelah pilih durasi.</p>
-      <button class="rakit-btn" style="background:#ffd600;color:#000" onclick="bukaDurasi()">LANJUT - PILIH DURASI -&gt;</button>
-    </div>`;
-    box.scrollIntoView({behavior:'smooth'}); return;
-  }
-  if(p.cat==='VPS'){
-    let box=document.getElementById('spec-box'); box.style.display='block';
-    box.innerHTML=`<button class="step-back" onclick="kembaliKeListVPS()">‹ KEMBALI KE PAKET VPS</button><div class="spec-card"><div class="spec-head"><div><b>2 &nbsp; Spesifikasi</b><p>Paket ${p.name}. Butuh spek lain?<br>Harga: <b>Rp ${p.price.toLocaleString('id-ID')}/Bln</b></p></div><span class="spec-badge">✏️ Rakit sendiri</span></div><div class="spec-grid"><div class="spec-box"><div class="s-ico">⚙️</div><b>${p.vcpu}</b><span>Core<br>vCPU</span></div><div class="spec-box"><div class="s-ico">🧠</div><b>${p.ram}</b><span>RAM</span></div><div class="spec-box"><div class="s-ico">💾</div><b>${p.disk}</b><span>NVMe SSD</span></div></div><div class="spec-list"><b>✓</b> Bandwidth unlimited · port 100 Mbps<br><b>✓</b> KVM full root access<br><b>✓</b> IPv4 bersama (NAT) · IP dedicated opsional<br><b>✓</b> Aktif otomatis ±2 menit</div><button class="rakit-btn" onclick="rakitServer()">RAKIT SERVER -&gt;</button></div>`;
-    box.scrollIntoView({behavior:'smooth'}); return;
-  }
-  bukaCheckout(p);
-      }
-  function bukaDurasi(){
-  let p=window._selected; if(!p) return;
-  showOnlyStep('durasi-box');
-  let label=PANEL_TYPE==='PTERO'?'PANEL PTERO':'PANEL PTERO LEGAL';
-  let box=document.getElementById('durasi-box');
-  let panels=PRODUCTS.filter(x=>x.cat==='PANEL');
-  let cards=panels.map(pp=>{
-    let list=(PANEL_PRICES[PANEL_TYPE][pp.name]||[]).map(([dur,harga,tag])=>{
-      let isSel = SELECTED_PANEL_ID===pp.id && SELECTED_DURASI===dur ? 'active':'';
-      return `<div class="durasi-row ${isSel}" onclick="event.stopPropagation();pilihDurasi(${pp.id},'${dur}',${harga})"><div><b>${dur}</b><br><span>${tag}</span></div><b>Rp ${harga.toLocaleString('id-ID')}</b></div>`;
-    }).join('');
-    let open = OPEN_PANEL===pp.name ? 'open':'';
-    return `<div class="durasi-card ${open}" onclick="togglePanelDurasi('${pp.name}')"><div class="durasi-head"><div><b>${pp.emoji} ${pp.name} - ${label}</b><br><span>${pp.ram} RAM • ${pp.disk} Disk • ${pp.vcpu} CPU • Klik untuk liat harga</span></div><span style="font-size:18px;font-weight:900">${open?'▲':'▼'}</span></div><div class="durasi-list" onclick="event.stopPropagation()">${list}<p style="font-size:11px;color:#888;margin-top:6px">Klik salah satu durasi di atas, baru klik LANJUT KE RINCIAN.</p></div></div>`;
-  }).join('');
-  let selText = SELECTED_DURASI ? `Terpilih: <b>${PRODUCTS.find(x=>x.id===SELECTED_PANEL_ID)?.name||''} - ${SELECTED_DURASI} - Rp ${SELECTED_DURASI_HARGA.toLocaleString('id-ID')}</b>` : 'Belum ada durasi yang dipilih. Klik salah satu paket di atas, lalu pilih 1 DAY - 30 DAY.';
-  box.innerHTML=`
-  <button class="step-back" onclick="kembaliKeSpesifikasi()">‹ KEMBALI KE SPESIFIKASI</button>
-  <div class="lokasi-card">
-    <div class="lokasi-head"><div class="lokasi-num" style="background:#ffd600;color:#000">2</div><div><b>PILIH PAKET & DURASI - ${label}</b><p>Klik paketnya, nanti harga 1 DAY sampe 30 DAY kebuka ke bawah. Pilih yang paling pas sama budget lu.</p></div></div>
-    <div style="margin-top:12px">${cards}</div>
-    <div class="lokasi-spec"><b>✅ PILIHAN LU:</b><br><span id="durasi-pilih-text">${selText}</span></div>
-    <button class="lanjut-btn" onclick="lanjutKeRincianDariDurasi()">LANJUT KE RINCIAN -&gt;</button>
-  </div>`;
-  box.scrollIntoView({behavior:'smooth'});
-}
+function cardHTML(p){ let editBtn = bisaEditHarga() ? `<button class="edit-btn" onclick="event.stopPropagation();editProduk(${p.id})">Edit Harga / Produk</button>` : ''; return `<div class="card"><div class="ico">${p.emoji}</div><h4>${p.name}</h4><small>${p.desc}</small><div class="price">Mulai Rp 1.000 / Hari</div><button class="buy" onclick="pilihProduk(${p.id})">Lihat Spesifikasi</button>${editBtn}</div>`; }
+function itemHTML(p){ let edit = bisaEditHarga() ? `<span class="edit-mini" onclick="event.stopPropagation();editProduk(${p.id})">EDIT</span>` : ''; let desc = p.spec ? p.spec : p.desc; let btnText = p.cat==='VPS' ? 'Lihat Spesifikasi '+p.name.toUpperCase() : p.cat==='PANEL' ? 'Lihat Spesifikasi '+p.name.toUpperCase() : 'Top Up '+p.name.toUpperCase(); let hargaHtml = p.cat==='PANEL' ? `<div class="harga">Mulai<br><small>Rp 1.000 / Hari</small></div>` : `<div class="harga">Rp ${p.price.toLocaleString('id-ID')}<br><small>${p.cat==='VPS'?'/Bln':'30 Hari'}</small></div>`; return `<div class="toko-item"><div class="toko-item-head"><div><b>${p.emoji} ${p.name}</b><small>${desc}</small>${edit}</div>${hargaHtml}</div><button class="pilih-btn" onclick="pilihProduk(${p.id})">${btnText}</button></div>`; }
+function editProduk(id){ if(!bisaEditHarga()) return alert('Anda tidak punya akses edit harga!'); let p=PRODUCTS.find(x=>x.id===id); let hargaBaru=prompt('Ubah harga untuk '+p.name+'\nHarga sekarang: Rp '+p.price,' '+p.price); if(hargaBaru===null) return; let namaBaru=prompt('Ubah nama produk (kosongkan jika tidak mau ubah):',p.name); let descBaru=prompt('Ubah deskripsi produk:',p.desc); p.price=parseInt(hargaBaru)||p.price; if(namaBaru) p.name=namaBaru; if(descBaru) p.desc=descBaru; saveAll(); renderProducts(); updateHome(); alert('Harga / Produk berhasil diubah!\n'+p.name+' jadi Rp '+p.price.toLocaleString('id-ID')); }
+function tambahProduk(){ if(!bisaEditHarga()) return alert('Tidak bisa!'); let nama=prompt('Nama produk baru:','Panel 8GB'); if(!nama) return; let harga=parseInt(prompt('Harga:','20000')||'0'); if(!harga) return; let cat=prompt('Kategori: PANEL / VPS / TOPUP','PANEL')||'PANEL'; let desc=prompt('Deskripsi:','Panel 8GB RAM, 30 hari')||''; PRODUCTS.push({id:Date.now(),name:nama,cat:cat.toUpperCase(),price:harga,old:harga,emoji:cat.toUpperCase()==='VPS'?'☁️':cat.toUpperCase()==='TOPUP'?'💳':'🖥️',desc,vcpu:"-",ram:"-",disk:"-",spesifikasi:desc}); saveAll(); renderProducts(); alert('Produk ditambah: '+nama); }
+function renderProducts(){ let q=(document.getElementById('search')?.value||'').toLowerCase(); let list=PRODUCTS.filter(p=> (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))); document.getElementById('home-products').innerHTML=PRODUCTS.filter(p=>p.cat==='PANEL').slice(0,6).map(cardHTML).join(''); let filtered=[]; if(CURRENT_FILTER==='PANEL_LEGAL' || CURRENT_FILTER==='PANEL_PTERO') filtered=list.filter(p=>p.cat==='PANEL'); else filtered=list.filter(p=>p.cat===CURRENT_FILTER); document.getElementById('toko-list').innerHTML=filtered.map(itemHTML).join(''); document.getElementById('empty-produk').style.display=filtered.length?'none':'block'; }
+function pilihProduk(id){ let p=PRODUCTS.find(x=>x.id===id); window._selected=p; SELECTED_LOKASI=''; SELECTED_OS='Ubuntu'; SELECTED_VERSI='24.04 LTS'; SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA=''; SELECTED_DURASI=''; SELECTED_DURASI_HARGA=0; showOnlyStep(null); if(p.cat==='PANEL'){ let label=PANEL_TYPE==='PTERO'?'Panel Ptero':'Panel Ptero Legal'; let box=document.getElementById('spec-box'); box.style.display='block'; box.innerHTML=`<button class="step-back" onclick="kembaliKeListPanel()">‹ Kembali ke ${label}</button><div class="spec-card"><div class="spec-head"><div><b>Spesifikasi ${p.name}</b><p>${label}<br>Panel Pterodactyl Private • Garansi Ganti 1x24 Jam</p></div><span class="spec-badge">Panel Private</span></div><div class="spec-grid"><div class="spec-box"><div class="s-ico">🧠</div><b>${p.ram}</b><span>RAM</span></div><div class="spec-box"><div class="s-ico">💾</div><b>${p.disk}</b><span>Disk NVMe</span></div><div class="spec-box"><div class="s-ico">⚙️</div><b>${p.vcpu}</b><span>CPU</span></div></div><div class="panel-spec-box"><b>Spesifikasi Lengkap:</b><br>RAM: <b>${p.ram}</b> • Disk: <b>${p.disk} NVMe</b> • CPU: <b>${p.vcpu}</b><br>Database: <b>${p.ram==='1GB'?'1 Database':'Unlimited Database'}</b> • Backup: <b>${p.ram==='1GB'?'1 Backup':'5 Backup'}</b> • Subdomain: <b>Gratis</b><br>File Manager • Console • FTP • Anti Down<br>Garansi ganti 1x24 jam jika error</div><div class="spec-list"><b>✓</b> ${p.panelFitur||p.spesifikasi||''}<br><b>✓</b> Cocok buat: <b>${p.panelCocok||'-'}</b><br><b>✓</b> ${p.spesifikasi||''}</div><p style="font-size:11px;color:#9ca3af;text-align:center;margin-top:10px">Harga muncul di step berikutnya, setelah pilih durasi.</p><button class="rakit-btn" style="background:#111827" onclick="bukaDurasi()">Lanjut — Pilih Durasi →</button></div>`; box.scrollIntoView({behavior:'smooth'}); return; } if(p.cat==='VPS'){ let box=document.getElementById('spec-box'); box.style.display='block'; box.innerHTML=`<button class="step-back" onclick="kembaliKeListVPS()">‹ Kembali ke Paket VPS</button><div class="spec-card"><div class="spec-head"><div><b>Spesifikasi</b><p>Paket ${p.name}. Butuh spek lain?<br>Harga: <b>Rp ${p.price.toLocaleString('id-ID')}/Bln</b></p></div><span class="spec-badge">Rakit Sendiri</span></div><div class="spec-grid"><div class="spec-box"><div class="s-ico">⚙️</div><b>${p.vcpu}</b><span>Core vCPU</span></div><div class="spec-box"><div class="s-ico">🧠</div><b>${p.ram}</b><span>RAM</span></div><div class="spec-box"><div class="s-ico">💾</div><b>${p.disk}</b><span>NVMe SSD</span></div></div><div class="spec-list"><b>✓</b> Bandwidth unlimited • Port 100 Mbps<br><b>✓</b> KVM full root access<br><b>✓</b> IPv4 bersama (NAT) • IP dedicated opsional<br><b>✓</b> Aktif otomatis ±2 menit</div><button class="rakit-btn" onclick="rakitServer()">Rakit Server →</button></div>`; box.scrollIntoView({behavior:'smooth'}); return; } bukaCheckout(p); }
+function bukaDurasi(){ let p=window._selected; if(!p) return; showOnlyStep('durasi-box'); let label=PANEL_TYPE==='PTERO'?'Panel Ptero':'Panel Ptero Legal'; let box=document.getElementById('durasi-box'); let panels=PRODUCTS.filter(x=>x.cat==='PANEL'); let cards=panels.map(pp=>{ let list=(PANEL_PRICES[PANEL_TYPE][pp.name]||[]).map(([dur,harga,tag])=>{ let isSel = SELECTED_PANEL_ID===pp.id && SELECTED_DURASI===dur ? 'active':''; return `<div class="durasi-row ${isSel}" onclick="event.stopPropagation();pilihDurasi(${pp.id},'${dur}',${harga})"><div><b>${dur}</b><br><span>${tag}</span></div><b>Rp ${harga.toLocaleString('id-ID')}</b></div>`; }).join(''); let open = OPEN_PANEL===pp.name ? 'open':''; return `<div class="durasi-card ${open}" onclick="togglePanelDurasi('${pp.name}')"><div class="durasi-head"><div><b>${pp.emoji} ${pp.name} — ${label}</b><br><span>${pp.ram} RAM • ${pp.disk} Disk • ${pp.vcpu} CPU • Klik untuk lihat harga</span></div><span style="font-size:16px;font-weight:800">${open?'▲':'▼'}</span></div><div class="durasi-list" onclick="event.stopPropagation()">${list}<p style="font-size:11px;color:#9ca3af;margin-top:6px">Klik salah satu durasi di atas, baru klik Lanjut ke Rincian.</p></div></div>`; }).join(''); let selText = SELECTED_DURASI ? `Terpilih: <b>${PRODUCTS.find(x=>x.id===SELECTED_PANEL_ID)?.name||''} - ${SELECTED_DURASI} - Rp ${SELECTED_DURASI_HARGA.toLocaleString('id-ID')}</b>` : 'Belum ada durasi yang dipilih. Klik salah satu paket di atas, lalu pilih 1 DAY - 30 DAY.'; box.innerHTML=`<button class="step-back" onclick="kembaliKeSpesifikasi()">‹ Kembali ke Spesifikasi</button><div class="lokasi-card"><div class="lokasi-head"><div class="lokasi-num">2</div><div><b>Pilih Paket & Durasi — ${label}</b><p>Klik paketnya, nanti harga 1 DAY sampai 30 DAY terbuka ke bawah.</p></div></div><div style="margin-top:12px">${cards}</div><div class="lokasi-spec"><b>Pilihan Anda:</b><br><span id="durasi-pilih-text">${selText}</span></div><button class="lanjut-btn" onclick="lanjutKeRincianDariDurasi()">Lanjut ke Rincian →</button></div>`; box.scrollIntoView({behavior:'smooth'}); }
 function togglePanelDurasi(nama){ OPEN_PANEL = OPEN_PANEL===nama ? '' : nama; bukaDurasi(); }
-function pilihDurasi(panelId, dur, harga){
-  SELECTED_PANEL_ID=panelId; SELECTED_DURASI=dur; SELECTED_DURASI_HARGA=harga;
-  let pp=PRODUCTS.find(x=>x.id===panelId);
-  window._selected={...pp, cat:'PANEL', panelType:PANEL_TYPE, durasi:dur, durasiHarga:harga, price:harga};
-  bukaDurasi();
-}
-function lanjutKeRincianDariDurasi(){
-  if(!SELECTED_DURASI || !SELECTED_PANEL_ID) return alert('Pilih paket + durasi dulu bang! Klik paketnya, lalu pilih 1 DAY / 3 DAY / 5 DAY / 7 DAY / 14 DAY / 30 DAY.');
-  let pp=PRODUCTS.find(x=>x.id===SELECTED_PANEL_ID);
-  window._selected={...pp, cat:'PANEL', panelType:PANEL_TYPE, durasi:SELECTED_DURASI, durasiHarga:SELECTED_DURASI_HARGA, price:SELECTED_DURASI_HARGA};
-  bukaRincian();
-}
-
-/* ============================================================
-   12. VPS LOGIC - LOKASI + OS + RINCIAN
-   VPS masih utuh, jangan dihapus!
-============================================================ */
-function rakitServer(){
-  let p=window._selected; if(!p) return;
-  showOnlyStep('lokasi-box');
-  let box=document.getElementById('lokasi-box');
-  box.innerHTML=`<button class="step-back" onclick="kembaliKeSpesifikasi()">‹ KEMBALI KE SPESIFIKASI</button><div class="lokasi-card"><div class="lokasi-head"><div class="lokasi-num">1</div><div><b>Lokasi server</b><p>Pilih yang terdekat dengan pengguna Anda. Asia & Eropa 20% lebih hemat.</p></div></div><button class="lokasi-btn lokasi-id" id="lok-id" onclick="pilihLokasi('Indonesia Jakarta','lok-id')"><span class="flag">🇮🇩</span><div><b>Indonesia Jakarta</b><small>Latensi terendah dari seluruh Indonesia</small></div><span class="cek">✓</span></button><button class="lokasi-btn lokasi-sg" id="lok-sg" onclick="pilihLokasi('Singapura','lok-sg')"><span class="flag">🇸🇬</span><div><b>Singapura IP Singapura</b><small>IP publik Singapura — koneksi stabil Asia</small></div><span class="cek">✓</span></button><button class="lokasi-btn lokasi-eu" id="lok-eu" onclick="pilihLokasi('Eropa Jerman','lok-eu')"><span class="flag">🇪🇺</span><div><b>Eropa Jerman</b><small>Cocok untuk bot, scraping & aplikasi global</small></div><span class="cek">✓</span></button><div class="lokasi-spec" id="lokasi-spec"><b>📋 SPESIFIKASI SERVER LU:</b><br><b>${p.name}</b> — ${p.vcpu} Core vCPU • ${p.ram} RAM • ${p.disk} NVMe SSD<br>${p.spesifikasi||''}<br>✅ Bandwidth unlimited • KVM Full Root • Aktif ±2 menit<br><span id="lokasi-pilih-text" style="color:#888">👆 Pilih lokasi dulu di atas, baru klik LANJUT</span></div><button class="lanjut-btn" onclick="bukaOS()">LANJUT -&gt;</button></div>`;
-  box.scrollIntoView({behavior:'smooth'});
-}
-function pilihLokasi(nama, elId){ SELECTED_LOKASI=nama; document.querySelectorAll('.lokasi-btn').forEach(b=>b.classList.remove('active')); document.getElementById(elId).classList.add('active'); let t=document.getElementById('lokasi-pilih-text'); if(t) t.innerHTML='📍 Lokasi terpilih: <b>'+nama+'</b> — Lanjut pilih OS!'; t.style.color='#16a34a'; }
-function bukaOS(){ let p=window._selected; if(!p) return; if(!SELECTED_LOKASI) return alert('Pilih lokasi dulu bang! 🇮🇩 / 🇸🇬 / 🇪🇺'); p.lokasi=SELECTED_LOKASI; showOnlyStep('os-box'); renderOS(); document.getElementById('os-box').scrollIntoView({behavior:'smooth'}); }
-function renderOS(){ let box=document.getElementById('os-box'); let grid=Object.keys(OS_DATA).map(k=>{ let d=OS_DATA[k]; let act=SELECTED_OS===k?'active':''; return `<button class="os-btn ${act}" onclick="pilihOS('${k}')"><div class="os-ico">${d.ico}</div><b>${k}</b><span>${d.def}</span></button>`; }).join(''); let versi=OS_DATA[SELECTED_OS].vers.map(v=>{ let act=SELECTED_VERSI===v?'active':''; return `<span class="versi-pill ${act}" onclick="pilihVersi('${v}')">${v}</span>`; }).join(''); box.innerHTML=`<button class="step-back" onclick="kembaliKeLokasi()">‹ KEMBALI KE LOKASI SERVER</button><div class="os-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#111">2</div><div><b>PILIH OPERASI SYSTEM</b><p>Pilih OS buat server lu. Bisa ganti kapan aja pas install ulang.</p></div></div><div class="os-grid">${grid}</div><div class="os-versi-wrap"><span class="os-versi-label">Versi ${SELECTED_OS}:</span> ${versi}<p style="font-size:12px;color:#888;margin-top:8px">${OS_DATA[SELECTED_OS].desc} • Terpilih: <b style="color:#111">${SELECTED_OS} ${SELECTED_VERSI}</b></p></div><button class="lanjut-btn" onclick="bukaRincian()">LANJUT -&gt;</button></div>`; }
+function pilihDurasi(panelId, dur, harga){ SELECTED_PANEL_ID=panelId; SELECTED_DURASI=dur; SELECTED_DURASI_HARGA=harga; let pp=PRODUCTS.find(x=>x.id===panelId); window._selected={...pp, cat:'PANEL', panelType:PANEL_TYPE, durasi:dur, durasiHarga:harga, price:harga}; bukaDurasi(); }
+function lanjutKeRincianDariDurasi(){ if(!SELECTED_DURASI || !SELECTED_PANEL_ID) return alert('Pilih paket + durasi dulu! Klik paketnya, lalu pilih 1 DAY / 3 DAY / 5 DAY / 7 DAY / 14 DAY / 30 DAY.'); let pp=PRODUCTS.find(x=>x.id===SELECTED_PANEL_ID); window._selected={...pp, cat:'PANEL', panelType:PANEL_TYPE, durasi:SELECTED_DURASI, durasiHarga:SELECTED_DURASI_HARGA, price:SELECTED_DURASI_HARGA}; bukaRincian(); }
+function rakitServer(){ let p=window._selected; if(!p) return; showOnlyStep('lokasi-box'); let box=document.getElementById('lokasi-box'); box.innerHTML=`<button class="step-back" onclick="kembaliKeSpesifikasi()">‹ Kembali ke Spesifikasi</button><div class="lokasi-card"><div class="lokasi-head"><div class="lokasi-num">1</div><div><b>Lokasi Server</b><p>Pilih yang terdekat dengan pengguna Anda.</p></div></div><button class="lokasi-btn" id="lok-id" onclick="pilihLokasi('Indonesia Jakarta','lok-id')"><span class="flag">🇮🇩</span><div><b>Indonesia Jakarta</b><small>Latensi terendah dari seluruh Indonesia</small></div><span class="cek">✓</span></button><button class="lokasi-btn" id="lok-sg" onclick="pilihLokasi('Singapura','lok-sg')"><span class="flag">🇸🇬</span><div><b>Singapura IP Singapura</b><small>IP publik Singapura — koneksi stabil Asia</small></div><span class="cek">✓</span></button><button class="lokasi-btn" id="lok-eu" onclick="pilihLokasi('Eropa Jerman','lok-eu')"><span class="flag">🇪🇺</span><div><b>Eropa Jerman</b><small>Cocok untuk bot, scraping & aplikasi global</small></div><span class="cek">✓</span></button><div class="lokasi-spec" id="lokasi-spec"><b>Spesifikasi Server Anda:</b><br><b>${p.name}</b> — ${p.vcpu} Core vCPU • ${p.ram} RAM • ${p.disk} NVMe SSD<br>${p.spesifikasi||''}<br>Bandwidth unlimited • KVM Full Root • Aktif ±2 menit<br><span id="lokasi-pilih-text" style="color:#9ca3af">Pilih lokasi dulu di atas, baru klik Lanjut</span></div><button class="lanjut-btn" onclick="bukaOS()">Lanjut →</button></div>`; box.scrollIntoView({behavior:'smooth'}); }
+function pilihLokasi(nama, elId){ SELECTED_LOKASI=nama; document.querySelectorAll('.lokasi-btn').forEach(b=>b.classList.remove('active')); document.getElementById(elId).classList.add('active'); let t=document.getElementById('lokasi-pilih-text'); if(t) t.innerHTML='Lokasi terpilih: <b>'+nama+'</b> — Lanjut pilih OS!'; t.style.color='#16a34a'; }
+function bukaOS(){ let p=window._selected; if(!p) return; if(!SELECTED_LOKASI) return alert('Pilih lokasi dulu!'); p.lokasi=SELECTED_LOKASI; showOnlyStep('os-box'); renderOS(); document.getElementById('os-box').scrollIntoView({behavior:'smooth'}); }
+function renderOS(){ let box=document.getElementById('os-box'); let grid=Object.keys(OS_DATA).map(k=>{ let d=OS_DATA[k]; let act=SELECTED_OS===k?'active':''; return `<button class="os-btn ${act}" onclick="pilihOS('${k}')"><div class="os-ico">${d.ico}</div><b>${k}</b><span>${d.def}</span></button>`; }).join(''); let versi=OS_DATA[SELECTED_OS].vers.map(v=>{ let act=SELECTED_VERSI===v?'active':''; return `<span class="versi-pill ${act}" onclick="pilihVersi('${v}')">${v}</span>`; }).join(''); box.innerHTML=`<button class="step-back" onclick="kembaliKeLokasi()">‹ Kembali ke Lokasi Server</button><div class="os-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#111827">2</div><div><b>Pilih Operating System</b><p>Pilih OS untuk server Anda.</p></div></div><div class="os-grid">${grid}</div><div class="os-versi-wrap"><span class="os-versi-label">Versi ${SELECTED_OS}:</span> ${versi}<p style="font-size:12px;color:#6b7280;margin-top:8px">${OS_DATA[SELECTED_OS].desc} • Terpilih: <b style="color:#111827">${SELECTED_OS} ${SELECTED_VERSI}</b></p></div><button class="lanjut-btn" onclick="bukaRincian()">Lanjut →</button></div>`; }
 function pilihOS(nama){ SELECTED_OS=nama; SELECTED_VERSI=OS_DATA[nama].def; renderOS(); }
 function pilihVersi(v){ SELECTED_VERSI=v; renderOS(); }
 function bukaRincian(){
   let p=window._selected; if(!p) return;
   if(p.cat==='PANEL'){
-    if(!p.durasi) { bukaDurasi(); return alert('Pilih durasi dulu bang!'); }
-    let label=p.panelType==='PTERO'?'PANEL PTERO':'PANEL PTERO LEGAL';
+    if(!p.durasi) { bukaDurasi(); return alert('Pilih durasi dulu!'); }
+    let label=p.panelType==='PTERO'?'Panel Ptero':'Panel Ptero Legal';
     p.lokasi=label; p.os='Panel Pterodactyl';
     showOnlyStep('rincian-box');
     let box=document.getElementById('rincian-box');
-    box.innerHTML=`
-    <button class="step-back" onclick="kembaliKeDurasi()">‹ KEMBALI KE PILIH DURASI</button>
-    <div class="rincian-card">
-      <div class="lokasi-head"><div class="lokasi-num" style="background:#ffd600;color:#000">3</div><div><b>🧾 RINCIAN ORDER KAMU - ${p.name}</b><p>${label} • Cek lagi sebelum checkout.</p></div></div>
-      <div style="margin-top:14px">
-        <div class="rincian-row"><span>📦 Jenis Panel</span><b>${label}</b></div>
-        <div class="rincian-row"><span>📦 Paket Panel</span><b>${p.name}</b></div>
-        <div class="rincian-row"><span>⏳ Durasi</span><b>${p.durasi}</b></div>
-        <div class="rincian-row"><span>🧠 RAM</span><b>${p.ram}</b></div>
-        <div class="rincian-row"><span>💾 Disk</span><b>${p.disk} NVMe</b></div>
-        <div class="rincian-row"><span>⚙️ CPU</span><b>${p.vcpu}</b></div>
-        <div class="rincian-row"><span>🗄️ Database</span><b>${p.ram==='1GB'?'1 Database':'Unlimited'}</b></div>
-        <div class="rincian-row"><span>💾 Backup</span><b>${p.ram==='1GB'?'1 Backup':'5 Backup'}</b></div>
-        <div class="rincian-row"><span>📦 Fitur</span><b>${p.panelFitur||'-'}</b></div>
-        <div class="rincian-row"><span>🎯 Cocok Buat</span><b>${p.panelCocok||'-'}</b></div>
-        <div class="rincian-row"><span>🛡️ Garansi</span><b>Ganti 1x24 Jam</b></div>
-        <div class="rincian-row"><span>⚡ Aktivasi</span><b>5-15 Menit</b></div>
-      </div>
-      <div class="rincian-total"><div><span>TOTAL BAYAR • ${p.durasi}</span><br><b>Rp ${p.price.toLocaleString('id-ID')}</b></div><span>✅ Sudah termasuk<br>semua di atas</span></div>
-      <button class="checkout-order-btn" onclick="bukaPayment()">CHECKOUT ORDER -&gt;</button>
-      <button class="keranjang-btn" onclick="masukanKeranjang()">🛒 MASUKAN KERANJANG</button>
-    </div>`;
+    box.innerHTML=`<button class="step-back" onclick="kembaliKeDurasi()">‹ Kembali ke Pilih Durasi</button><div class="rincian-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#111827">3</div><div><b>Rincian Order Anda — ${p.name}</b><p>${label} • Cek lagi sebelum checkout.</p></div></div><div style="margin-top:14px"><div class="rincian-row"><span>Jenis Panel</span><b>${label}</b></div><div class="rincian-row"><span>Paket Panel</span><b>${p.name}</b></div><div class="rincian-row"><span>Durasi</span><b>${p.durasi}</b></div><div class="rincian-row"><span>RAM</span><b>${p.ram}</b></div><div class="rincian-row"><span>Disk</span><b>${p.disk} NVMe</b></div><div class="rincian-row"><span>CPU</span><b>${p.vcpu}</b></div><div class="rincian-row"><span>Database</span><b>${p.ram==='1GB'?'1 Database':'Unlimited'}</b></div><div class="rincian-row"><span>Backup</span><b>${p.ram==='1GB'?'1 Backup':'5 Backup'}</b></div><div class="rincian-row"><span>Fitur</span><b>${p.panelFitur||'-'}</b></div><div class="rincian-row"><span>Cocok Untuk</span><b>${p.panelCocok||'-'}</b></div><div class="rincian-row"><span>Garansi</span><b>Ganti 1x24 Jam</b></div><div class="rincian-row"><span>Aktivasi</span><b>5-15 Menit</b></div></div><div class="rincian-total"><div><span>Total Bayar • ${p.durasi}</span><br><b>Rp ${p.price.toLocaleString('id-ID')}</b></div><span>Sudah termasuk semua di atas</span></div><button class="checkout-order-btn" onclick="bukaPayment()">Checkout Order →</button><button class="keranjang-btn" onclick="masukanKeranjang()">Masukkan Keranjang</button></div>`;
     box.scrollIntoView({behavior:'smooth'}); return;
   }
-  if(!SELECTED_LOKASI) return alert('Pilih lokasi dulu bang!');
-  if(!SELECTED_OS) return alert('Pilih OS dulu bang!');
+  if(!SELECTED_LOKASI) return alert('Pilih lokasi dulu!');
+  if(!SELECTED_OS) return alert('Pilih OS dulu!');
   p.lokasi=SELECTED_LOKASI; p.os=SELECTED_OS+' '+SELECTED_VERSI;
   showOnlyStep('rincian-box');
   let box=document.getElementById('rincian-box');
-  box.innerHTML=`<button class="step-back" onclick="kembaliKePaketVPS()">‹ KEMBALI KE PAKET VPS</button><div class="rincian-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#ffd600;color:#000">3</div><div><b>🧾 RINCIAN ORDER KAMU</b><p>Cek lagi sebelum checkout. Kalo ada yang salah, balik ke paket VPS lagi.</p></div></div><div style="margin-top:14px"><div class="rincian-row"><span>📦 Paket VPS</span><b>${p.name}</b></div><div class="rincian-row"><span>⚙️ vCPU</span><b>${p.vcpu} Core vCPU</b></div><div class="rincian-row"><span>🧠 RAM</span><b>${p.ram} DDR4</b></div><div class="rincian-row"><span>💾 Storage</span><b>${p.disk} NVMe Gen4 SSD</b></div><div class="rincian-row"><span>📍 Lokasi Server</span><b>${p.lokasi}</b></div><div class="rincian-row"><span>💻 Operating System</span><b>${p.os}</b></div><div class="rincian-row"><span>🌐 Bandwidth</span><b>Unlimited • Port 100 Mbps</b></div><div class="rincian-row"><span>🔑 Akses</span><b>KVM Full Root</b></div><div class="rincian-row"><span>⚡ Aktivasi</span><b>Otomatis ±2 Menit</b></div></div><div class="rincian-total"><div><span>TOTAL BAYAR</span><br><b>Rp ${p.price.toLocaleString('id-ID')} /Bln</b></div><span>✅ Sudah termasuk<br>semua di atas</span></div><button class="checkout-order-btn" onclick="bukaPayment()">CHECKOUT ORDER -&gt;</button><button class="keranjang-btn" onclick="masukanKeranjang()">🛒 MASUKAN KERANJANG</button></div>`;
+  box.innerHTML=`<button class="step-back" onclick="kembaliKePaketVPS()">‹ Kembali ke Paket VPS</button><div class="rincian-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#111827">3</div><div><b>Rincian Order Anda</b><p>Cek lagi sebelum checkout.</p></div></div><div style="margin-top:14px"><div class="rincian-row"><span>Paket VPS</span><b>${p.name}</b></div><div class="rincian-row"><span>vCPU</span><b>${p.vcpu} Core vCPU</b></div><div class="rincian-row"><span>RAM</span><b>${p.ram} DDR4</b></div><div class="rincian-row"><span>Storage</span><b>${p.disk} NVMe Gen4 SSD</b></div><div class="rincian-row"><span>Lokasi Server</span><b>${p.lokasi}</b></div><div class="rincian-row"><span>Operating System</span><b>${p.os}</b></div><div class="rincian-row"><span>Bandwidth</span><b>Unlimited • Port 100 Mbps</b></div><div class="rincian-row"><span>Akses</span><b>KVM Full Root</b></div><div class="rincian-row"><span>Aktivasi</span><b>Otomatis ±2 Menit</b></div></div><div class="rincian-total"><div><span>Total Bayar</span><br><b>Rp ${p.price.toLocaleString('id-ID')} /Bln</b></div><span>Sudah termasuk semua di atas</span></div><button class="checkout-order-btn" onclick="bukaPayment()">Checkout Order →</button><button class="keranjang-btn" onclick="masukanKeranjang()">Masukkan Keranjang</button></div>`;
   box.scrollIntoView({behavior:'smooth'});
 }
-function masukanKeranjang(){
-  let p=window._selected; if(!p) return;
-  let order={id:'ZS-'+Date.now().toString().slice(-6),nama:p.name,harga:p.price,cat:p.cat||'VPS',panelType:p.panelType||PANEL_TYPE,durasi:p.durasi||'',lokasi:p.lokasi,os:p.os,vcpu:p.vcpu,ram:p.ram,disk:p.disk,spesifikasi:p.spesifikasi||'',panelFitur:p.panelFitur||'',panelCocok:p.panelCocok||'',uname:'',tele:'',bayar:'',bukti:'',status:'PENDING',tgl:new Date().toLocaleString('id-ID'),ts:Date.now()};
-  ORDERS.unshift(order); saveAll(); updateHome();
-  alert('🛒 Berhasil masuk keranjang!\n'+p.name+' • '+(p.durasi||'')+' • Rp '+p.price.toLocaleString('id-ID')+'\nStatus: PENDING - Lihat di Riwayat ya!');
-  go('riwayat');
-}
-function lanjutBayarDariRiwayat(orderId){
-  let o=ORDERS.find(x=>x.id===orderId); if(!o) return;
-  let prod=PRODUCTS.find(x=>x.name===o.nama);
-  if(o.cat==='PANEL') PANEL_TYPE=o.panelType||'LEGAL';
-  window._selected={id:prod?prod.id:0,name:o.nama,cat:o.cat||prod?.cat||'VPS',panelType:o.panelType||PANEL_TYPE,durasi:o.durasi||'',price:o.harga,vcpu:o.vcpu,ram:o.ram,disk:o.disk,spec:'',spesifikasi:o.spesifikasi,panelFitur:o.panelFitur,panelCocok:o.panelCocok,lokasi:o.lokasi,os:o.os,orderId:o.id};
-  SELECTED_LOKASI=o.lokasi||''; SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA='';
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-toko').classList.add('active');
-  document.getElementById('toko-main').style.display='none';
-  document.getElementById('toko-detail').style.display='block';
-  let isPanel=(o.cat==='PANEL');
-  document.getElementById('detail-title').innerText=isPanel?(o.panelType==='PTERO'?'🔥 PANEL PTERO':'📦 PANEL PTERO LEGAL'):'☁️ PAKET VPS PALING LARIS';
-  document.getElementById('detail-sub').innerText='Lanjut bayar order PENDING kamu';
-  document.getElementById('vps-banner').style.display=isPanel?'none':'block';
-  document.getElementById('panel-banner').style.display=isPanel?'block':'none';
-  CURRENT_FILTER=isPanel?(o.panelType==='PTERO'?'PANEL_PTERO':'PANEL_LEGAL'):'VPS'; renderProducts();
-  showOnlyStep('payment-box'); renderPayment(window._selected);
-  window.scrollTo({top:0}); document.getElementById('payment-box').scrollIntoView({behavior:'smooth'});
-}
-
-/* ============================================================
-   13. PAYMENT LOGIC - QRIS / GOPAY / SEABANK + UPLOAD BUKTI
-   Edit nomor GoPay / SeaBank disini
-============================================================ */
+function masukanKeranjang(){ let p=window._selected; if(!p) return; let order={id:'ZS-'+Date.now().toString().slice(-6),nama:p.name,harga:p.price,cat:p.cat||'VPS',panelType:p.panelType||PANEL_TYPE,durasi:p.durasi||'',lokasi:p.lokasi,os:p.os,vcpu:p.vcpu,ram:p.ram,disk:p.disk,spesifikasi:p.spesifikasi||'',panelFitur:p.panelFitur||'',panelCocok:p.panelCocok||'',uname:'',tele:'',bayar:'',bukti:'',status:'PENDING',tgl:new Date().toLocaleString('id-ID'),ts:Date.now()}; ORDERS.unshift(order); saveAll(); updateHome(); alert('Berhasil masuk keranjang!\n'+p.name+' • '+(p.durasi||'')+' • Rp '+p.price.toLocaleString('id-ID')+'\nStatus: PENDING - Lihat di Riwayat!'); go('riwayat'); }
+function lanjutBayarDariRiwayat(orderId){ let o=ORDERS.find(x=>x.id===orderId); if(!o) return; let prod=PRODUCTS.find(x=>x.name===o.nama); if(o.cat==='PANEL') PANEL_TYPE=o.panelType||'LEGAL'; window._selected={id:prod?prod.id:0,name:o.nama,cat:o.cat||prod?.cat||'VPS',panelType:o.panelType||PANEL_TYPE,durasi:o.durasi||'',price:o.harga,vcpu:o.vcpu,ram:o.ram,disk:o.disk,spec:'',spesifikasi:o.spesifikasi,panelFitur:o.panelFitur,panelCocok:o.panelCocok,lokasi:o.lokasi,os:o.os,orderId:o.id}; SELECTED_LOKASI=o.lokasi||''; SELECTED_PAY=''; BUKTI_UPLOADED=false; BUKTI_DATA=''; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-toko').classList.add('active'); document.getElementById('toko-main').style.display='none'; document.getElementById('toko-detail').style.display='block'; let isPanel=(o.cat==='PANEL'); document.getElementById('detail-title').innerText=isPanel?(o.panelType==='PTERO'?'Panel Ptero':'Panel Ptero Legal'):'Paket VPS Paling Laris'; document.getElementById('detail-sub').innerText='Lanjut bayar order PENDING Anda'; document.getElementById('vps-banner').style.display=isPanel?'none':'block'; document.getElementById('panel-banner').style.display=isPanel?'block':'none'; CURRENT_FILTER=isPanel?(o.panelType==='PTERO'?'PANEL_PTERO':'PANEL_LEGAL'):'VPS'; renderProducts(); showOnlyStep('payment-box'); renderPayment(window._selected); window.scrollTo({top:0}); document.getElementById('payment-box').scrollIntoView({behavior:'smooth'}); }
 function bukaPayment(){ let p=window._selected; if(!p) return; showOnlyStep('payment-box'); renderPayment(p); }
-function renderPayment(p){
-  BUKTI_UPLOADED=false; BUKTI_DATA=''; SELECTED_PAY='';
-  let box=document.getElementById('payment-box');
-  let isPanel=p.cat==='PANEL';
-  box.innerHTML=`
-  <button class="step-back" onclick="kembaliKeRincian()">‹ KEMBALI KE RINCIAN ORDER</button>
-  <div class="pay-card">
-    <div class="lokasi-head"><div class="lokasi-num" style="background:#16a34a">4</div><div><b>PILIH METODE PEMBAYARAN</b><p>Langkah terakhir sebelum ${isPanel?'panel':'server'} Anda kami proses.</p></div></div>
-    <div class="pay-thanks">🙏 <b>Terima kasih banyak sudah mempercayakan kebutuhan ${isPanel?'panel':'server'} Anda kepada ZUAN STORE.</b><br>Kami sangat menghargai kepercayaan Anda. Silakan selesaikan pembayaran Anda dengan tenang, tim kami akan segera memproses pesanan Anda begitu bukti pembayaran terkonfirmasi. Terima kasih sudah mau order di ZUAN STORE, semoga ${isPanel?'panelnya':'servernya'} awet & rezekinya lancar selalu. ⭐</div>
-    <div class="pay-total"><div><span>TOTAL YANG HARUS DIBAYAR • ${p.name} ${p.durasi?'• '+p.durasi:''} • ${p.lokasi||''}</span><br><b>Rp ${p.price.toLocaleString('id-ID')}</b></div><span>${isPanel?'/ '+p.durasi:'/Bln'}</span></div>
-    <p style="font-size:13px;font-weight:900;margin-top:14px">VIA QRIS:</p>
-    <button class="pay-btn" id="pay-qris" onclick="pilihPay('QRIS','pay-qris')"><span style="font-size:24px">📷</span><div><b>Bayar via QRIS</b><small>Scan QRIS - Semua e-wallet & m-banking bisa</small></div><span style="margin-left:auto">›</span></button>
-    <div id="qris-detail" style="display:none" class="pay-detail"><b>📷 SCAN QRIS DI BAWAH INI:</b><br><img src="qris.jpg" class="qris-img" alt="QRIS ZUAN STORE" onerror="this.style.display='none';document.getElementById('qris-error').style.display='block'"><p id="qris-error" style="display:none;color:#e11d48;font-weight:800;text-align:center">QRIS belum ke-load, pastikan file qris.jpg ada di Git ya bang.</p><p style="text-align:center">Total: <b>Rp ${p.price.toLocaleString('id-ID')}</b> • A/n ZUAN STORE<br>Setelah scan & bayar, upload bukti di bawah ya.</p></div>
-    <p style="font-size:13px;font-weight:900;margin-top:14px">VIA E-WALLET / BANK:</p>
-    <button class="pay-btn" id="pay-gopay" onclick="pilihPay('GoPay','pay-gopay')"><span style="font-size:24px">💚</span><div><b>GoPay</b><small>085872257850 <button class="salin-btn" onclick="event.stopPropagation();salinTeks('085872257850')">SALIN</button></small></div><span style="margin-left:auto">›</span></button>
-    <button class="pay-btn" id="pay-seabank" onclick="pilihPay('SeaBank','pay-seabank')"><span style="font-size:24px">🏦</span><div><b>SeaBank</b><small>901242145662 <button class="salin-btn" onclick="event.stopPropagation();salinTeks('901242145662')">SALIN</button></small></div><span style="margin-left:auto">›</span></button>
-    <button class="pay-btn dana-off" disabled><span style="font-size:24px">💙</span><div><b>DANA</b><small>⚠️ Sedang Gangguan pada Akun (Tidak Bisa Login)</small></div><span style="margin-left:auto">🔒</span></button>
-    <div id="ewallet-detail" style="display:none" class="pay-detail"><b id="ewallet-text">Transfer ke nomor di atas sesuai nominal total ya.</b><br>Total: <b>Rp ${p.price.toLocaleString('id-ID')}</b> • Simpan bukti TF-nya, upload di bawah.</div>
-    <div class="bukti-box"><b>📸 Sudah bayar? Kirim bukti pembayaran Anda di sini ya 🙏</b><p style="font-size:12px;color:#555;margin-top:6px;line-height:1.6">Yuk kirim foto / screenshot bukti transfer Anda di sini ya, biar admin bisa langsung cek dan proses ${isPanel?'panel':'server'} Anda secepatnya. Pastikan bukti-nya jelas, nominal & tanggal-nya kelihatan ya kak.</p><input type="file" id="bukti-input" accept="image/*" style="display:none" onchange="uploadBukti(this)"><button class="upload-btn" onclick="document.getElementById('bukti-input').click()">📸 UPLOAD BUKTI PEMBAYARAN / SS BUKTI TF</button><img id="bukti-preview" class="bukti-preview"><p id="bukti-status" style="font-size:12px;color:#888;margin-top:6px">Belum ada bukti yang di-upload • Tombol CEK PEMBAYARAN masih terkunci 🔒</p></div>
-    <button class="cek-btn" id="cek-bayar-btn" disabled onclick="cekPembayaran()">🔒 CEK PEMBAYARAN - UPLOAD BUKTI DULU</button>
-  </div>`;
-  box.scrollIntoView({behavior:'smooth'});
-}
-function pilihPay(nama, elId){ SELECTED_PAY=nama; document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('active')); let el=document.getElementById(elId); if(el) el.classList.add('active'); document.getElementById('qris-detail').style.display = nama==='QRIS' ? 'block' : 'none'; let ew=document.getElementById('ewallet-detail'); ew.style.display = (nama==='GoPay'||nama==='SeaBank') ? 'block' : 'none'; if(nama==='GoPay') document.getElementById('ewallet-text').innerText='Transfer GoPay ke 085872257850 sesuai nominal total ya.'; if(nama==='SeaBank') document.getElementById('ewallet-text').innerText='Transfer SeaBank ke 901242145662 sesuai nominal total ya.'; }
-function uploadBukti(input){ let file=input.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(e){ let img=document.getElementById('bukti-preview'); img.src=e.target.result; img.style.display='block'; BUKTI_UPLOADED=true; BUKTI_DATA=e.target.result; document.getElementById('bukti-status').innerHTML='✅ Bukti berhasil di-upload! Admin siap cek pembayaran Anda.'; document.getElementById('bukti-status').style.color='#16a34a'; let btn=document.getElementById('cek-bayar-btn'); btn.disabled=false; btn.classList.add('enabled'); btn.innerText='✅ CEK PEMBAYARAN'; }; reader.readAsDataURL(file); }
-function cekPembayaran(){ if(!BUKTI_UPLOADED) return alert('Upload bukti TF dulu ya kak! 🔒'); if(!SELECTED_PAY) return alert('Pilih metode pembayaran dulu ya (QRIS / GoPay / SeaBank)'); let p=window._selected; bukaCheckout(p); alert('✅ Bukti diterima! Admin lagi cek pembayaran Anda.\nMetode: '+SELECTED_PAY+'\nTotal: Rp '+p.price.toLocaleString('id-ID')+'\n\nIsi data Username & Telegram di bawah ya, biar panel / server langsung di-proses.'); }
-function bukaCheckout(p){ document.getElementById('checkout').style.display='block'; document.getElementById('bayar-box').style.display='none'; document.getElementById('ck-nama').innerText=p.name+(p.durasi?' • '+p.durasi:'')+(p.lokasi?' • '+p.lokasi:'')+(SELECTED_PAY?' • Bayar via '+SELECTED_PAY:''); document.getElementById('ck-desc').innerText=(p.spec||p.desc||'')+' • Rp '+p.price.toLocaleString('id-ID')+(p.cat==='VPS'?'/Bln':p.durasi?' / '+p.durasi:'')+(SELECTED_PAY?' • Metode: '+SELECTED_PAY+' • Bukti: Sudah di-upload ✅':''); document.getElementById('ck-harga').innerText='Rp '+p.price.toLocaleString('id-ID')+' '+(p.cat==='VPS'?'/Bln':p.durasi?'/ '+p.durasi:''); document.getElementById('ck-username').placeholder=p.cat==='PANEL'?'Username Panel *Wajib':'Username Panel / Domain *Wajib'; document.getElementById('checkout').scrollIntoView({behavior:'smooth'}); }
-function buatOrder(){
-  let p=window._selected;if(!p)return alert('Pilih produk dulu');
-  let uname=document.getElementById('ck-username').value.trim();let tele=document.getElementById('ck-tele').value.trim();
-  if(!uname)return alert('Isi Username Panel dulu');if(!tele)return alert('Isi Username Telegram dulu');
-  let existing=null; if(p.orderId) existing=ORDERS.find(o=>o.id===p.orderId); if(!existing) existing=ORDERS.find(o=>o.nama===p.name && (o.status==='PENDING'||o.status==='DITOLAK') && o.harga===p.price);
-  if(existing){ existing.status='MENUNGGU VERIFIKASI'; existing.uname=uname; existing.tele=tele; existing.bayar=SELECTED_PAY||document.getElementById('ck-bayar').value; existing.bukti=BUKTI_DATA||existing.bukti||''; existing.tolakAlasan=''; }
-  else { let order={id:'ZS-'+Date.now().toString().slice(-6),nama:p.name,cat:p.cat||'VPS',panelType:p.panelType||PANEL_TYPE,durasi:p.durasi||'',harga:p.price,lokasi:p.lokasi||'',os:p.os||'',vcpu:p.vcpu||'-',ram:p.ram||'-',disk:p.disk||'-',spesifikasi:p.spesifikasi||'',panelFitur:p.panelFitur||'',panelCocok:p.panelCocok||'',uname,tele,bayar:SELECTED_PAY||document.getElementById('ck-bayar').value,bukti:BUKTI_DATA||'',status:'MENUNGGU VERIFIKASI',tgl:new Date().toLocaleString('id-ID'),ts:Date.now()}; ORDERS.unshift(order); }
-  POIN+=10;saveAll();updateHome(); alert('✅ Order berhasil!\nBukti pembayaran sudah terkirim, admin lagi verifikasi.\n+10 Poin! Total: '+POIN); go('riwayat');
-}
+function renderPayment(p){ BUKTI_UPLOADED=false; BUKTI_DATA=''; SELECTED_PAY=''; let box=document.getElementById('payment-box'); let isPanel=p.cat==='PANEL'; box.innerHTML=`<button class="step-back" onclick="kembaliKeRincian()">‹ Kembali ke Rincian Order</button><div class="pay-card"><div class="lokasi-head"><div class="lokasi-num" style="background:#16a34a">4</div><div><b>Pilih Metode Pembayaran</b><p>Langkah terakhir sebelum ${isPanel?'panel':'server'} Anda kami proses.</p></div></div><div class="pay-thanks"><b>Terima kasih sudah mempercayakan kebutuhan ${isPanel?'panel':'server'} Anda kepada ZUAN STORE.</b><br>Silakan selesaikan pembayaran dengan tenang, tim kami akan segera memproses pesanan Anda begitu bukti pembayaran terkonfirmasi.</div><div class="pay-total"><div><span>Total yang harus dibayar • ${p.name} ${p.durasi?'• '+p.durasi:''} • ${p.lokasi||''}</span><br><b>Rp ${p.price.toLocaleString('id-ID')}</b></div><span>${isPanel?'/ '+p.durasi:'/Bln'}</span></div><p style="font-size:13px;font-weight:700;margin-top:14px">Via QRIS:</p><button class="pay-btn" id="pay-qris" onclick="pilihPay('QRIS','pay-qris')"><span style="font-size:22px">📷</span><div><b>Bayar via QRIS</b><small>Scan QRIS - Semua e-wallet & m-banking bisa</small></div><span style="margin-left:auto">›</span></button><div id="qris-detail" style="display:none" class="pay-detail"><b>Scan QRIS di bawah ini:</b><br><img src="qris.jpg" class="qris-img" alt="QRIS ZUAN STORE" onerror="this.style.display='none';document.getElementById('qris-error').style.display='block'"><p id="qris-error" style="display:none;color:#dc2626;font-weight:700;text-align:center">QRIS belum termuat, pastikan file qris.jpg ada di Git.</p><p style="text-align:center">Total: <b>Rp ${p.price.toLocaleString('id-ID')}</b> • A/n ZUAN STORE<br>Setelah scan & bayar, upload bukti di bawah.</p></div><p style="font-size:13px;font-weight:700;margin-top:14px">Via E-Wallet / Bank:</p><button class="pay-btn" id="pay-gopay" onclick="pilihPay('GoPay','pay-gopay')"><span style="font-size:22px">💚</span><div><b>GoPay</b><small>085872257850 <button class="salin-btn" onclick="event.stopPropagation();salinTeks('085872257850')">SALIN</button></small></div><span style="margin-left:auto">›</span></button><button class="pay-btn" id="pay-seabank" onclick="pilihPay('SeaBank','pay-seabank')"><span style="font-size:22px">🏦</span><div><b>SeaBank</b><small>901242145662 <button class="salin-btn" onclick="event.stopPropagation();salinTeks('901242145662')">SALIN</button></small></div><span style="margin-left:auto">›</span></button><button class="pay-btn dana-off" disabled><span style="font-size:22px">💙</span><div><b>DANA</b><small>Sedang gangguan pada akun (Tidak bisa login)</small></div><span style="margin-left:auto">🔒</span></button><div id="ewallet-detail" style="display:none" class="pay-detail"><b id="ewallet-text">Transfer ke nomor di atas sesuai nominal total.</b><br>Total: <b>Rp ${p.price.toLocaleString('id-ID')}</b> • Simpan bukti TF, upload di bawah.</div><div class="bukti-box"><b>Sudah bayar? Kirim bukti pembayaran Anda di sini</b><p style="font-size:12px;color:#6b7280;margin-top:6px;line-height:1.6">Kirim foto / screenshot bukti transfer Anda di sini, agar admin bisa langsung cek dan proses ${isPanel?'panel':'server'} Anda. Pastikan bukti jelas, nominal & tanggal terlihat.</p><input type="file" id="bukti-input" accept="image/*" style="display:none" onchange="uploadBukti(this)"><button class="upload-btn" onclick="document.getElementById('bukti-input').click()">Upload Bukti Pembayaran / SS Bukti TF</button><img id="bukti-preview" class="bukti-preview"><p id="bukti-status" style="font-size:12px;color:#6b7280;margin-top:6px">Belum ada bukti yang di-upload • Tombol Cek Pembayaran masih terkunci</p></div><button class="cek-btn" id="cek-bayar-btn" disabled onclick="cekPembayaran()">Cek Pembayaran — Upload Bukti Dulu</button></div>`; box.scrollIntoView({behavior:'smooth'}); }
+function pilihPay(nama, elId){ SELECTED_PAY=nama; document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('active')); let el=document.getElementById(elId); if(el) el.classList.add('active'); document.getElementById('qris-detail').style.display = nama==='QRIS' ? 'block' : 'none'; let ew=document.getElementById('ewallet-detail'); ew.style.display = (nama==='GoPay'||nama==='SeaBank') ? 'block' : 'none'; if(nama==='GoPay') document.getElementById('ewallet-text').innerText='Transfer GoPay ke 085872257850 sesuai nominal total.'; if(nama==='SeaBank') document.getElementById('ewallet-text').innerText='Transfer SeaBank ke 901242145662 sesuai nominal total.'; }
+function uploadBukti(input){ let file=input.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(e){ let img=document.getElementById('bukti-preview'); img.src=e.target.result; img.style.display='block'; BUKTI_UPLOADED=true; BUKTI_DATA=e.target.result; document.getElementById('bukti-status').innerHTML='Bukti berhasil di-upload! Admin siap cek pembayaran Anda.'; document.getElementById('bukti-status').style.color='#16a34a'; let btn=document.getElementById('cek-bayar-btn'); btn.disabled=false; btn.classList.add('enabled'); btn.innerText='Cek Pembayaran'; }; reader.readAsDataURL(file); }
+function cekPembayaran(){ if(!BUKTI_UPLOADED) return alert('Upload bukti TF dulu!'); if(!SELECTED_PAY) return alert('Pilih metode pembayaran dulu (QRIS / GoPay / SeaBank)'); let p=window._selected; bukaCheckout(p); alert('Bukti diterima! Admin sedang cek pembayaran Anda.\nMetode: '+SELECTED_PAY+'\nTotal: Rp '+p.price.toLocaleString('id-ID')+'\n\nIsi data Username & Telegram di bawah, agar panel / server langsung diproses.'); }
+function bukaCheckout(p){ document.getElementById('checkout').style.display='block'; document.getElementById('bayar-box').style.display='none'; document.getElementById('ck-nama').innerText=p.name+(p.durasi?' • '+p.durasi:'')+(p.lokasi?' • '+p.lokasi:'')+(SELECTED_PAY?' • Bayar via '+SELECTED_PAY:''); document.getElementById('ck-desc').innerText=(p.spec||p.desc||'')+' • Rp '+p.price.toLocaleString('id-ID')+(p.cat==='VPS'?'/Bln':p.durasi?' / '+p.durasi:'')+(SELECTED_PAY?' • Metode: '+SELECTED_PAY+' • Bukti: Sudah di-upload':''); document.getElementById('ck-harga').innerText='Rp '+p.price.toLocaleString('id-ID')+' '+(p.cat==='VPS'?'/Bln':p.durasi?'/ '+p.durasi:''); document.getElementById('ck-username').placeholder=p.cat==='PANEL'?'Username Panel *Wajib':'Username Panel / Domain *Wajib'; document.getElementById('checkout').scrollIntoView({behavior:'smooth'}); }
+function buatOrder(){ let p=window._selected;if(!p)return alert('Pilih produk dulu'); let uname=document.getElementById('ck-username').value.trim();let tele=document.getElementById('ck-tele').value.trim(); if(!uname)return alert('Isi Username Panel dulu');if(!tele)return alert('Isi Username Telegram dulu'); let existing=null; if(p.orderId) existing=ORDERS.find(o=>o.id===p.orderId); if(!existing) existing=ORDERS.find(o=>o.nama===p.name && (o.status==='PENDING'||o.status==='DITOLAK') && o.harga===p.price); if(existing){ existing.status='MENUNGGU VERIFIKASI'; existing.uname=uname; existing.tele=tele; existing.bayar=SELECTED_PAY||document.getElementById('ck-bayar').value; existing.bukti=BUKTI_DATA||existing.bukti||''; existing.tolakAlasan=''; } else { let order={id:'ZS-'+Date.now().toString().slice(-6),nama:p.name,cat:p.cat||'VPS',panelType:p.panelType||PANEL_TYPE,durasi:p.durasi||'',harga:p.price,lokasi:p.lokasi||'',os:p.os||'',vcpu:p.vcpu||'-',ram:p.ram||'-',disk:p.disk||'-',spesifikasi:p.spesifikasi||'',panelFitur:p.panelFitur||'',panelCocok:p.panelCocok||'',uname,tele,bayar:SELECTED_PAY||document.getElementById('ck-bayar').value,bukti:BUKTI_DATA||'',status:'MENUNGGU VERIFIKASI',tgl:new Date().toLocaleString('id-ID'),ts:Date.now()}; ORDERS.unshift(order); } POIN+=10;saveAll();updateHome(); alert('Order berhasil!\nBukti pembayaran sudah terkirim, admin sedang verifikasi.\n+10 Poin! Total: '+POIN); go('riwayat'); }
 function kirimBukti(){alert('Bukti bayar terkirim! Admin kirim data via Telegram.');go('riwayat');}
-
-/* ============================================================
-   14. RIWAYAT + APPROVE LOGIC - TERIMA / TOLAK / SELESAI
-============================================================ */
-function liatBukti(orderId){ let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(!o.bukti) return alert('Belum ada bukti yang di-upload untuk order ini.'); document.getElementById('modal-title').innerText='📸 Bukti - '+o.nama+' • '+o.id; document.getElementById('modal-img').src=o.bukti; document.getElementById('modal-desc').innerText='Total: Rp '+o.harga.toLocaleString('id-ID')+' • Metode: '+(o.bayar||'-')+' • '+o.uname+' • '+o.tele+' • '+o.tgl; document.getElementById('bukti-modal').classList.add('open'); }
-function approveTerima(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa approve!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(!confirm('TERIMA order ini?\n'+o.nama+' • Rp '+o.harga.toLocaleString('id-ID')+'\nPelanggan: '+o.uname+' • '+o.tele)) return; o.status='DIPROSES'; saveAll(); updateHome(); renderRiwayat(); alert('✅ Order DITERIMA!\nStatus jadi DIPROSES. Sekarang buatin '+(o.cat==='PANEL'?'panelnya':'VPS-nya')+', lalu klik SELESAI - KIRIM.'); }
-function approveTolak(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa tolak!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; let alasan=prompt('Alasan DITOLAK untuk '+o.nama+'\nContoh: Nominal kurang / Bukti blur / Bukti tidak jelas / Salah nominal','Nominal kurang'); if(alasan===null) return; if(!alasan) alasan='Bukti tidak valid'; o.status='DITOLAK'; o.tolakAlasan=alasan; saveAll(); updateHome(); renderRiwayat(); alert('❌ Order DITOLAK!\nAlasan: '+alasan+'\nPelanggan bisa upload ulang.'); }
-function approveSelesai(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(o.cat==='PANEL'){ let link=prompt('Link Panel untuk '+o.nama+' ('+o.uname+'):',o.vpsIp||'https://panel.zuanstore.id'); if(link===null) return; let user=prompt('Username Panel:',o.vpsUser||o.uname||''); if(user===null) return; let pass=prompt('Password Panel:',o.vpsPass||''); if(pass===null) return; o.vpsIp=link; o.vpsUser=user; o.vpsPass=pass; o.status='SELESAI / AKTIF'; saveAll(); updateHome(); renderRiwayat(); alert('🎉 PANEL SELESAI DIKIRIM!\nPelanggan sekarang bisa liat Link + Username + Password di Riwayat-nya.'); return; } let ip=prompt('IP VPS untuk '+o.nama+' ('+o.uname+'):',o.vpsIp||''); if(ip===null) return; let user=prompt('Username VPS / Root:',o.vpsUser||o.uname||''); if(user===null) return; let pass=prompt('Password VPS:',o.vpsPass||''); if(pass===null) return; o.vpsIp=ip; o.vpsUser=user; o.vpsPass=pass; o.status='SELESAI / AKTIF'; saveAll(); updateHome(); renderRiwayat(); alert('🎉 VPS SELESAI DIKIRIM!\nPelanggan sekarang bisa liat IP + Username + Password di Riwayat-nya.'); }
-function renderRiwayat(){
-  let el=document.getElementById('riwayat-list');
-  document.getElementById('riwayat-empty').style.display=ORDERS.length?'none':'block';
-  let isAdmin=bisaEditHarga();
-  document.getElementById('riwayat-sub').innerText=isAdmin ? 'Mode ADMIN: Lu bisa LIAT BUKTI + TERIMA / TOLAK order MENUNGGU VERIFIKASI di bawah.' : 'Order yang masih PENDING tersimpan di sini. Klik LANJUT BAYAR untuk selesaikan pembayaran.';
-  el.innerHTML=ORDERS.map(o=>{
-    let isPanel=o.cat==='PANEL';
-    let labelPanel=o.panelType==='PTERO'?'PANEL PTERO':'PANEL PTERO LEGAL';
-    let badge=''; if(o.status==='PENDING') badge='<span class="badge-pending">⏳ PENDING</span>'; else if(o.status==='MENUNGGU VERIFIKASI') badge='<span class="badge-verif">🔍 MENUNGGU VERIFIKASI</span>'; else if(o.status==='DIPROSES') badge='<span class="badge-proses">⚙️ DIPROSES</span>'; else if(o.status==='DITOLAK') badge='<span class="badge-tolak">❌ DITOLAK</span>'; else badge='<span class="badge-selesai">✅ SELESAI / AKTIF</span>';
-    let rincian='';
-    if(isPanel){ rincian=`<div style="margin-top:10px;background:#f8f8f8;border:2px dashed #ddd;border-radius:12px;padding:10px;font-size:12px;line-height:1.9"><b>🧾 RINCIAN ORDER - ${o.nama} • ${labelPanel}:</b><br>📦 Paket: <b>${o.nama}</b> • ⏳ Durasi: <b>${o.durasi||'-'}</b><br>🧠 RAM: <b>${o.ram}</b> • 💾 Disk: <b>${o.disk} NVMe</b> • ⚙️ CPU: <b>${o.vcpu}</b><br>📦 Fitur: <b>${o.panelFitur||'-'}</b><br>🎯 Cocok Buat: <b>${o.panelCocok||'-'}</b><br>🛡️ <b>Garansi Ganti 1x24 Jam</b><br>💰 Total: <b>Rp ${o.harga.toLocaleString('id-ID')} / ${o.durasi||''}</b></div>`; }
-    else if(o.vcpu && o.vcpu!=='-'){ rincian=`<div style="margin-top:10px;background:#f8f8f8;border:2px dashed #ddd;border-radius:12px;padding:10px;font-size:12px;line-height:1.9"><b>🧾 RINCIAN ORDER:</b><br>📦 Paket: <b>${o.nama}</b><br>⚙️ vCPU: <b>${o.vcpu} Core</b> • 🧠 RAM: <b>${o.ram}</b> • 💾 Storage: <b>${o.disk} NVMe</b><br>📍 Lokasi: <b>${o.lokasi||'-'}</b><br>💻 OS: <b>${o.os||'-'}</b><br>🌐 Bandwidth: <b>Unlimited • Port 100 Mbps</b> • 🔑 <b>KVM Full Root</b><br>💰 Total: <b>Rp ${o.harga.toLocaleString('id-ID')} /Bln</b></div>`; }
-    let statusMsg='';
-    if(o.status==='PENDING') statusMsg='<p style="font-size:12px;color:#888;margin-top:8px">🛒 Masih di keranjang, belum bayar. Klik LANJUT BAYAR di bawah.</p>';
-    if(o.status==='MENUNGGU VERIFIKASI') statusMsg='<p style="font-size:12px;color:#2563eb;margin-top:8px">🔍 Bukti sudah terkirim, lagi dicek admin. Tunggu ya, jangan upload ulang kalo belum ditolak.</p>';
-    if(o.status==='DIPROSES') statusMsg='<p style="font-size:12px;color:#d97706;margin-top:8px">⚙️ Pembayaran DITERIMA! Admin lagi buatin '+(isPanel?'panel':'VPS')+' lu, sabar ya...</p>';
-    if(o.status==='DITOLAK') statusMsg=`<p style="font-size:12px;color:#e11d48;margin-top:8px">❌ DITOLAK: <b>${o.tolakAlasan||'Bukti tidak valid'}</b><br>Upload ulang bukti yang benar ya.</p>`;
-    if(o.status==='SELESAI / AKTIF') statusMsg='<p style="font-size:12px;color:#16a34a;margin-top:8px">🎉 '+(isPanel?'Panel':'VPS')+' lu AKTIF! Data ada di bawah, simpan baik-baik ya.</p>';
-    let vpsBox='';
-    if(o.status==='SELESAI / AKTIF' && o.vpsIp){
-      if(isPanel){ vpsBox=`<div class="vps-data-box"><b>🎉 DATA PANEL LU - SELESAI / AKTIF • ${labelPanel}</b><br>🔗 Link Panel: <b>${o.vpsIp}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsIp}')">SALIN</button><br>👤 Username: <b>${o.vpsUser||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsUser||''}')">SALN</button><br>🔑 Password: <b>${o.vpsPass||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsPass||''}')">SALIN</button><br><small>Simpan data ini baik-baik, jangan dishare ke orang lain ya!</small></div>`; }
-      else { vpsBox=`<div class="vps-data-box"><b>🎉 DATA VPS LU - SELESAI / AKTIF</b><br>🌐 IP VPS: <b>${o.vpsIp}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsIp}')">SALIN</button><br>👤 Username: <b>${o.vpsUser||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsUser||''}')">SALIN</button><br>🔑 Password: <b>${o.vpsPass||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsPass||''}')">SALIN</button><br><small>Simpan data ini baik-baik, jangan dishare ke orang lain ya!</small></div>`; }
-    }
-    let buktiBtn='';
-    if(o.bukti) buktiBtn=`<button class="btn-liat" style="flex:1;border:3px solid #000;border-radius:12px;padding:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000;background:#fff" onclick="liatBukti('${o.id}')">📸 LIAT BUKTI</button>`;
-    let adminBox='';
-    if(isAdmin && o.status==='MENUNGGU VERIFIKASI'){
-      adminBox=`<div class="approve-box"><b>🔔 ORDER BARU - BUTUH APPROVE (ADMIN) • ${isPanel?labelPanel:''}</b><p style="font-size:12px;color:#666;margin-top:4px">${o.nama} ${o.durasi?'• '+o.durasi:''} • Rp ${o.harga.toLocaleString('id-ID')} • Via ${o.bayar||'-'} • ${o.uname} • ${o.tele}</p><div class="approve-btns">${buktiBtn}<button class="btn-terima" onclick="approveTerima('${o.id}')">✅ TERIMA</button><button class="btn-tolak" onclick="approveTolak('${o.id}')">❌ TOLAK</button></div></div>`;
-    }
-    if(isAdmin && o.status==='DIPROSES'){
-      adminBox=`<div class="approve-box"><b>⚙️ ORDER DIPROSES - BUATIN ${isPanel?'PANELNYA':'VPS-NYA'}</b><div class="approve-btns">${buktiBtn}<button class="btn-terima" onclick="approveSelesai('${o.id}')">✅ SELESAI - KIRIM ${isPanel?'PANEL':'VPS'}</button></div></div>`;
-    }
-    if(isAdmin && o.status!=='MENUNGGU VERIFIKASI' && o.status!=='DIPROSES' && o.bukti){
-      adminBox=`<div style="margin-top:10px"><button class="btn-liat" style="width:100%;border:3px solid #000;border-radius:12px;padding:10px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #000;background:#fff" onclick="liatBukti('${o.id}')">📸 LIAT BUKTI (ADMIN)</button></div>`;
-    }
-    let userBtn='';
-    if(o.status==='PENDING') userBtn=`<button class="lanjut-bayar-btn" onclick="lanjutBayarDariRiwayat('${o.id}')">LANJUT BAYAR -&gt;</button>`;
-    if(o.status==='DITOLAK') userBtn=`<button class="lanjut-bayar-btn" style="background:#e11d48" onclick="lanjutBayarDariRiwayat('${o.id}')">📸 UPLOAD ULANG / LANJUT BAYAR -&gt;</button>`;
-    if(!isAdmin && o.bukti && o.status!=='PENDING') userBtn+=`<button style="width:100%;margin-top:8px;background:#fff;border:3px solid #000;border-radius:12px;padding:10px;font-weight:900;cursor:pointer" onclick="liatBukti('${o.id}')">📸 LIAT BUKTI YANG KAMU KIRIM</button>`;
-    return `<div class="order-card"><div class="order-top"><div><b>${o.nama} ${o.durasi?'• '+o.durasi:''} ${!isPanel && o.lokasi?'• '+o.lokasi:''} ${!isPanel && o.os?'• '+o.os:''} ${isPanel?'• '+labelPanel:''}</b><br><small>${o.id} • ${o.tgl}<br>${o.uname||'Belum isi username'} • ${o.tele||'Belum isi telegram'} • ${o.bayar||'Belum pilih metode'}</small></div><div style="text-align:right"><b>Rp ${o.harga.toLocaleString('id-ID')}</b><br>${badge}</div></div>${rincian}${statusMsg}${vpsBox}${adminBox}${userBtn}</div>`;
-  }).join('');
-}
+function liatBukti(orderId){ let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(!o.bukti) return alert('Belum ada bukti yang di-upload untuk order ini.'); document.getElementById('modal-title').innerText='Bukti - '+o.nama+' • '+o.id; document.getElementById('modal-img').src=o.bukti; document.getElementById('modal-desc').innerText='Total: Rp '+o.harga.toLocaleString('id-ID')+' • Metode: '+(o.bayar||'-')+' • '+o.uname+' • '+o.tele+' • '+o.tgl; document.getElementById('bukti-modal').classList.add('open'); }
+function approveTerima(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa approve!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(!confirm('TERIMA order ini?\n'+o.nama+' • Rp '+o.harga.toLocaleString('id-ID')+'\nPelanggan: '+o.uname+' • '+o.tele)) return; o.status='DIPROSES'; saveAll(); updateHome(); renderRiwayat(); alert('Order DITERIMA!\nStatus jadi DIPROSES. Sekarang buatin '+(o.cat==='PANEL'?'panelnya':'VPS-nya')+', lalu klik SELESAI - KIRIM.'); }
+function approveTolak(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa tolak!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; let alasan=prompt('Alasan DITOLAK untuk '+o.nama+'\nContoh: Nominal kurang / Bukti blur / Bukti tidak jelas / Salah nominal','Nominal kurang'); if(alasan===null) return; if(!alasan) alasan='Bukti tidak valid'; o.status='DITOLAK'; o.tolakAlasan=alasan; saveAll(); updateHome(); renderRiwayat(); alert('Order DITOLAK!\nAlasan: '+alasan+'\nPelanggan bisa upload ulang.'); }
+function approveSelesai(orderId){ if(!bisaEditHarga()) return alert('Hanya Admin yang bisa!'); let o=ORDERS.find(x=>x.id===orderId); if(!o) return; if(o.cat==='PANEL'){ let link=prompt('Link Panel untuk '+o.nama+' ('+o.uname+'):',o.vpsIp||'https://panel.zuanstore.id'); if(link===null) return; let user=prompt('Username Panel:',o.vpsUser||o.uname||''); if(user===null) return; let pass=prompt('Password Panel:',o.vpsPass||''); if(pass===null) return; o.vpsIp=link; o.vpsUser=user; o.vpsPass=pass; o.status='SELESAI / AKTIF'; saveAll(); updateHome(); renderRiwayat(); alert('Panel Selesai Dikirim!\nPelanggan sekarang bisa lihat Link + Username + Password di Riwayat-nya.'); return; } let ip=prompt('IP VPS untuk '+o.nama+' ('+o.uname+'):',o.vpsIp||''); if(ip===null) return; let user=prompt('Username VPS / Root:',o.vpsUser||o.uname||''); if(user===null) return; let pass=prompt('Password VPS:',o.vpsPass||''); if(pass===null) return; o.vpsIp=ip; o.vpsUser=user; o.vpsPass=pass; o.status='SELESAI / AKTIF'; saveAll(); updateHome(); renderRiwayat(); alert('VPS Selesai Dikirim!\nPelanggan sekarang bisa lihat IP + Username + Password di Riwayat-nya.'); }
+function renderRiwayat(){ let el=document.getElementById('riwayat-list'); document.getElementById('riwayat-empty').style.display=ORDERS.length?'none':'block'; let isAdmin=bisaEditHarga(); document.getElementById('riwayat-sub').innerText=isAdmin ? 'Mode ADMIN: Anda bisa Lihat Bukti + Terima / Tolak order Menunggu Verifikasi di bawah.' : 'Order yang masih PENDING tersimpan di sini. Klik Lanjut Bayar untuk selesaikan pembayaran.'; el.innerHTML=ORDERS.map(o=>{ let isPanel=o.cat==='PANEL'; let labelPanel=o.panelType==='PTERO'?'Panel Ptero':'Panel Ptero Legal'; let badge=''; if(o.status==='PENDING') badge='<span class="badge-pending">Pending</span>'; else if(o.status==='MENUNGGU VERIFIKASI') badge='<span class="badge-verif">Menunggu Verifikasi</span>'; else if(o.status==='DIPROSES') badge='<span class="badge-proses">Diproses</span>'; else if(o.status==='DITOLAK') badge='<span class="badge-tolak">Ditolak</span>'; else badge='<span class="badge-selesai">Selesai / Aktif</span>'; let rincian=''; if(isPanel){ rincian=`<div style="margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-size:12px;line-height:1.9"><b>Rincian Order — ${o.nama} • ${labelPanel}:</b><br>Paket: <b>${o.nama}</b> • Durasi: <b>${o.durasi||'-'}</b><br>RAM: <b>${o.ram}</b> • Disk: <b>${o.disk} NVMe</b> • CPU: <b>${o.vcpu}</b><br>Fitur: <b>${o.panelFitur||'-'}</b><br>Cocok Untuk: <b>${o.panelCocok||'-'}</b><br>Garansi Ganti 1x24 Jam<br>Total: <b>Rp ${o.harga.toLocaleString('id-ID')} / ${o.durasi||''}</b></div>`; } else if(o.vcpu && o.vcpu!=='-'){ rincian=`<div style="margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-size:12px;line-height:1.9"><b>Rincian Order:</b><br>Paket: <b>${o.nama}</b><br>vCPU: <b>${o.vcpu} Core</b> • RAM: <b>${o.ram}</b> • Storage: <b>${o.disk} NVMe</b><br>Lokasi: <b>${o.lokasi||'-'}</b><br>OS: <b>${o.os||'-'}</b><br>Bandwidth: <b>Unlimited • Port 100 Mbps</b> • <b>KVM Full Root</b><br>Total: <b>Rp ${o.harga.toLocaleString('id-ID')} /Bln</b></div>`; } let statusMsg=''; if(o.status==='PENDING') statusMsg='<p style="font-size:12px;color:#6b7280;margin-top:8px">Masih di keranjang, belum bayar. Klik Lanjut Bayar di bawah.</p>'; if(o.status==='MENUNGGU VERIFIKASI') statusMsg='<p style="font-size:12px;color:#1d4ed8;margin-top:8px">Bukti sudah terkirim, sedang dicek admin.</p>'; if(o.status==='DIPROSES') statusMsg='<p style="font-size:12px;color:#92400e;margin-top:8px">Pembayaran diterima! Admin sedang membuat '+(isPanel?'panel':'VPS')+' Anda.</p>'; if(o.status==='DITOLAK') statusMsg=`<p style="font-size:12px;color:#dc2626;margin-top:8px">Ditolak: <b>${o.tolakAlasan||'Bukti tidak valid'}</b><br>Upload ulang bukti yang benar.</p>`; if(o.status==='SELESAI / AKTIF') statusMsg='<p style="font-size:12px;color:#16a34a;margin-top:8px">'+(isPanel?'Panel':'VPS')+' Anda AKTIF! Data ada di bawah, simpan baik-baik.</p>'; let vpsBox=''; if(o.status==='SELESAI / AKTIF' && o.vpsIp){ if(isPanel){ vpsBox=`<div class="vps-data-box"><b>Data Panel Anda — Selesai / Aktif • ${labelPanel}</b><br>Link Panel: <b>${o.vpsIp}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsIp}')">SALIN</button><br>Username: <b>${o.vpsUser||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsUser||''}')">SALIN</button><br>Password: <b>${o.vpsPass||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsPass||''}')">SALIN</button><br><small>Simpan data ini baik-baik, jangan dishare ke orang lain.</small></div>`; } else { vpsBox=`<div class="vps-data-box"><b>Data VPS Anda — Selesai / Aktif</b><br>IP VPS: <b>${o.vpsIp}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsIp}')">SALIN</button><br>Username: <b>${o.vpsUser||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsUser||''}')">SALIN</button><br>Password: <b>${o.vpsPass||'-'}</b> <button class="salin-btn" onclick="salinTeks('${o.vpsPass||''}')">SALIN</button><br><small>Simpan data ini baik-baik, jangan dishare ke orang lain.</small></div>`; } } let buktiBtn=''; if(o.bukti) buktiBtn=`<button class="btn-liat" style="flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;background:#fff" onclick="liatBukti('${o.id}')">Lihat Bukti</button>`; let adminBox=''; if(isAdmin && o.status==='MENUNGGU VERIFIKASI'){ adminBox=`<div class="approve-box"><b>Order Baru — Butuh Approve (Admin) • ${isPanel?labelPanel:''}</b><p style="font-size:12px;color:#6b7280;margin-top:4px">${o.nama} ${o.durasi?'• '+o.durasi:''} • Rp ${o.harga.toLocaleString('id-ID')} • Via ${o.bayar||'-'} • ${o.uname} • ${o.tele}</p><div class="approve-btns">${buktiBtn}<button class="btn-terima" onclick="approveTerima('${o.id}')">Terima</button><button class="btn-tolak" onclick="approveTolak('${o.id}')">Tolak</button></div></div>`; } if(isAdmin && o.status==='DIPROSES'){ adminBox=`<div class="approve-box"><b>Order Diproses — Buatkan ${isPanel?'Panelnya':'VPS-nya'}</b><div class="approve-btns">${buktiBtn}<button class="btn-terima" onclick="approveSelesai('${o.id}')">Selesai — Kirim ${isPanel?'Panel':'VPS'}</button></div></div>`; } if(isAdmin && o.status!=='MENUNGGU VERIFIKASI' && o.status!=='DIPROSES' && o.bukti){ adminBox=`<div style="margin-top:10px"><button class="btn-liat" style="width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;background:#fff" onclick="liatBukti('${o.id}')">Lihat Bukti (Admin)</button></div>`; } let userBtn=''; if(o.status==='PENDING') userBtn=`<button class="lanjut-bayar-btn" onclick="lanjutBayarDariRiwayat('${o.id}')">Lanjut Bayar →</button>`; if(o.status==='DITOLAK') userBtn=`<button class="lanjut-bayar-btn" style="background:#dc2626;border-color:#dc2626" onclick="lanjutBayarDariRiwayat('${o.id}')">Upload Ulang / Lanjut Bayar →</button>`; if(!isAdmin && o.bukti && o.status!=='PENDING') userBtn+=`<button style="width:100%;margin-top:8px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-weight:700;cursor:pointer" onclick="liatBukti('${o.id}')">Lihat Bukti yang Anda Kirim</button>`; return `<div class="order-card"><div class="order-top"><div><b>${o.nama} ${o.durasi?'• '+o.durasi:''} ${!isPanel && o.lokasi?'• '+o.lokasi:''} ${!isPanel && o.os?'• '+o.os:''} ${isPanel?'• '+labelPanel:''}</b><br><small>${o.id} • ${o.tgl}<br>${o.uname||'Belum isi username'} • ${o.tele||'Belum isi telegram'} • ${o.bayar||'Belum pilih metode'}</small></div><div style="text-align:right"><b>Rp ${o.harga.toLocaleString('id-ID')}</b><br>${badge}</div></div>${rincian}${statusMsg}${vpsBox}${adminBox}${userBtn}</div>`; }).join(''); }
 function hubungiAdmin(){window.open('https://t.me/zuanstore','_blank');}
 renderProducts();renderRiwayat();updateHome();
-setInterval(updateHome,5000);
+setInterval(()=>{ animateChart(); document.getElementById('dash-update').innerText='Update: '+new Date().toLocaleTimeString('id-ID')+' • LIVE'; }, 2000);
+setInterval(pushFeed, 5000);
+setInterval(updateHome, 5000);
 </script>
 </body>
 </html>

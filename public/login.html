@@ -3,197 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client Area - Login & Register</title>
+    <title>Client Area - Zuan Store</title>
     <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- [BLOK 1: TELEGRAM WEBAPP SDK & CONFIG VPS] -->
+    <script src="https://telegram.org"></script>
+    <script src="./config.js"></script>
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+            tg.setHeaderColor('#070b14');
+            tg.setBackgroundColor('#070b14');
+        }
+    </script>
+    <!-- === [AKHIR BLOK 1] === -->
+
     <style>
-        /* =========================================================
-           [BLOK 1: VARIABEL WARNA & TEMA DASAR]
-           ========================================================= */
+        /* [BLOK 2: TEMA & WARNA] */
         :root {
             --bg-dark: #070b14;
-            --bg-glass: rgba(15, 23, 42, 0.72);
+            --bg-glass: rgba(15, 23, 42, 0.75);
             --border-glass: rgba(255, 255, 255, 0.1);
             --primary: #00f2fe;
             --secondary: #4facfe;
             --accent: #7f5af0;
-            --danger: #ef4444;
             --text-main: #ffffff;
             --text-muted: #94a3b8;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(127, 90, 240, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(0, 242, 254, 0.14) 0%, transparent 45%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            background-color: var(--bg-dark); color: var(--text-main);
+            background-image: radial-gradient(circle at 15% 20%, rgba(127, 90, 240, 0.18) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(0, 242, 254, 0.14) 0%, transparent 45%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
         }
-        /* === [AKHIR BLOK 1] === */
 
-
-        /* =========================================================
-           [BLOK 2: KONTAINER KACA & TAB NAVIGASI LOGIN/REGISTER]
-           ========================================================= */
+        /* [BLOK 3: KARTU LOGIN & TAB] */
         .auth-card {
-            width: 100%;
-            max-width: 430px;
-            background: var(--bg-glass);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid var(--border-glass);
-            border-radius: 26px;
-            padding: 36px 32px;
+            width: 100%; max-width: 420px; background: var(--bg-glass);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glass); border-radius: 26px; padding: 32px 26px;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
-            position: relative;
         }
-
-        .back-home {
-            display: inline-block;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-            transition: 0.25s;
-        }
-
-        .back-home:hover {
-            color: var(--primary);
-        }
-
+        .back-home { display: inline-block; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
         .brand-title {
-            font-size: 1.65rem;
-            font-weight: 800;
+            font-size: 1.6rem; font-weight: 800;
             background: linear-gradient(to right, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
         }
-
-        .brand-subtitle {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 24px;
-        }
-
+        .brand-subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 22px; }
         .tab-switcher {
-            display: flex;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 5px;
-            border-radius: 14px;
-            margin-bottom: 24px;
-            border: 1px solid var(--border-glass);
+            display: flex; background: rgba(255, 255, 255, 0.04); padding: 5px;
+            border-radius: 14px; margin-bottom: 22px; border: 1px solid var(--border-glass);
         }
-
         .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 0.9rem;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.3s;
+            flex: 1; padding: 10px; border: none; background: transparent;
+            color: var(--text-muted); font-weight: 700; font-size: 0.88rem; border-radius: 10px; cursor: pointer;
         }
+        .tab-btn.active { background: linear-gradient(135deg, var(--secondary), var(--accent)); color: #fff; }
 
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.35);
-        }
-        /* === [AKHIR BLOK 2] === */
-
-
-        /* =========================================================
-           [BLOK 3: FORM INPUT, TOMBOL & NOTIFIKASI ERROR]
-           ========================================================= */
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 7px;
-        }
-
+        /* [BLOK 4: FORM & INPUT] */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
         .form-input {
-            width: 100%;
-            padding: 13px 16px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-            transition: 0.25s;
+            width: 100%; padding: 12px 15px; background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass); border-radius: 12px; color: #fff; font-size: 0.92rem; outline: none;
         }
-
-        .form-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
-        }
-
+        .form-input:focus { border-color: var(--primary); }
         .btn-submit {
-            width: 100%;
-            padding: 14px;
-            margin-top: 8px;
-            border: none;
-            border-radius: 13px;
+            width: 100%; padding: 13px; margin-top: 8px; border: none; border-radius: 13px;
             background: linear-gradient(135deg, var(--secondary), var(--accent));
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.35);
-            transition: 0.3s;
+            color: #fff; font-weight: 700; font-size: 0.94rem; cursor: pointer;
         }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.6);
-        }
-
         .alert-box {
-            display: none;
-            padding: 12px 14px;
-            border-radius: 12px;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #fca5a5;
-            font-size: 0.85rem;
-            margin-bottom: 18px;
-            text-align: center;
+            display: none; padding: 11px 13px; border-radius: 12px;
+            background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5; font-size: 0.84rem; margin-bottom: 16px; text-align: center;
         }
-        /* === [AKHIR BLOK 3] === */
     </style>
 </head>
 <body>
 
-    <!-- =========================================================
-         [BLOK 4: STRUKTUR HTML FORM LOGIN & REGISTER]
-         ========================================================= -->
+    <!-- [BLOK 5: STRUKTUR FORM] -->
     <div class="auth-card">
-        <a href="/" class="back-home">← Kembali ke Beranda</a>
-        
+        <a href="./index.html" class="back-home">← Kembali ke Beranda</a>
         <h1 class="brand-title">Client Area</h1>
-        <p class="brand-subtitle">Masuk atau daftar untuk kelola VPS & Panel</p>
+        <p class="brand-subtitle">Masuk atau daftar untuk kelola layanan kamu</p>
 
         <div class="tab-switcher">
             <button type="button" class="tab-btn active" id="btn-tab-login" onclick="switchTab('login')">Masuk Akun</button>
@@ -202,7 +99,6 @@
 
         <div class="alert-box" id="alert-msg"></div>
 
-        <!-- Form Login -->
         <form id="form-login" onsubmit="submitLogin(event)">
             <div class="form-group">
                 <label>Alamat Email</label>
@@ -215,19 +111,18 @@
             <button type="submit" class="btn-submit" id="btn-login-submit">Masuk ke Dashboard</button>
         </form>
 
-        <!-- Form Register -->
         <form id="form-register" style="display: none;" onsubmit="submitRegister(event)">
             <div class="form-group">
-                <label>Nama Lengkap / Username</label>
-                <input type="text" id="reg-name" class="form-input" placeholder="Contoh: RakaStore" required>
+                <label>Nama / Username</label>
+                <input type="text" id="reg-name" class="form-input" placeholder="Contoh: ZuanMember" required>
             </div>
             <div class="form-group">
                 <label>Alamat Email</label>
                 <input type="email" id="reg-email" class="form-input" placeholder="nama@email.com" required>
             </div>
             <div class="form-group">
-                <label>Nomor WhatsApp Aktif</label>
-                <input type="tel" id="reg-wa" class="form-input" placeholder="081234567890" required>
+                <label>Username Telegram / No. HP</label>
+                <input type="text" id="reg-wa" class="form-input" placeholder="@username atau 0812xxx" required>
             </div>
             <div class="form-group">
                 <label>Buat Password</label>
@@ -236,17 +131,11 @@
             <button type="submit" class="btn-submit" id="btn-reg-submit">Daftar & Masuk</button>
         </form>
     </div>
-    <!-- === [AKHIR BLOK 4] === -->
 
-
-    <!-- =========================================================
-         [BLOK 5: LOGIKA JAVASCRIPT & KONEKSI API BACKEND]
-         ========================================================= -->
+    <!-- [BLOK 6: LOGIKA API VIA CONFIG.JS] -->
     <script>
         function switchTab(tab) {
-            const alertBox = document.getElementById('alert-msg');
-            alertBox.style.display = 'none';
-
+            document.getElementById('alert-msg').style.display = 'none';
             if (tab === 'login') {
                 document.getElementById('btn-tab-login').classList.add('active');
                 document.getElementById('btn-tab-register').classList.remove('active');
@@ -260,65 +149,59 @@
             }
         }
 
-        function showError(message) {
-            const alertBox = document.getElementById('alert-msg');
-            alertBox.innerText = message;
-            alertBox.style.display = 'block';
+        function showError(msg) {
+            const box = document.getElementById('alert-msg');
+            box.innerText = msg;
+            box.style.display = 'block';
         }
 
         async function submitLogin(e) {
             e.preventDefault();
             const btn = document.getElementById('btn-login-submit');
-            btn.innerText = 'Memproses...';
-            btn.disabled = true;
+            btn.innerText = 'Memproses...'; btn.disabled = true;
 
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-           try {
-const res = await fetch('/api/login', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ email, password })
-});
-const data = await res.json();
-if (data.success) {
-window.location.href = '/dashboard.html';
-} else {
-showError(data.error || 'Gagal masuk ke akun.');
-}
-} catch (err) {
-showError('Terjadi kesalahan koneksi ke server.');
-} finally {
-btn.innerText = 'Masuk ke Dashboard';
-btn.disabled = false;
-}
-}
-async function submitRegister(e) {
-e.preventDefault();
-const btn = document.getElementById('btn-reg-submit');
-btn.innerText = 'Mendaftarkan...';
-btn.disabled = true;
-const name = document.getElementById('reg-name').value;
-const email = document.getElementById('reg-email').value;
-const whatsapp = document.getElementById('reg-wa').value;
-const password = document.getElementById('reg-password').value;
-try {
-const res = await fetch('/api/register', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ name, email, whatsapp, password })
-});
-const data = await res.json();
-if (data.success) {
-window.location.href = '/dashboard.html';
-} else {
-showError(data.error || 'Gagal mendaftarkan akun.');
-}
-} catch (err) {
-showError('Terjadi kesalahan koneksi ke server.');
-} finally {
-btn.innerText = 'Daftar & Masuk';
-btn.disabled = false;
-}
-   }
-       
+            try {
+                const res = await apiRequest('/api/login', 'POST', {
+                    email: document.getElementById('login-email').value,
+                    password: document.getElementById('login-password').value
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = './dashboard.html';
+                } else {
+                    showError(data.error || 'Email atau password salah.');
+                }
+            } catch (err) {
+                showError('Gagal terhubung ke server VPS.');
+            } finally {
+                btn.innerText = 'Masuk ke Dashboard'; btn.disabled = false;
+            }
+        }
+
+        async function submitRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-reg-submit');
+            btn.innerText = 'Mendaftarkan...'; btn.disabled = true;
+
+            try {
+                const res = await apiRequest('/api/register', 'POST', {
+                    name: document.getElementById('reg-name').value,
+                    email: document.getElementById('reg-email').value,
+                    whatsapp: document.getElementById('reg-wa').value,
+                    password: document.getElementById('reg-password').value
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = './dashboard.html';
+                } else {
+                    showError(data.error || 'Gagal mendaftar.');
+                }
+            } catch (err) {
+                showError('Gagal terhubung ke server VPS.');
+            } finally {
+                btn.innerText = 'Daftar & Masuk'; btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

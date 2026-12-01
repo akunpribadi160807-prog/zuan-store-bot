@@ -160,7 +160,7 @@ app.get('/api/server-stats', (req, res) => {
 // =========================================================
 // [BLOK API ADMIN: KELOLA SEMUA PESANAN & STATUS]
 // =========================================================
-const ADMIN_SECRET_KEY = "zuanadmin2026"; // Ganti sandi khusus admin Abang di sini
+const ADMIN_SECRET_KEY = "NEXUSSTORE"; // Ganti sandi khusus admin Abang di sini
 
 app.post('/api/admin/orders', (req, res) => {
     const { adminKey } = req.body;

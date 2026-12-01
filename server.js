@@ -157,6 +157,39 @@ app.get('/api/server-stats', (req, res) => {
         uptime: `${days}h ${hours}j ${mins}m`
     });
 });
+// =========================================================
+// [BLOK API ADMIN: KELOLA SEMUA PESANAN & STATUS]
+// =========================================================
+const ADMIN_SECRET_KEY = "zuanadmin2026"; // Ganti sandi khusus admin Abang di sini
+
+app.post('/api/admin/orders', (req, res) => {
+    const { adminKey } = req.body;
+    if (adminKey !== ADMIN_SECRET_KEY) {
+        return res.status(403).json({ error: 'Kunci Admin salah!' });
+    }
+    const sql = `
+        SELECT orders.*, users.name AS user_name, users.email AS user_email 
+        FROM orders 
+        JOIN users ON orders.user_id = users.id 
+        ORDER BY orders.id DESC
+    `;
+    db.all(sql, [], (err, rows) => {
+        if (err) return res.status(500).json({ error: 'Gagal mengambil data order' });
+        res.json({ success: true, orders: rows });
+    });
+});
+
+app.post('/api/admin/approve', (req, res) => {
+    const { adminKey, orderId } = req.body;
+    if (adminKey !== ADMIN_SECRET_KEY) {
+        return res.status(403).json({ error: 'Akses ditolak!' });
+    }
+    db.run(`UPDATE orders SET status = 'Lunas & Aktif' WHERE id = ?`, [orderId], function(err) {
+        if (err) return res.status(500).json({ error: 'Gagal update status' });
+        res.json({ success: true });
+    });
+});
+// === [AKHIR BLOK API ADMIN] ===
 
 // Jalankan Server
 app.listen(PORT, () => {

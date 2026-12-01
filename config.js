@@ -4,7 +4,7 @@
 const CONFIG = {
     // Ganti URL di bawah ini dengan link HTTPS dari Cloudflare Tunnel VPS Abang
     // Pastikan TIDAK ADA garis miring (/) di paling belakang link
-    API_URL: "https://trycloudflare.com"
+    API_URL: "https://rider-excellence-tribal-surprised.trycloudflare.com"
 };
 
 // Fungsi penghubung otomatis agar semua halaman bisa konek & simpan sesi login lintas domain

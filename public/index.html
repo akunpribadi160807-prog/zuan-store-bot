@@ -174,4 +174,149 @@
                 <ul class="spec-list">
                     <li>Bot Aktif 24 Jam Nonstop</li>
                     <li>Fitur Store, Auto Order & Broadcast</li>
-                    
+                    <li>Server Private Anti-Delay</li>
+                    <li>Bebas Request Nama & Token Bot</li>
+                    <li>Garansi Full Selama Masa Aktif</li>
+                </ul>
+                <button class="btn-buy" onclick="openCheckout('Sewa Bot Tele VIP', 15000)">Order Sekarang</button>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="glass-card" style="border-color: var(--primary);">
+                <span class="badge" style="background: rgba(127,90,240,0.2); color: #c4b5fd;">Paling Laris</span>
+                <h3>Cloud VPS KVM 4GB</h3>
+                <div class="price">Rp 65.000 <span>/ bulan</span></div>
+                <ul class="spec-list">
+                    <li>RAM 4 GB Dedicated DDR4</li>
+                    <li>2 vCPU High Frequency</li>
+                    <li>Storage 50 GB NVMe SSD</li>
+                    <li>Full Root Access (Ubuntu / Debian)</li>
+                    <li>Anti-DDoS Protection</li>
+                </ul>
+                <button class="btn-buy" style="background: var(--primary); color: #070b14;" onclick="openCheckout('Cloud VPS KVM 4GB', 65000)">Order Sekarang</button>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="glass-card">
+                <span class="badge">Panel Hosting</span>
+                <h3>Panel Pterodactyl 4GB</h3>
+                <div class="price">Rp 10.000 <span>/ bulan</span></div>
+                <ul class="spec-list">
+                    <li>RAM 4 GB • CPU 150%</li>
+                    <li>Support Node.js & Python Bot</li>
+                    <li>Storage 15 GB NVMe</li>
+                    <li>Akses Panel Web Ringan</li>
+                    <li>Uptime Node 99.9%</li>
+                </ul>
+                <button class="btn-buy" onclick="openCheckout('Panel Pterodactyl 4GB', 10000)">Order Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- [BLOK 7: MODAL CHECKOUT & JAVASCRIPT REAL-TIME] -->
+    <div class="modal-bg" id="checkout-modal">
+        <div class="modal-card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Konfirmasi Pesanan</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">Invoice akan dibuat otomatis di dashboard akun kamu.</p>
+            <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="color: var(--text-muted);">Layanan:</span>
+                    <strong id="chk-name">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-muted);">Total Harga:</span>
+                    <strong id="chk-price" style="color: var(--primary);">Rp 0</strong>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-buy" onclick="closeCheckout()">Batal</button>
+                <button class="btn-glow" style="width: 100%; border-radius: 14px;" id="btn-confirm-order" onclick="submitOrder()">Buat Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Zuan Store. All rights reserved.</footer>
+
+    <script>
+        let selectedItem = { name: '', price: 0 };
+        let isUserLoggedIn = false;
+
+        async function checkAuthStatus() {
+            try {
+                const res = await fetch('/api/me');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.loggedIn) {
+                        isUserLoggedIn = true;
+                        const navBtn = document.getElementById('nav-btn');
+                        navBtn.innerText = 'Dashboard (' + data.user.name + ')';
+                        navBtn.href = '/dashboard.html';
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function fetchRealServerStats() {
+            try {
+                const res = await fetch('/api/server-stats');
+                if (!res.ok) return;
+                const stats = await res.json();
+
+                document.getElementById('real-cpu').innerText = stats.cpuLoad + '%';
+                document.getElementById('real-cores').innerText = stats.cpuCores + ' Core Active • ' + stats.platform;
+                document.getElementById('bar-cpu').style.width = stats.cpuLoad + '%';
+
+                document.getElementById('real-ram').innerText = stats.ramPercent + '%';
+                document.getElementById('real-ram-detail').innerText = stats.ramUsed + ' GB / ' + stats.ramTotal + ' GB Terpakai';
+                document.getElementById('bar-ram').style.width = stats.ramPercent + '%';
+
+                document.getElementById('real-uptime').innerText = stats.uptime;
+            } catch (e) {}
+        }
+
+        function openCheckout(name, price) {
+            if (!isUserLoggedIn) {
+                window.location.href = '/login.html';
+                return;
+            }
+            selectedItem = { name, price };
+            document.getElementById('chk-name').innerText = name;
+            document.getElementById('chk-price').innerText = 'Rp ' + price.toLocaleString('id-ID');
+            document.getElementById('checkout-modal').classList.add('open');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.remove('open');
+        }
+
+        async function submitOrder() {
+            const btn = document.getElementById('btn-confirm-order');
+            btn.innerText = 'Memproses...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ package_name: selectedItem.name, price: selectedItem.price })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/dashboard.html';
+                } else {
+                    alert(data.error || 'Gagal membuat pesanan');
+                }
+            } catch (e) {
+                alert('Koneksi ke server gagal');
+            } finally {
+                btn.innerText = 'Buat Invoice';
+                btn.disabled = false;
+            }
+        }
+
+        checkAuthStatus();
+        fetchRealServerStats();
+        setInterval(fetchRealServerStats, 3000);
+    </script>
+</body>
+</html>

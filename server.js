@@ -5,7 +5,7 @@ const session = require('express-session');
 const path = require('path');
 
 const app = express();
-const PORT = 3000; // Bisa diganti sesuai port VPS Abang
+const PORT = 20101; // Bisa diganti sesuai port VPS Abang
 
 // Middleware
 app.use(express.json());
@@ -129,6 +129,33 @@ app.post('/api/order', (req, res) => {
 app.post('/api/logout', (req, res) => {
     req.session.destroy();
     res.json({ success: true });
+});
+// 6. Real-Time Hardware Monitor VPS Asli
+const os = require('os');
+app.get('/api/server-stats', (req, res) => {
+    const totalMem = os.totalmem();
+    const freeMem = os.freemem();
+    const usedMem = totalMem - freeMem;
+    const ramPercent = Math.round((usedMem / totalMem) * 100);
+
+    const cpus = os.cpus();
+    const loadAvg = os.loadavg()[0];
+    const cpuLoad = Math.min(100, Math.max(1, Math.round((loadAvg / cpus.length) * 100)));
+
+    const upSec = os.uptime();
+    const days = Math.floor(upSec / 86400);
+    const hours = Math.floor((upSec % 86400) / 3600);
+    const mins = Math.floor((upSec % 3600) / 60);
+
+    res.json({
+        cpuLoad: cpuLoad,
+        cpuCores: cpus.length,
+        platform: os.platform().toUpperCase(),
+        ramPercent: ramPercent,
+        ramUsed: (usedMem / (1024 ** 3)).toFixed(1),
+        ramTotal: (totalMem / (1024 ** 3)).toFixed(1),
+        uptime: `${days}h ${hours}j ${mins}m`
+    });
 });
 
 // Jalankan Server

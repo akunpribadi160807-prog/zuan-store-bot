@@ -1,197 +1,226 @@
+// =================================================
+// [BLOK 1: IMPORT & SETUP] - ZUAN STORE - server.js
+// =================================================
 const express = require('express');
-const sqlite3 = require('sqlite3').verbose();
-const bcrypt = require('bcryptjs');
 const session = require('express-session');
+const bcrypt = require('bcryptjs');
+const sqlite3 = require('sqlite3').verbose();
+const os = require('os');
 const path = require('path');
 
 const app = express();
-const PORT = 20101; // Bisa diganti sesuai port VPS Abang
+const PORT = process.env.PORT || 3000;
 
-// Middleware
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+// GANTI INI SAMA KUNCI ADMIN LU YANG LAMA!
+const ADMIN_KEY = process.env.ADMIN_KEY || 'zuan-admin-123';
+
+// =================================================
+// [BLOK 2: MIDDLEWARE]
+// =================================================
+app.use(express.json({ limit: '10mb' })); // limit gede biar foto base64 muat
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// CORS biar Github Pages bisa nembak VPS
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
+  res.header('Access-Control-Allow-Credentials', 'true');
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(200);
+  next();
+});
 
 app.use(session({
-    secret: 'rahasia-nexushost-super-aman-2026',
-    resave: false,
-    saveUninitialized: false,
-    cookie: { maxAge: 24 * 60 * 60 * 1000 } // Login tahan 24 jam
+  secret: 'zuan-store-secret-123',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 1000 * 60 * 60 * 24 * 7, sameSite: 'none', secure: true }
 }));
 
-// Koneksi & Pembuatan Tabel Database Otomatis
-const db = new sqlite3.Database('./database.sqlite', (err) => {
-    if (err) console.error('Gagal konek database:', err.message);
-    else console.log('Terhubung ke SQLite Database.');
-});
+// =================================================
+// [BLOK 3: DATABASE]
+// =================================================
+const db = new sqlite3.Database(path.join(__dirname, 'database.db'));
 
 db.serialize(() => {
-    // Tabel Users
-    db.run(`CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        email TEXT UNIQUE NOT NULL,
-        whatsapp TEXT NOT NULL,
-        password TEXT NOT NULL,
-        role TEXT DEFAULT 'member'
-    )`);
+  // TABEL USERS - UDAH ADA photo + is_thanks
+  db.run(`CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT UNIQUE,
+    whatsapp TEXT,
+    password TEXT,
+    photo TEXT DEFAULT '',
+    is_thanks INTEGER DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
 
-    // Tabel Orders
-    db.run(`CREATE TABLE IF NOT EXISTS orders (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        order_code TEXT UNIQUE NOT NULL,
-        user_id INTEGER NOT NULL,
-        package_name TEXT NOT NULL,
-        price INTEGER NOT NULL,
-        status TEXT DEFAULT 'Menunggu Pembayaran',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(user_id) REFERENCES users(id)
-    )`);
+  // TABEL ORDERS - PUNYA LU YANG LAMA
+  db.run(`CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    order_code TEXT,
+    package_name TEXT,
+    price INTEGER,
+    status TEXT DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
+
+  // MIGRASI: buat user lama yang belum punya kolom photo
+  db.all("PRAGMA table_info(users)", (err, cols) => {
+    if (err) return;
+    const names = cols.map(c => c.name);
+    if (!names.includes('photo')) db.run("ALTER TABLE users ADD COLUMN photo TEXT DEFAULT ''");
+    if (!names.includes('is_thanks')) db.run("ALTER TABLE users ADD COLUMN is_thanks INTEGER DEFAULT 0");
+  });
 });
 
-// ================= API ROUTES =================
+// =================================================
+// [BLOK 4: AUTH - REGISTER / LOGIN / ME / LOGOUT]
+// =================================================
 
-// 1. Register Akun Baru
+// REGISTER - UDAH BISA TERIMA photo
 app.post('/api/register', async (req, res) => {
-    const { name, email, whatsapp, password } = req.body;
-    if (!name || !email || !whatsapp || !password) {
-        return res.status(400).json({ error: 'Semua kolom wajib diisi!' });
+  const { name, email, whatsapp, password, photo } = req.body;
+  if (!name || !email || !password) return res.json({ success: false, error: 'Lengkapi data!' });
+
+  const hashed = await bcrypt.hash(password, 10);
+  db.run(
+    "INSERT INTO users (name, email, whatsapp, password, photo) VALUES (?,?,?,?,?)",
+    [name, email, whatsapp || '', hashed, photo || ''],
+    function(err) {
+      if (err) return res.json({ success: false, error: 'Email sudah terdaftar!' });
+      req.session.userId = this.lastID;
+      res.json({ success: true, user: { id: this.lastID, name, email, whatsapp, photo: photo || '' } });
     }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const sql = `INSERT INTO users (name, email, whatsapp, password) VALUES (?, ?, ?, ?)`;
-
-    db.run(sql, [name, email, whatsapp, hashedPassword], function(err) {
-        if (err) {
-            return res.status(400).json({ error: 'Email sudah terdaftar!' });
-        }
-        req.session.user = { id: this.lastID, name, email, whatsapp, role: 'member' };
-        res.json({ success: true, user: req.session.user });
-    });
+  );
 });
 
-// 2. Login Akun
+// LOGIN - UDAH BAWA photo
 app.post('/api/login', (req, res) => {
-    const { email, password } = req.body;
-    db.get(`SELECT * FROM users WHERE email = ?`, [email], async (err, user) => {
-        if (err || !user) {
-            return res.status(400).json({ error: 'Email tidak ditemukan!' });
-        }
-        const match = await bcrypt.compare(password, user.password);
-        if (!match) {
-            return res.status(400).json({ error: 'Password salah!' });
-        }
-        req.session.user = {
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            whatsapp: user.whatsapp,
-            role: user.role
-        };
-        res.json({ success: true, user: req.session.user });
-    });
+  const { email, password } = req.body;
+  db.get("SELECT * FROM users WHERE email = ?", [email], async (err, user) => {
+    if (!user) return res.json({ success: false, error: 'Email tidak ditemukan!' });
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) return res.json({ success: false, error: 'Password salah!' });
+    req.session.userId = user.id;
+    res.json({ success: true, user: { id: user.id, name: user.name, email: user.email, whatsapp: user.whatsapp, photo: user.photo || '' } });
+  });
 });
 
-// 3. Cek Sesi Login & Ambil Data Pesanan User
+// CEK LOGIN
 app.get('/api/me', (req, res) => {
-    if (!req.session.user) {
-        return res.status(401).json({ loggedIn: false });
-    }
-    db.all(`SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC`, [req.session.user.id], (err, orders) => {
-        res.json({
-            loggedIn: true,
-            user: req.session.user,
-            orders: orders || []
-        });
-    });
+  if (!req.session.userId) return res.json({ loggedIn: false });
+  db.get("SELECT id, name, email, whatsapp, photo FROM users WHERE id = ?", [req.session.userId], (err, user) => {
+    if (!user) return res.json({ loggedIn: false });
+    res.json({ loggedIn: true, user });
+  });
 });
 
-// 4. Buat Pesanan Baru
-app.post('/api/order', (req, res) => {
-    if (!req.session.user) {
-        return res.status(401).json({ error: 'Silakan login terlebih dahulu!' });
-    }
-    const { package_name, price } = req.body;
-    const order_code = 'INV-' + Math.floor(100000 + Math.random() * 900000);
-
-    const sql = `INSERT INTO orders (order_code, user_id, package_name, price) VALUES (?, ?, ?, ?)`;
-    db.run(sql, [order_code, req.session.user.id, package_name, price], function(err) {
-        if (err) return res.status(500).json({ error: 'Gagal membuat pesanan' });
-        res.json({
-            success: true,
-            order_code,
-            user: req.session.user
-        });
-    });
-});
-
-// 5. Logout
+// LOGOUT
 app.post('/api/logout', (req, res) => {
-    req.session.destroy();
-    res.json({ success: true });
+  req.session.destroy(() => res.json({ success: true }));
 });
-// 6. Real-Time Hardware Monitor VPS Asli
-const os = require('os');
-app.get('/api/server-stats', (req, res) => {
-    const totalMem = os.totalmem();
-    const freeMem = os.freemem();
-    const usedMem = totalMem - freeMem;
-    const ramPercent = Math.round((usedMem / totalMem) * 100);
 
-    const cpus = os.cpus();
-    const loadAvg = os.loadavg()[0];
-    const cpuLoad = Math.min(100, Math.max(1, Math.round((loadAvg / cpus.length) * 100)));
-
-    const upSec = os.uptime();
-    const days = Math.floor(upSec / 86400);
-    const hours = Math.floor((upSec % 86400) / 3600);
-    const mins = Math.floor((upSec % 3600) / 60);
-
-    res.json({
-        cpuLoad: cpuLoad,
-        cpuCores: cpus.length,
-        platform: os.platform().toUpperCase(),
-        ramPercent: ramPercent,
-        ramUsed: (usedMem / (1024 ** 3)).toFixed(1),
-        ramTotal: (totalMem / (1024 ** 3)).toFixed(1),
-        uptime: `${days}h ${hours}j ${mins}m`
-    });
+// GANTI PP SENDIRI DARI DASHBOARD - BARU
+app.post('/api/update-photo', (req, res) => {
+  if (!req.session.userId) return res.json({ success: false, error: 'Belum login' });
+  const { photo } = req.body;
+  if (!photo) return res.json({ success: false, error: 'Foto kosong' });
+  db.run("UPDATE users SET photo = ? WHERE id = ?", [photo, req.session.userId], (err) => {
+    if (err) return res.json({ success: false });
+    res.json({ success: true, photo });
+  });
 });
-// =========================================================
-// [BLOK API ADMIN: KELOLA SEMUA PESANAN & STATUS]
-// =========================================================
-const ADMIN_SECRET_KEY = "NEXUSSTORE"; // Ganti sandi khusus admin Abang di sini
 
-app.post('/api/admin/orders', (req, res) => {
-    const { adminKey } = req.body;
-    if (adminKey !== ADMIN_SECRET_KEY) {
-        return res.status(403).json({ error: 'Kunci Admin salah!' });
+// =================================================
+// [BLOK 5: ORDER]
+// =================================================
+app.post('/api/order', (req, res) => {
+  if (!req.session.userId) return res.json({ success: false, error: 'Belum login' });
+  const { package_name, price } = req.body;
+  const order_code = 'ZUAN-' + Date.now().toString().slice(-6);
+  db.run(
+    "INSERT INTO orders (user_id, order_code, package_name, price, status) VALUES (?,?,?,?, 'pending')",
+    [req.session.userId, order_code, package_name, price],
+    function(err) {
+      if (err) return res.json({ success: false });
+      res.json({ success: true, order_code });
     }
-    const sql = `
-        SELECT orders.*, users.name AS user_name, users.email AS user_email 
-        FROM orders 
-        JOIN users ON orders.user_id = users.id 
-        ORDER BY orders.id DESC
-    `;
-    db.all(sql, [], (err, rows) => {
-        if (err) return res.status(500).json({ error: 'Gagal mengambil data order' });
-        res.json({ success: true, orders: rows });
-    });
+  );
+});
+
+app.get('/api/my-orders', (req, res) => {
+  if (!req.session.userId) return res.json({ success: false });
+  db.all("SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC", [req.session.userId], (err, rows) => {
+    res.json({ success: true, orders: rows || [] });
+  });
+});
+
+// =================================================
+// [BLOK 6: THANKS TO - BARU]
+// =================================================
+app.get('/api/thanks', (req, res) => {
+  db.all("SELECT name, photo FROM users WHERE is_thanks = 1 AND photo != '' LIMIT 3", (err, rows) => {
+    if (err) return res.json([]);
+    res.json(rows || []);
+  });
+});
+
+// =================================================
+// [BLOK 7: ADMIN]
+// =================================================
+app.post('/api/admin/orders', (req, res) => {
+  if (req.body.key !== ADMIN_KEY) return res.json({ success: false, error: 'Kunci salah!' });
+  db.all(`SELECT orders.*, users.name as user_name FROM orders LEFT JOIN users ON orders.user_id = users.id ORDER BY orders.id DESC`, (err, rows) => {
+    res.json({ success: true, orders: rows || [] });
+  });
 });
 
 app.post('/api/admin/approve', (req, res) => {
-    const { adminKey, orderId } = req.body;
-    if (adminKey !== ADMIN_SECRET_KEY) {
-        return res.status(403).json({ error: 'Akses ditolak!' });
-    }
-    db.run(`UPDATE orders SET status = 'Lunas & Aktif' WHERE id = ?`, [orderId], function(err) {
-        if (err) return res.status(500).json({ error: 'Gagal update status' });
-        res.json({ success: true });
-    });
+  if (req.body.key !== ADMIN_KEY) return res.json({ success: false });
+  db.run("UPDATE orders SET status = 'done' WHERE id = ?", [req.body.orderId], (err) => {
+    res.json({ success: !err });
+  });
 });
-// === [AKHIR BLOK API ADMIN] ===
 
-// Jalankan Server
+// ADMIN LIAT SEMUA MEMBER - BARU
+app.post('/api/admin/users', (req, res) => {
+  if (req.body.key !== ADMIN_KEY) return res.json({ success: false });
+  db.all("SELECT id, name, email, whatsapp, photo, is_thanks, created_at FROM users ORDER BY id DESC", (err, rows) => {
+    if (err) return res.json({ success: false });
+    res.json({ success: true, users: rows || [] });
+  });
+});
+
+// ADMIN SET THANKS TO - BARU
+app.post('/api/admin/set-thanks', (req, res) => {
+  if (req.body.key !== ADMIN_KEY) return res.json({ success: false });
+  const { userId, value } = req.body;
+  db.run("UPDATE users SET is_thanks = ? WHERE id = ?", [value ? 1 : 0, userId], (err) => {
+    res.json({ success: !err });
+  });
+});
+
+// =================================================
+// [BLOK 8: SERVER STATS - PUNYA LU YANG LAMA]
+// =================================================
+app.get('/api/server-stats', (req, res) => {
+  const totalMem = os.totalmem();
+  const freeMem = os.freemem();
+  const usedMem = totalMem - freeMem;
+  res.json({
+    cpu: Math.round(os.loadavg()[0] * 10),
+    cores: os.cpus().length,
+    ram: Math.round((usedMem / totalMem) * 100),
+    ram_detail: (usedMem / 1024 / 1024 / 1024).toFixed(1) + ' GB / ' + (totalMem / 1024 / 1024 / 1024).toFixed(1) + ' GB',
+    uptime: Math.floor(os.uptime() / 3600) + ' jam ' + Math.floor((os.uptime() % 3600) / 60) + ' menit'
+  });
+});
+
+// =================================================
+// [BLOK 9: JALANIN SERVER]
+// =================================================
 app.listen(PORT, () => {
-    console.log(`Server NexusHost berjalan di http://localhost:${PORT}`);
+  console.log(`ZUAN STORE jalan di port ${PORT}`);
 });

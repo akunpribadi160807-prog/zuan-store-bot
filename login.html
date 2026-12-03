@@ -1,207 +1,187 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client Area - Zuan Store</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
-    <!-- [BLOK 1: TELEGRAM WEBAPP SDK & CONFIG VPS] -->
-    <script src="https://telegram.org"></script>
-    <script src="./config.js"></script>
-    <script>
-        if (window.Telegram && window.Telegram.WebApp) {
-            const tg = window.Telegram.WebApp;
-            tg.ready();
-            tg.expand();
-            tg.setHeaderColor('#070b14');
-            tg.setBackgroundColor('#070b14');
-        }
-    </script>
-    <!-- === [AKHIR BLOK 1] === -->
-
-    <style>
-        /* [BLOK 2: TEMA & WARNA] */
-        :root {
-            --bg-dark: #070b14;
-            --bg-glass: rgba(15, 23, 42, 0.75);
-            --border-glass: rgba(255, 255, 255, 0.1);
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent: #7f5af0;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body {
-            background-color: var(--bg-dark); color: var(--text-main);
-            background-image: radial-gradient(circle at 15% 20%, rgba(127, 90, 240, 0.18) 0%, transparent 45%),
-                              radial-gradient(circle at 85% 80%, rgba(0, 242, 254, 0.14) 0%, transparent 45%);
-            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
-        }
-
-        /* [BLOK 3: KARTU LOGIN & TAB] */
-        .auth-card {
-            width: 100%; max-width: 420px; background: var(--bg-glass);
-            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-            border: 1px solid var(--border-glass); border-radius: 26px; padding: 32px 26px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
-        }
-        .back-home { display: inline-block; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-        .brand-title {
-            font-size: 1.6rem; font-weight: 800;
-            background: linear-gradient(to right, var(--primary), var(--accent));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
-        }
-        .brand-subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 22px; }
-        .tab-switcher {
-            display: flex; background: rgba(255, 255, 255, 0.04); padding: 5px;
-            border-radius: 14px; margin-bottom: 22px; border: 1px solid var(--border-glass);
-        }
-        .tab-btn {
-            flex: 1; padding: 10px; border: none; background: transparent;
-            color: var(--text-muted); font-weight: 700; font-size: 0.88rem; border-radius: 10px; cursor: pointer;
-        }
-        .tab-btn.active { background: linear-gradient(135deg, var(--secondary), var(--accent)); color: #fff; }
-
-        /* [BLOK 4: FORM & INPUT] */
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
-        .form-input {
-            width: 100%; padding: 12px 15px; background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-glass); border-radius: 12px; color: #fff; font-size: 0.92rem; outline: none;
-        }
-        .form-input:focus { border-color: var(--primary); }
-        .btn-submit {
-            width: 100%; padding: 13px; margin-top: 8px; border: none; border-radius: 13px;
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-            color: #fff; font-weight: 700; font-size: 0.94rem; cursor: pointer;
-        }
-        .alert-box {
-            display: none; padding: 11px 13px; border-radius: 12px;
-            background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #fca5a5; font-size: 0.84rem; margin-bottom: 16px; text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Register - Zuan Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="config.js"></script>
+<style>
+  /* ========== BLOK 2: TEMA ========== */
+  :root{ --bg-dark:#070b14; --primary:#00f2fe; --secondary:#4facfe; --card:rgba(255,255,255,.06); --border:rgba(255,255,255,.12); --text:#fff; --muted:#9aa7bd; }
+  *{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body{ background:var(--bg-dark); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background-image:radial-gradient(circle at 20% 20%, rgba(0,242,254,.15), transparent 40%), radial-gradient(circle at 80% 80%, rgba(79,172,254,.15), transparent 40%); }
+  /* ========== BLOK 3: CARD & TAB ========== */
+  .auth-card{ width:100%; max-width:420px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; backdrop-filter:blur(12px); box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .auth-logo{ text-align:center; margin-bottom:18px; }
+  .auth-logo h1{ font-size:28px; letter-spacing:2px; }
+  .auth-logo h1 span{ color:var(--primary); }
+  .auth-logo p{ color:var(--muted); font-size:13px; margin-top:4px; }
+  .tabs{ display:flex; background:rgba(0,0,0,.3); border-radius:12px; padding:4px; margin-bottom:20px; }
+  .tabs button{ flex:1; padding:11px; border:0; border-radius:9px; background:transparent; color:var(--muted); font-weight:700; cursor:pointer; }
+  .tabs button.active{ background:linear-gradient(90deg,var(--primary),var(--secondary)); color:#000; }
+  /* ========== BLOK 4: FORM & INPUT ========== */
+  .form{ display:none; }
+  .form.active{ display:block; }
+  .field{ margin-bottom:12px; }
+  .field label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+  .field input{ width:100%; padding:12px 14px; border-radius:11px; border:1px solid var(--border); background:rgba(0,0,0,.35); color:#fff; outline:none; font-size:14px; }
+  .field input:focus{ border-color:var(--primary); }
+  .btn{ width:100%; padding:13px; border:0; border-radius:11px; background:linear-gradient(90deg,var(--primary),var(--secondary)); color:#000; font-weight:800; font-size:15px; cursor:pointer; margin-top:6px; }
+  .btn:disabled{ opacity:.6; }
+  .msg{ margin-top:12px; text-align:center; font-size:13px; min-height:18px; }
+  .msg.error{ color:#ff6b6b; } .msg.ok{ color:#2ee6a8; }
+  .back{ display:block; text-align:center; margin-top:16px; color:var(--muted); font-size:13px; text-decoration:none; }
+  /* PP PREVIEW - BARU */
+  .pp-wrap{ display:flex; align-items:center; gap:12px; }
+  .pp-preview{ width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--primary); background:#111; flex-shrink:0; }
+  .pp-hint{ font-size:11px; color:var(--muted); line-height:1.4; }
+</style>
 </head>
 <body>
 
-    <!-- [BLOK 5: STRUKTUR FORM] -->
-    <div class="auth-card">
-        <a href="./index.html" class="back-home">← Kembali ke Beranda</a>
-        <h1 class="brand-title">Client Area</h1>
-        <p class="brand-subtitle">Masuk atau daftar untuk kelola layanan kamu</p>
+<!-- ========== BLOK 5: STRUKTUR FORM ========== -->
+<div class="auth-card">
+  <div class="auth-logo">
+    <h1>ZUAN <span>STORE</span></h1>
+    <p>Client Area - Login / Daftar</p>
+  </div>
 
-        <div class="tab-switcher">
-            <button type="button" class="tab-btn active" id="btn-tab-login" onclick="switchTab('login')">Masuk Akun</button>
-            <button type="button" class="tab-btn" id="btn-tab-register" onclick="switchTab('register')">Daftar Baru</button>
+  <div class="tabs">
+    <button id="tab-login" class="active" onclick="switchTab('login')">LOGIN</button>
+    <button id="tab-register" onclick="switchTab('register')">DAFTAR</button>
+  </div>
+
+  <!-- FORM LOGIN -->
+  <form id="form-login" class="form active" onsubmit="submitLogin(event)">
+    <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="email@gmail.com" required></div>
+    <div class="field"><label>Password</label><input type="password" id="login-password" placeholder="Password" required></div>
+    <button class="btn" type="submit" id="btn-login">MASUK</button>
+    <div class="msg" id="login-msg"></div>
+  </form>
+
+  <!-- FORM REGISTER - UDAH ADA INPUT PP -->
+  <form id="form-register" class="form" onsubmit="submitRegister(event)">
+    <div class="field"><label>Nama Lengkap</label><input type="text" id="reg-name" placeholder="Nama kamu" required></div>
+    <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="email@gmail.com" required></div>
+    <div class="field"><label>Username Telegram / No HP</label><input type="text" id="reg-wa" placeholder="@username / 08xxx" required></div>
+
+    <!-- INPUT PP - BARU -->
+    <div class="field">
+      <label>Foto Profil (PP) - Buat THANKS TO</label>
+      <div class="pp-wrap">
+        <img id="reg-photo-preview" class="pp-preview" src="https://ui-avatars.com/api/?name=Z&background=070b14&color=00f2fe&size=128" alt="PP">
+        <div>
+          <input type="file" id="reg-photo" accept="image/*" onchange="previewRegPhoto(event)">
+          <div class="pp-hint">Kalo buka lewat Telegram, PP auto keambil.<br>Kalo engga, pilih foto dari HP. Opsional.</div>
         </div>
-
-        <div class="alert-box" id="alert-msg"></div>
-
-        <form id="form-login" onsubmit="submitLogin(event)">
-            <div class="form-group">
-                <label>Alamat Email</label>
-                <input type="email" id="login-email" class="form-input" placeholder="nama@email.com" required>
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
-            </div>
-            <button type="submit" class="btn-submit" id="btn-login-submit">Masuk ke Dashboard</button>
-        </form>
-
-        <form id="form-register" style="display: none;" onsubmit="submitRegister(event)">
-            <div class="form-group">
-                <label>Nama / Username</label>
-                <input type="text" id="reg-name" class="form-input" placeholder="Contoh: ZuanMember" required>
-            </div>
-            <div class="form-group">
-                <label>Alamat Email</label>
-                <input type="email" id="reg-email" class="form-input" placeholder="nama@email.com" required>
-            </div>
-            <div class="form-group">
-                <label>Username Telegram / No. HP</label>
-                <input type="text" id="reg-wa" class="form-input" placeholder="@username atau 0812xxx" required>
-            </div>
-            <div class="form-group">
-                <label>Buat Password</label>
-                <input type="password" id="reg-password" class="form-input" placeholder="Minimal 6 karakter" required>
-            </div>
-            <button type="submit" class="btn-submit" id="btn-reg-submit">Daftar & Masuk</button>
-        </form>
+      </div>
     </div>
 
-    <!-- [BLOK 6: LOGIKA API VIA CONFIG.JS] -->
-    <script>
-        function switchTab(tab) {
-            document.getElementById('alert-msg').style.display = 'none';
-            if (tab === 'login') {
-                document.getElementById('btn-tab-login').classList.add('active');
-                document.getElementById('btn-tab-register').classList.remove('active');
-                document.getElementById('form-login').style.display = 'block';
-                document.getElementById('form-register').style.display = 'none';
-            } else {
-                document.getElementById('btn-tab-register').classList.add('active');
-                document.getElementById('btn-tab-login').classList.remove('active');
-                document.getElementById('form-register').style.display = 'block';
-                document.getElementById('form-login').style.display = 'none';
-            }
-        }
+    <div class="field"><label>Password</label><input type="password" id="reg-password" placeholder="Minimal 6 karakter" required></div>
+    <button class="btn" type="submit" id="btn-register">DAFTAR & MASUK</button>
+    <div class="msg" id="reg-msg"></div>
+  </form>
 
-        function showError(msg) {
-            const box = document.getElementById('alert-msg');
-            box.innerText = msg;
-            box.style.display = 'block';
-        }
+  <a class="back" href="./index.html">← Kembali ke Beranda</a>
+</div>
 
-        async function submitLogin(e) {
-            e.preventDefault();
-            const btn = document.getElementById('btn-login-submit');
-            btn.innerText = 'Memproses...'; btn.disabled = true;
+<script>
+/* ========== BLOK 6: LOGIKA API ========== */
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
 
-            try {
-                const res = await apiRequest('/api/login', 'POST', {
-                    email: document.getElementById('login-email').value,
-                    password: document.getElementById('login-password').value
-                });
-                const data = await res.json();
-                if (data.success) {
-                    window.location.href = './dashboard.html';
-                } else {
-                    showError(data.error || 'Email atau password salah.');
-                }
-            } catch (err) {
-                showError('Gagal terhubung ke server VPS.');
-            } finally {
-                btn.innerText = 'Masuk ke Dashboard'; btn.disabled = false;
-            }
-        }
+// PP dari Telegram - BARU
+let telegramPhoto = '';
+let uploadedPhoto = '';
 
-        async function submitRegister(e) {
-            e.preventDefault();
-            const btn = document.getElementById('btn-reg-submit');
-            btn.innerText = 'Mendaftarkan...'; btn.disabled = true;
+if (tg?.initDataUnsafe?.user) {
+  const u = tg.initDataUnsafe.user;
+  telegramPhoto = u.photo_url || '';
+  // Auto isi nama kalo kosong
+  if (u.first_name && !document.getElementById('reg-name').value) {
+    document.getElementById('reg-name').value = (u.first_name + ' ' + (u.last_name || '')).trim();
+  }
+  if (u.username && !document.getElementById('reg-wa').value) {
+    document.getElementById('reg-wa').value = '@' + u.username;
+  }
+  // Auto tampilkan PP Telegram di preview
+  if (telegramPhoto) {
+    document.getElementById('reg-photo-preview').src = telegramPhoto;
+  }
+}
 
-            try {
-                const res = await apiRequest('/api/register', 'POST', {
-                    name: document.getElementById('reg-name').value,
-                    email: document.getElementById('reg-email').value,
-                    whatsapp: document.getElementById('reg-wa').value,
-                    password: document.getElementById('reg-password').value
-                });
-                const data = await res.json();
-                if (data.success) {
-                    window.location.href = './dashboard.html';
-                } else {
-                    showError(data.error || 'Gagal mendaftar.');
-                }
-            } catch (err) {
-                showError('Gagal terhubung ke server VPS.');
-            } finally {
-                btn.innerText = 'Daftar & Masuk'; btn.disabled = false;
-            }
-        }
-    </script>
+function switchTab(mode) {
+  document.getElementById('form-login').classList.toggle('active', mode === 'login');
+  document.getElementById('form-register').classList.toggle('active', mode === 'register');
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+}
+
+// Preview + kompres foto jadi base64 biar gak gede - BARU
+function previewRegPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const max = 300;
+      let w = img.width, h = img.height;
+      if (w > h) { if (w > max) { h = h * max / w; w = max; } }
+      else { if (h > max) { w = w * max / h; h = max; } }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      uploadedPhoto = canvas.toDataURL('image/jpeg', 0.8);
+      document.getElementById('reg-photo-preview').src = uploadedPhoto;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btn-login');
+  const msg = document.getElementById('login-msg');
+  btn.disabled = true; btn.textContent = 'Loading...'; msg.textContent = '';
+  try {
+    const res = await apiRequest('/api/login', 'POST', {
+      email: document.getElementById('login-email').value.trim(),
+      password: document.getElementById('login-password').value
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Login gagal');
+    window.location.href = './dashboard.html';
+  } catch (err) {
+    msg.className = 'msg error'; msg.textContent = err.message;
+  } finally { btn.disabled = false; btn.textContent = 'MASUK'; }
+}
+
+async function submitRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btn-register');
+  const msg = document.getElementById('reg-msg');
+  btn.disabled = true; btn.textContent = 'Loading...'; msg.textContent = '';
+  try {
+    // Prioritas: foto upload manual > foto Telegram > kosong
+    const finalPhoto = uploadedPhoto || telegramPhoto || '';
+    const res = await apiRequest('/api/register', 'POST', {
+      name: document.getElementById('reg-name').value.trim(),
+      email: document.getElementById('reg-email').value.trim(),
+      whatsapp: document.getElementById('reg-wa').value.trim(),
+      password: document.getElementById('reg-password').value,
+      photo: finalPhoto
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Daftar gagal');
+    msg.className = 'msg ok'; msg.textContent = 'Berhasil! Lanjut ke dashboard...';
+    setTimeout(() => window.location.href = './dashboard.html', 600);
+  } catch (err) {
+    msg.className = 'msg error'; msg.textContent = err.message;
+  } finally { btn.disabled = false; btn.textContent = 'DAFTAR & MASUK'; }
+}
+</script>
 </body>
-</html>
+    </html>

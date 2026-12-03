@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS STORE - Login</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
@@ -12,55 +13,55 @@ body {
   background-image: radial-gradient(#000 1px, transparent 1px);
   background-size: 18px 18px;
   color:#000;
-  font-family: Arial, sans-serif;
+  font-family: 'Baloo 2', Arial, sans-serif;
   padding: 14px;
   padding-bottom: 30px;
   text-align:center;
 }
 .wrap { max-width:480px; margin:0 auto; }
 
-/* HEADER - TENGAH */
+/* FONT KOMIK TAPI RAPIH */
+.font-comic { font-family: 'Bangers', cursive; letter-spacing: 1.5px; font-weight:400; }
+.font-body { font-family: 'Baloo 2', Arial, sans-serif; }
+
+/* HEADER */
 .header {
   background:#fff;
+  background-image: linear-gradient(90deg, #7B2FFF 0 18px, transparent 18px);
   border:3px solid #000;
   box-shadow: 4px 4px 0 #000;
-  padding: 16px 14px 14px 14px;
+  padding: 16px 14px 14px 26px;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:10px;
+  position:relative;
+  overflow:hidden;
 }
+.header::after { content:"⚡ ⚡ ⚡"; position:absolute; right:8px; top:6px; font-size:10px; letter-spacing:4px; color:#FF2D95; }
 .logo-row { display:flex; align-items:center; gap:12px; justify-content:center; }
-.logo-mark {
-  width:42px; height:42px;
-  background:#000;
-  color:#FFE600;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family: Arial Black, Arial, sans-serif;
-  font-size:23px;
+.logo-img {
+  width:54px; height:54px;
+  object-fit:cover;
+  border:3px solid #000;
   box-shadow: 3px 3px 0 #FF2D95;
+  background:#fff;
 }
-.logo-text { line-height:1.2; text-align:left; }
+.logo-text { line-height:1.1; text-align:left; }
 .logo-name {
-  font-family: Arial Black, Arial, sans-serif;
-  font-size:19px;
-  letter-spacing:1px;
-  /* BAYANGAN TULISAN NEXUS STORE */
-  text-shadow: 2px 2px 0 #FFE600, 3px 3px 0 #000;
+  font-family: 'Bangers', cursive;
+  font-size:30px; letter-spacing:2px;
+  text-shadow: 2px 2px 0 #E9D5FF, 3px 3px 0 #000;
+  line-height:1;
 }
-.logo-sub { font-size:10px; font-weight:700; letter-spacing:2.5px; color:#666; margin-top:3px; }
+.logo-sub { font-size:10px; font-weight:800; letter-spacing:2.5px; color:#7B2FFF; margin-top:3px; font-family:'Baloo 2', sans-serif; }
 .header-right {
-  border:2px solid #000;
-  background:#FFE600;
-  padding:5px 12px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1px;
+  border:2px solid #000; background:#FF2D95; color:#fff;
+  padding:5px 14px; font-size:11px; font-weight:800; letter-spacing:2px;
+  font-family:'Bangers', cursive; font-size:15px;
 }
 
-/* CARD - SEMUA TENGAH */
+/* CARD */
 .card {
   background:#fff;
   border:3px solid #000;
@@ -68,70 +69,76 @@ body {
   padding:18px 16px;
   margin-top:16px;
   text-align:center;
+  position:relative;
+  overflow:hidden;
 }
+.card-welcome {
+  background:
+    linear-gradient(90deg, #7B2FFF 0 40px, #FF2D95 40px 80px, #7B2FFF 80px 120px, transparent 120px) top left / 100% 6px no-repeat,
+    radial-gradient(#E9D5FF 2px, transparent 2px) top right / 60px 60px no-repeat,
+    #fff;
+}
+.card-welcome::before { content:""; position:absolute; left:0; top:0; width:0; height:0; border-top:22px solid #FF2D95; border-right:22px solid transparent; }
+.card-login {
+  background:
+    radial-gradient(#000 1px, transparent 1px) bottom left / 80px 40px no-repeat,
+    radial-gradient(#FF2D95 2px, transparent 2px) top right / 70px 40px no-repeat,
+    #fff;
+}
+.card-login::after { content:""; position:absolute; bottom:0; left:0; right:0; height:5px; background: repeating-linear-gradient(90deg, #7B2FFF 0 10px, #FF2D95 10px 20px); }
+.card-status {
+  background: linear-gradient(180deg, #F5EFFF 0%, #fff 55%);
+}
+.card-status::before { content:"● ● ●"; position:absolute; top:8px; right:10px; font-size:9px; letter-spacing:3px; color:#7B2FFF; opacity:0.5; }
+
 .card-title {
-  background:#000;
-  color:#fff;
-  display:inline-block;
-  padding:7px 12px;
-  font-family: Arial Black, Arial, sans-serif;
-  font-size:13px;
-  letter-spacing:0.5px;
-  text-shadow: 1px 1px 0 #333;
+  background:#000; color:#fff;
+  display:inline-block; padding:7px 14px;
+  font-family:'Bangers', cursive; font-size:20px; letter-spacing:2px;
 }
-.card-title span { color:#FFE600; }
+.card-title span { color:#FF9DE2; }
+
+/* TEKS KOMIK - RAPIH, GAK GEDE-GEDE */
 .hero-title {
-  font-family: Arial Black, Arial, sans-serif;
-  font-size:23px;
-  line-height:1.4;
+  font-family:'Bangers', cursive;
+  font-size:34px;
+  line-height:1.15;
   margin-top:14px;
-  text-shadow: 1px 1px 0 #FFE600;
+  letter-spacing:1.5px;
+  text-shadow: 2px 2px 0 #E9D5FF;
 }
 .hero-title .highlight {
-  background:#FFE600;
+  background: linear-gradient(90deg, #7B2FFF, #FF2D95);
+  color:#fff;
   border:2px solid #000;
-  padding: 1px 7px;
+  padding: 2px 10px;
   display:inline-block;
+  box-shadow: 3px 3px 0 #000;
   text-shadow: none;
-  box-shadow: 2px 2px 0 #000;
+  -webkit-text-stroke: 0.5px #000;
 }
-.hero-desc { font-size:13px; line-height:1.7; margin-top:12px; color:#444; max-width:380px; margin-left:auto; margin-right:auto; }
+.hero-desc { font-size:14px; line-height:1.7; margin-top:12px; color:#444; max-width:380px; margin-left:auto; margin-right:auto; font-weight:600; }
 .badge-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
-.badge { border:2px solid #000; padding:5px 9px; font-size:11px; font-weight:700; box-shadow: 2px 2px 0 #000; }
+.badge { border:2px solid #000; padding:5px 10px; font-size:11px; font-weight:800; box-shadow: 2px 2px 0 #000; font-family:'Baloo 2', sans-serif; letter-spacing:0.5px; }
+.badge-purple { background:#7B2FFF; color:#fff; }
 .badge-pink { background:#FF2D95; color:#fff; }
-.badge-cyan { background:#00E5FF; }
-.badge-yellow { background:#FFE600; }
-
-/* INPUT - LABEL TENGAH, INPUT TETEP RAPIH */
-.label { font-size:12px; font-weight:700; margin-top:16px; display:block; text-align:center; letter-spacing:0.5px; }
+.badge-white { background:#fff; color:#000; }
+.label { font-size:12px; font-weight:800; margin-top:16px; display:block; text-align:center; letter-spacing:1px; font-family:'Baloo 2', sans-serif; }
 .input {
-  width:100%;
-  padding:12px;
-  border:3px solid #000;
-  background:#FFF6D6;
-  font-family:Arial, sans-serif;
-  font-size:14px;
-  margin-top:6px;
-  outline:none;
-  text-align:center;
+  width:100%; padding:12px; border:3px solid #000; background:#F5EFFF;
+  font-family:'Baloo 2', sans-serif; font-size:14px; font-weight:600; margin-top:6px; outline:none; text-align:center;
 }
-.input:focus { background:#fff; }
+.input:focus { background:#fff; border-color:#7B2FFF; }
 
-/* TOMBOL MANTUL - TENGAH */
+/* TOMBOL - NYAMBUNG LOGO UNGU PINK */
 .btn {
-  width:100%;
-  padding:13px;
-  border:3px solid #000;
-  font-family: Arial Black, Arial, sans-serif;
-  font-size:14px;
-  cursor:pointer;
-  margin-top:14px;
+  width:100%; padding:13px; border:3px solid #000;
+  font-family:'Bangers', cursive; font-size:20px; letter-spacing:2px; cursor:pointer; margin-top:14px;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
 }
-.btn-yellow { background:#FFE600; color:#000; box-shadow: 4px 4px 0 #000; }
-.btn-black { background:#000; color:#fff; box-shadow: 4px 4px 0 #FF2D95; }
-.btn-cyan { background:#00E5FF; color:#000; box-shadow: 4px 4px 0 #000; }
+.btn-purple { background: linear-gradient(90deg, #7B2FFF, #9D4DFF); color:#fff; box-shadow: 4px 4px 0 #000; text-shadow: 1px 1px 0 #000; }
+.btn-pink { background: linear-gradient(90deg, #FF2D95, #FF6AB0); color:#fff; box-shadow: 4px 4px 0 #000; text-shadow: 1px 1px 0 #000; }
+.btn-black { background:#000; color:#FF9DE2; box-shadow: 4px 4px 0 #FF2D95; }
 .btn:active { transform: translateY(3px) scale(0.98); box-shadow: 1px 1px 0 #000; }
 .btn.bounce { animation: bounceBack 0.35s ease; }
 @keyframes bounceBack {
@@ -140,15 +147,16 @@ body {
   70% { transform: translateY(1px) scale(1.0); }
   100% { transform: translateY(0) scale(1); }
 }
-
-.info-text { font-size:12px; line-height:1.7; color:#555; margin-top:10px; text-align:center; }
-.small-title { font-family: Arial Black, Arial, sans-serif; font-size:14px; text-shadow: 1px 1px 0 #FFE600; }
-.status-dot { color:#00a000; font-weight:700; }
+.info-text { font-size:12px; line-height:1.7; color:#555; margin-top:10px; text-align:center; font-weight:600; }
+.small-title { font-family:'Bangers', cursive; font-size:22px; letter-spacing:2px; text-shadow: 1px 1px 0 #E9D5FF; }
+.status-dot { color:#00a000; font-weight:800; }
 .manga-img { width:100%; height:150px; object-fit:cover; object-position:top; border:3px solid #000; margin-top:14px; box-shadow: 3px 3px 0 #000; }
-.footer { text-align:center; font-size:11px; color:#666; margin-top:20px; line-height:1.7; text-shadow: 1px 1px 0 #fff; }
-.divider { text-align:center; font-size:11px; color:#888; margin:14px 0 0 0; font-weight:700; letter-spacing:1px; }
-.owner-box { display:none; margin-top:14px; background:#FFF6D6; border:2px dashed #000; padding:12px; }
+.footer { text-align:center; font-size:11px; color:#666; margin-top:20px; line-height:1.7; font-weight:600; }
+.footer b { font-family:'Bangers', cursive; font-size:16px; letter-spacing:1.5px; color:#000; }
+.divider { text-align:center; font-size:12px; color:#7B2FFF; margin:14px 0 0 0; font-weight:800; letter-spacing:2px; }
+.owner-box { display:none; margin-top:14px; background:#F5EFFF; border:2px dashed #7B2FFF; padding:12px; }
 .owner-box.show { display:block; }
+.comic-bubble { display:inline-block; background:#fff; border:2px solid #000; padding:4px 10px; font-family:'Bangers', cursive; font-size:16px; letter-spacing:1px; box-shadow:2px 2px 0 #000; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -156,7 +164,7 @@ body {
 
 <div class="header">
   <div class="logo-row">
-    <div class="logo-mark">N</div>
+    <img class="logo-img" src="logo.png" alt="NEXUS LOGO">
     <div class="logo-text">
       <div class="logo-name">NEXUS STORE</div>
       <div class="logo-sub">DIGITAL MARKETPLACE</div>
@@ -165,67 +173,60 @@ body {
   <div class="header-right">LOGIN</div>
 </div>
 
-<div class="card">
-  <div class="card-title">SELAMAT <span>DATANG</span></div>
+<div class="card card-welcome">
+  <div class="card-title">YOOO, <span>SELAMAT DATANG!</span></div>
   <div class="hero-title">
-    Semua Kebutuhan<br>
-    Digital Kamu,<br>
-    <span class="highlight">Dalam Satu Tempat.</span>
+    Butuh Apa Hari Ini?<br>
+    Semua Ada Di <span class="highlight">NEXUS!</span>
   </div>
   <p class="hero-desc">
-    NEXUS STORE menyediakan layanan digital terpercaya. Mulai dari VPS, Panel, Bot Telegram, Nokos, Noktel, hingga Ubot. Proses cepat, harga transparan, dan dukungan yang siap membantu.
+    Dari VPS sampai Ubot, dari Nokos sampai Panel. Semua lengkap, prosesnya ngebut, harganya bersahabat. Tinggal klik, langsung gas!
   </p>
+  <div class="comic-bubble">⚡ POW! ORDER JADI GAMPANG! ⚡</div>
   <div class="badge-row">
-    <span class="badge badge-yellow">TERPERCAYA</span>
-    <span class="badge badge-cyan">PROSES CEPAT</span>
-    <span class="badge badge-pink">HARGA HEMAT</span>
+    <span class="badge badge-purple">TERPERCAYA</span>
+    <span class="badge badge-pink">PROSES NGEBUT</span>
+    <span class="badge badge-white">HARGA BERSAHABAT</span>
   </div>
   <img class="manga-img" src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=800&q=80">
 </div>
 
-<div class="card">
-  <div class="card-title">MASUK <span>AKUN</span></div>
-  <p class="info-text" id="teleInfo">Mendeteksi akun Telegram kamu...</p>
-
-  <label class="label">Nama / Email</label>
-  <input id="email" class="input" placeholder="Masukkan nama atau email">
-
-  <label class="label">Password</label>
-  <input id="pass" class="input" type="password" placeholder="Masukkan password">
-
-  <button class="btn btn-yellow" onclick="loginMember(this)">LOGIN MEMBER</button>
-  <div class="divider">ATAU</div>
+<div class="card card-login">
+  <div class="card-title">MASUK <span>DULU, YUK!</span></div>
+  <p class="info-text" id="teleInfo">Lagi ngintip akun Telegram kamu...</p>
+  <label class="label">Nama / Email Kamu</label>
+  <input id="email" class="input" placeholder="Tulis nama atau email kamu di sini">
+  <label class="label">Password Kamu</label>
+  <input id="pass" class="input" type="password" placeholder="Password rahasia kamu">
+  <button class="btn btn-purple" onclick="loginMember(this)">LOGIN MEMBER</button>
+  <div class="divider">— ATAU —</div>
   <button class="btn btn-black" onclick="toggleOwner(this)">LOGIN OWNER</button>
-
   <div id="ownerBox" class="owner-box">
-    <label class="label" style="margin-top:0;">Kode Owner</label>
-    <input id="ownerCode" class="input" type="password" placeholder="Masukkan kode owner">
-    <button class="btn btn-cyan" onclick="loginOwner(this)">MASUK SEBAGAI OWNER</button>
-    <p class="info-text">Hanya pemilik toko yang memiliki kode ini.</p>
+    <label class="label" style="margin-top:0;">Kode Rahasia Owner</label>
+    <input id="ownerCode" class="input" type="password" placeholder="Cuma owner yang tau nih">
+    <button class="btn btn-pink" onclick="loginOwner(this)">MASUK SEBAGAI OWNER</button>
+    <p class="info-text">Psst... kode ini cuma buat pemilik toko ya!</p>
   </div>
-
-  <p class="info-text">Member dapat melihat katalog dan melakukan order.<br>Owner dapat mengelola produk dan pesanan.</p>
-  <p class="info-text" id="loginMsg" style="color:#00a000; font-weight:700;"></p>
+  <p class="info-text">Member bisa liat katalog & order.<br>Owner bisa atur semua produk & pesanan.</p>
+  <p class="info-text" id="loginMsg" style="color:#00a000; font-weight:800;"></p>
 </div>
 
-<div class="card">
+<div class="card card-status">
   <div class="small-title">Status Layanan</div>
   <p class="info-text"><span class="status-dot">● Online</span> - WebApp Telegram<br>
-  Layanan berjalan normal dan siap digunakan.</p>
+  Semua layanan lagi jalan normal, siap digas!</p>
 </div>
 
 <div class="footer">
-  NEXUS STORE - 2026<br>
-  Digital Marketplace Terpercaya
+  <b>NEXUS STORE - 2026</b><br>
+  Toko Digital Paling Ngebut & Terpercaya
 </div>
 
 </div>
 <script>
 document.querySelectorAll('.btn').forEach(function(b){
   b.addEventListener('click', function(){
-    b.classList.remove('bounce');
-    void b.offsetWidth;
-    b.classList.add('bounce');
+    b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
     setTimeout(function(){ b.classList.remove('bounce'); }, 400);
     try{ if(window.Telegram && Telegram.WebApp) Telegram.WebApp.HapticFeedback.impactOccurred('light'); }catch(e){}
   });
@@ -248,7 +249,7 @@ function getBaseUser(){
 function loginMember(btn){
   let user = getBaseUser(); user.role = 'member';
   localStorage.setItem('nexus_user', JSON.stringify(user));
-  document.getElementById('loginMsg').innerText = 'Berhasil masuk sebagai Member: ' + user.name + '. Siap lanjut ke Beranda.';
+  document.getElementById('loginMsg').innerText = 'Yess! Masuk sebagai Member: ' + user.name + '. Gas ke Beranda!';
 }
 function toggleOwner(btn){
   let box = document.getElementById('ownerBox');
@@ -257,19 +258,19 @@ function toggleOwner(btn){
 }
 function loginOwner(btn){
   let code = document.getElementById('ownerCode').value.trim();
-  if(!code){ document.getElementById('loginMsg').innerText = 'Masukkan kode owner dulu ya.'; document.getElementById('loginMsg').style.color = '#d00'; return; }
-  if(code !== 'NEXUS123'){ document.getElementById('loginMsg').innerText = 'Kode owner salah. Coba lagi.'; document.getElementById('loginMsg').style.color = '#d00'; return; }
+  if(!code){ document.getElementById('loginMsg').innerText = 'Eits, masukin kode owner dulu ya!'; document.getElementById('loginMsg').style.color = '#d00'; return; }
+  if(code !== 'NEXUS123'){ document.getElementById('loginMsg').innerText = 'Yah, kode ownernya salah. Coba lagi!'; document.getElementById('loginMsg').style.color = '#d00'; return; }
   let user = getBaseUser(); user.role = 'owner';
   localStorage.setItem('nexus_user', JSON.stringify(user));
   document.getElementById('loginMsg').style.color = '#00a000';
-  document.getElementById('loginMsg').innerText = 'Berhasil masuk sebagai OWNER: ' + user.name + '. Akses penuh dibuka.';
+  document.getElementById('loginMsg').innerText = 'BOOM! Masuk sebagai OWNER: ' + user.name + '. Akses penuh kebuka!';
 }
 try{
   if(window.Telegram && Telegram.WebApp){
     Telegram.WebApp.ready(); Telegram.WebApp.expand();
     let tgUser = Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
     if(tgUser){
-      document.getElementById('teleInfo').innerText = 'Halo ' + tgUser.first_name + ' (@' + (tgUser.username || '-') + '). Akun kamu sudah terdeteksi, silakan pilih login.';
+      document.getElementById('teleInfo').innerText = 'Halo ' + tgUser.first_name + ' (@' + (tgUser.username || '-') + ')! Akun kamu udah kedeteksi, tinggal pilih login.';
       document.getElementById('email').value = tgUser.first_name;
     }
   }

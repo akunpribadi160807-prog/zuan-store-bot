@@ -1,22 +1,28 @@
 // =========================================================
-// [BLOK KONFIGURASI UTAMA - EDIT LINK SERVER VPS DI SINI]
+// [BLOK KONFIGURASI UTAMA - ZUAN STORE - UDAH FIX TOKEN]
 // =========================================================
 const CONFIG = {
-    // Ganti URL di bawah ini dengan link HTTPS dari Cloudflare Tunnel VPS Abang
-    // Pastikan TIDAK ADA garis miring (/) di paling belakang link
     API_URL: "https://merchant-obj-sue-achieved.trycloudflare.com",
 };
 
-// Fungsi penghubung otomatis agar semua halaman bisa konek & simpan sesi login lintas domain
+function getToken(){ return localStorage.getItem('zuan_token'); }
+
+function saveSession(token, user){
+  if(token) localStorage.setItem('zuan_token', token);
+  if(user) localStorage.setItem('zuan_user', JSON.stringify(user));
+}
+
+function clearSession(){
+  localStorage.removeItem('zuan_token');
+  localStorage.removeItem('zuan_user');
+}
+
 async function apiRequest(endpoint, method = 'GET', bodyData = null) {
-    const options = {
-        method: method,
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include'
-    };
-    if (bodyData) {
-        options.body = JSON.stringify(bodyData);
-    }
+    const token = getToken();
+    const headers = { 'Content-Type': 'application/json' };
+    if(token) headers['Authorization'] = 'Bearer ' + token;
+    const options = { method: method, headers: headers };
+    if (bodyData) options.body = JSON.stringify(bodyData);
     const response = await fetch(CONFIG.API_URL + endpoint, options);
     return response;
 }

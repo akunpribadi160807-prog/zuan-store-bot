@@ -7,11 +7,9 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="config.js"></script>
 <style>
-  /* ========== BLOK 2: TEMA ========== */
   :root{ --bg-dark:#070b14; --primary:#00f2fe; --secondary:#4facfe; --card:rgba(255,255,255,.06); --border:rgba(255,255,255,.12); --text:#fff; --muted:#9aa7bd; }
   *{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
   body{ background:var(--bg-dark); color:var(--text); min-height:100vh; }
-  /* ========== BLOK 3: NAVBAR ========== */
   nav{ position:fixed; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:rgba(7,11,20,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
   .logo{ font-weight:900; letter-spacing:2px; font-size:18px; }
   .logo span{ color:var(--primary); }
@@ -19,12 +17,10 @@
   .btn-nav{ padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,.06); color:#fff; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
   .btn-nav.primary{ background:linear-gradient(90deg,var(--primary),var(--secondary)); color:#000; border:0; }
   .btn-nav.danger{ background:rgba(255,80,80,.15); border-color:rgba(255,80,80,.4); color:#ff9a9a; }
-  /* ========== BLOK 4: KONTEN, TABEL & MODAL ========== */
   .container{ max-width:1000px; margin:0 auto; padding:90px 16px 40px; }
   .welcome-banner{ display:flex; align-items:center; gap:16px; background:linear-gradient(120deg, rgba(0,242,254,.15), rgba(79,172,254,.1)); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:18px; }
   .welcome-banner h2{ font-size:22px; }
   .welcome-banner p{ color:var(--muted); font-size:13px; margin-top:4px; }
-  /* PP - BARU */
   .pp-box{ position:relative; flex-shrink:0; text-align:center; }
   .pp-img{ width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid var(--primary); background:#111; display:block; }
   .pp-change{ margin-top:8px; font-size:11px; background:rgba(255,255,255,.1); border:1px solid var(--border); color:#fff; padding:5px 10px; border-radius:20px; cursor:pointer; }
@@ -42,7 +38,6 @@
   .badge.done{ background:#10b98133; color:#34d399; }
   .btn-pay{ padding:7px 12px; border-radius:8px; border:0; background:linear-gradient(90deg,var(--primary),var(--secondary)); font-weight:800; cursor:pointer; }
   .empty{ text-align:center; color:var(--muted); padding:20px; font-size:13px; }
-  /* Modal QRIS */
   .modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:50; align-items:center; justify-content:center; padding:16px; }
   .modal.show{ display:flex; }
   .modal-box{ background:#0d1326; border:1px solid var(--border); border-radius:18px; padding:22px; width:100%; max-width:360px; text-align:center; }
@@ -53,8 +48,6 @@
 </style>
 </head>
 <body>
-
-<!-- ========== BLOK 3: NAVBAR ========== -->
 <nav>
   <div class="logo">ZUAN <span>STORE</span></div>
   <div class="nav-btns">
@@ -62,10 +55,7 @@
     <button class="btn-nav danger" onclick="handleLogout()">Logout</button>
   </div>
 </nav>
-
-<!-- ========== BLOK 5: HTML DASHBOARD ========== -->
 <div class="container">
-  <!-- WELCOME + PP - UDAH ADA PP -->
   <div class="welcome-banner">
     <div class="pp-box">
       <img id="user-photo" class="pp-img" src="https://ui-avatars.com/api/?name=Z&background=070b14&color=00f2fe&size=128" alt="PP">
@@ -79,13 +69,11 @@
       <p style="margin-top:6px; font-size:12px;">PP ini yang bakal muncul di <b style="color:var(--primary)">THANKS TO</b> kalo kamu dipilih admin.</p>
     </div>
   </div>
-
   <div class="stats-grid">
     <div class="stat-card"><b id="total-orders">0</b><span>Total Order</span></div>
     <div class="stat-card"><b id="total-spent">Rp 0</b><span>Total Belanja</span></div>
     <div class="stat-card"><b>Member</b><span>Akun Terdaftar</span></div>
   </div>
-
   <div class="card">
     <h3>Riwayat Order Kamu</h3>
     <div style="overflow-x:auto;">
@@ -96,8 +84,6 @@
     </div>
   </div>
 </div>
-
-<!-- MODAL BAYAR -->
 <div class="modal" id="pay-modal">
   <div class="modal-box">
     <h3>Bayar Pesanan</h3>
@@ -109,29 +95,39 @@
     <button class="btn-close" onclick="closePayModal()">Tutup</button>
   </div>
 </div>
-
 <script>
-/* ========== BLOK 6: JS ========== */
 const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
-
 let currentUser = null;
-
 function formatRupiah(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
-
 async function loadDashboardData(){
+  // FIX: Kalo gak ada token, langsung tendang, jangan nembak API dulu biar gak kedip!
+  if(!localStorage.getItem('zuan_token')){
+    window.location.href = './login.html'; return;
+  }
+  // TAMPILIN NAMA DARI CACHE DULU BIAR GAK KEDIP "..."
+  try{
+    const cached = JSON.parse(localStorage.getItem('zuan_user') || 'null');
+    if(cached){
+      document.getElementById('user-name').textContent = cached.name || 'Member';
+      document.getElementById('user-email').textContent = cached.email || '';
+      if(cached.photo) document.getElementById('user-photo').src = cached.photo;
+    }
+  }catch(e){}
   try{
     const res = await apiRequest('/api/me');
     const data = await res.json();
-    if(!data.loggedIn){ window.location.href = './login.html'; return; }
+    if(!data.loggedIn){
+      clearSession();
+      window.location.href = './login.html'; return;
+    }
     currentUser = data.user;
+    saveSession(null, currentUser);
     document.getElementById('user-name').textContent = currentUser.name || 'Member';
     document.getElementById('user-email').textContent = currentUser.email || '';
-    // TAMPILIN PP - BARU
     if(currentUser.photo){
       document.getElementById('user-photo').src = currentUser.photo;
     }
-
     const res2 = await apiRequest('/api/my-orders');
     const data2 = await res2.json();
     const orders = data2.orders || [];
@@ -139,7 +135,6 @@ async function loadDashboardData(){
     document.getElementById('total-orders').textContent = orders.length;
     orders.forEach(o => total += Number(o.price||0));
     document.getElementById('total-spent').textContent = formatRupiah(total);
-
     const tbody = document.getElementById('orders-table-body');
     if(!orders.length){
       tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada order. Yuk order dulu di katalog!</td></tr>';
@@ -160,8 +155,6 @@ async function loadDashboardData(){
     document.getElementById('orders-table-body').innerHTML = '<tr><td colspan="6" class="empty">Gagal load data. Cek koneksi / VPS.</td></tr>';
   }
 }
-
-// GANTI PP - BARU, kirim ke /api/update-photo
 function changePhoto(e){
   const file = e.target.files[0];
   if(!file) return;
@@ -193,22 +186,19 @@ function changePhoto(e){
   };
   reader.readAsDataURL(file);
 }
-
 function openPayModal(inv, prod, price){
   document.getElementById('modal-inv').textContent = inv;
   document.getElementById('modal-prod').textContent = prod;
   document.getElementById('modal-price').textContent = formatRupiah(price);
-  // QRIS dinamis dari qrserver
   document.getElementById('qris-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(inv + ' - ' + prod + ' - ' + price)}`;
   document.getElementById('pay-modal').classList.add('show');
 }
 function closePayModal(){ document.getElementById('pay-modal').classList.remove('show'); }
-
 async function handleLogout(){
   try{ await apiRequest('/api/logout', 'POST', {}); }catch(e){}
+  clearSession();
   window.location.href = './login.html';
 }
-
 loadDashboardData();
 </script>
 </body>

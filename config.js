@@ -2,7 +2,7 @@
 // [BLOK KONFIGURASI UTAMA - ZUAN STORE - UDAH FIX TOKEN]
 // =========================================================
 const CONFIG = {
-    API_URL: "https://merchant-obj-sue-achieved.trycloudflare.com",
+    API_URL: "https://attractions-bedrooms-likes-raising.trycloudflare.com",
 };
 
 function getToken(){ return localStorage.getItem('zuan_token'); }

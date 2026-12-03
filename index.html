@@ -3,143 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>ZUAN STORE</title>
+<title>ZUAN STORE - NEO BRUTALISM MANGA</title>
 <script src="config.js"></script>
 <style>
-/* ===== UI ZUAN STORE - DIKUNCI PERMANEN, JANGAN DIUBAH ===== */
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;padding-bottom:90px}
-a{color:inherit;text-decoration:none}
-.top{position:sticky;top:0;z-index:50;background:#0a0a0a;border-bottom:3px solid #ffe600;padding:12px;display:flex;align-items:center;gap:10px}
-.logo{font-weight:900;font-size:22px;letter-spacing:1px}.logo span{color:#ffe600}
-.badge-user{margin-left:auto;background:#00e5ff;color:#000;font-weight:800;font-size:11px;padding:5px 10px;border-radius:20px}
-.badge-user b{background:#ffe600;padding:2px 6px;border-radius:10px;margin-left:4px}
+/* ===== NEO-BRUTALISM + MANGA - ZUAN STORE ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial Black',Arial,sans-serif}
+body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;padding-bottom:100px}
+.top{position:sticky;top:0;z-index:50;background:#FFE600;border-bottom:4px solid #000;display:flex;align-items:center;gap:10px;padding:12px}
+.logo{font-size:24px;letter-spacing:-1px;text-shadow:2px 2px 0 #00E5FF}.logo i{font-style:normal;background:#000;color:#FFE600;padding:2px 8px}
+.badge{margin-left:auto;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:11px;padding:5px 8px;font-weight:900}
 .page{display:none;padding:14px}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#ffe600,#ff00aa);color:#000;border-radius:18px;padding:18px;border:3px solid #fff}
-.hero h1{font-size:28px;line-height:1.05;font-weight:900}
-.hero p{font-size:13px;margin:8px 0 12px;font-weight:600}
-.btn{display:block;text-align:center;background:#000;color:#ffe600;font-weight:900;padding:13px;border-radius:12px;border:2px solid #fff}
-.btn-yellow{background:#ffe600;color:#000}
-.btn-cyan{background:#00e5ff;color:#000}
-.btn-pink{background:#ff2d95;color:#fff}
-.card{background:#151515;border:2px solid #333;border-radius:16px;padding:14px;margin-top:12px}
-.card h3{font-size:15px;margin-bottom:8px}.card h3 span{color:#ffe600}
+.hero{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:16px;position:relative;overflow:hidden}
+.hero:before{content:"POW!";position:absolute;right:-8px;top:-8px;background:#FF2D95;color:#fff;border:3px solid #000;padding:6px 12px;transform:rotate(12deg);font-size:18px}
+.hero h1{font-size:32px;line-height:.95;letter-spacing:-1px}.hero h1 span{background:#FFE600;padding:0 6px;border:3px solid #000;display:inline-block;transform:rotate(-1deg)}
+.hero p{font-family:Arial;font-weight:700;font-size:13px;margin:12px 0}
+.btn{display:block;text-align:center;background:#000;color:#FFE600;padding:14px;border:3px solid #000;box-shadow:5px 5px 0 #FF2D95;font-weight:900;font-size:15px}
+.btn-y{background:#FFE600;color:#000;box-shadow:5px 5px 0 #000}
+.btn-c{background:#00E5FF;color:#000;box-shadow:5px 5px 0 #000}
+.btn-p{background:#FF2D95;color:#fff;box-shadow:5px 5px 0 #000}
+.card{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;margin-top:16px;position:relative}
+.card h3{font-size:16px;background:#000;color:#fff;display:inline-block;padding:4px 10px;transform:rotate(-1deg);margin-bottom:10px}
+.card h3 span{color:#FFE600}
 .profile{display:flex;gap:12px;align-items:center}
-.avatar{width:58px;height:58px;border-radius:50%;background:#ffe600;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;border:3px solid #00e5ff}
-.pill{display:inline-block;font-size:11px;font-weight:900;padding:3px 8px;border-radius:10px}.pill-y{background:#ffe600;color:#000}.pill-p{background:#ff2d95;color:#fff}.pill-c{background:#00e5ff;color:#000}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.mini{background:#000;border:2px solid #333;border-radius:12px;padding:10px;text-align:center}.mini b{font-size:18px;color:#ffe600}.mini small{color:#aaa;font-size:11px}
-.search{width:100%;padding:12px;border-radius:12px;border:2px solid #ffe600;background:#000;color:#fff;margin-top:12px}
-.chart{height:70px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 20px);border-radius:10px;display:flex;align-items:end;gap:6px;padding:8px}
-.bar{flex:1;background:#ffe600;border-radius:6px 6px 0 0}.bar.c{background:#00e5ff}.bar.p{background:#ff2d95}
-.tips{background:#ff2d95}.tips .btn{background:#fff;color:#000}
-.chat{background:#00e5ff;color:#000}
-.promo{background:linear-gradient(135deg,#1a1a1a,#333);border:2px solid #ffe600}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.q{background:#222;border:2px solid #444;border-radius:14px;padding:12px;text-align:center;font-weight:800;font-size:13px}.q small{display:block;color:#aaa;font-weight:400;font-size:11px;margin-top:4px}
+.avatar{width:64px;height:64px;background:#FFE600;border:3px solid #000;box-shadow:4px 4px 0 #FF2D95;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.pill{display:inline-block;border:2px solid #000;padding:3px 8px;font-size:11px;box-shadow:2px 2px 0 #000}.pill-y{background:#FFE600}.pill-p{background:#FF2D95;color:#fff}.pill-c{background:#00E5FF}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:#FFF6D6;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:10px;text-align:center}.mini b{font-size:20px}.mini small{font-family:Arial;font-weight:700;color:#666;font-size:11px}
+.search{width:100%;padding:13px;border:3px solid #000;box-shadow:4px 4px 0 #000;background:#fff;font-family:Arial;font-weight:700;margin-top:14px}
+.bubble{background:#fff;border:3px solid #000;padding:12px;position:relative;box-shadow:4px 4px 0 #000;font-family:Arial;font-weight:700;font-size:13px}.bubble:after{content:"";position:absolute;left:20px;bottom:-12px;width:18px;height:18px;background:#fff;border-right:3px solid #000;border-bottom:3px solid #000;transform:rotate(45deg)}
+.chart{height:80px;border:3px solid #000;background:#fff;display:flex;align-items:end;gap:6px;padding:8px}
+.bar{flex:1;border:2px solid #000}.bar.y{background:#FFE600}.bar.c{background:#00E5FF}.bar.p{background:#FF2D95}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;text-align:center;font-size:13px}.q:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}.q small{display:block;font-family:Arial;font-weight:400;color:#666;font-size:11px;margin-top:5px}
 .q3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
-.tab{white-space:nowrap;padding:9px 14px;border-radius:20px;background:#222;border:2px solid #444;font-weight:800;font-size:13px}.tab.on{background:#ffe600;color:#000;border-color:#fff}
-.prod{display:flex;justify-content:space-between;gap:10px;background:#000;border:2px solid #333;border-radius:14px;padding:12px;margin-top:10px}
-.prod b{font-size:14px}.prod small{color:#aaa}.price{color:#ffe600;font-weight:900;white-space:nowrap}
-.stat{display:flex;justify-content:space-between;background:#000;border:2px solid #333;border-radius:12px;padding:12px;margin-top:8px}
-.stat b{color:#ffe600}
-.input{width:100%;padding:12px;border-radius:12px;border:2px solid #444;background:#000;color:#fff;margin-top:8px}
-.tq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tq{background:#fff;color:#000;border-radius:16px;padding:10px;text-align:center}.tq img{width:100%;height:110px;object-fit:cover;border-radius:12px;background:#ddd}.tq b{display:block;margin:8px 0}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:3px solid #ffe600;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 2px;z-index:99}
-.bottom button{background:none;border:none;color:#aaa;font-size:10px;font-weight:800;padding:6px 0}.bottom button.on{color:#ffe600}.bottom button i{display:block;font-size:20px}
-.hide{display:none}
+.tabs{display:flex;gap:8px;overflow:auto}
+.tab{white-space:nowrap;padding:9px 14px;border:3px solid #000;background:#fff;box-shadow:3px 3px 0 #000;font-weight:900;font-size:13px}.tab.on{background:#FFE600}
+.prod{display:flex;justify-content:space-between;gap:10px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;margin-top:12px}
+.prod b{font-size:14px}.prod small{font-family:Arial;color:#666}.price{background:#FFE600;border:2px solid #000;padding:2px 6px;font-weight:900;white-space:nowrap}
+.stat{display:flex;justify-content:space-between;background:#FFF6D6;border:3px solid #000;padding:12px;margin-top:8px;font-family:Arial;font-weight:700;font-size:13px}
+.input{width:100%;padding:12px;border:3px solid #000;background:#fff;font-family:Arial;font-weight:700;margin-top:8px}
+.sticker{display:inline-block;background:#FF2D95;color:#fff;border:3px solid #000;padding:4px 10px;transform:rotate(-3deg);box-shadow:3px 3px 0 #000;font-size:12px}
+.manga-img{width:100%;height:160px;object-fit:cover;border:3px solid #000;filter:contrast(1.1) saturate(1.3);background:#ddd}
+.tq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tq{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:10px;text-align:center}.tq b{display:block;margin:8px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#FFE600;border-top:4px solid #000;display:grid;grid-template-columns:repeat(6,1fr);z-index:99}
+.bottom button{background:#fff;border:0;border-right:3px solid #000;font-family:'Arial Black';font-size:10px;padding:8px 0}.bottom button.on{background:#000;color:#FFE600}.bottom button i{display:block;font-size:20px;font-style:normal}
 .login-box{padding:20px}
 </style>
 </head>
 <body>
+<div class="top"><div class="logo">ZUAN <i>STORE</i></div><div class="badge" id="topUser">GUEST • LOGIN</div></div>
 
-<div class="top"><div class="logo">ZUAN <span>STORE</span></div><div class="badge-user" id="topUser">GUEST <b>LOGIN</b></div></div>
-
-<!-- LOGIN -->
 <div id="loginPage" class="page active">
-  <div class="card login-box">
-    <h1 style="font-size:28px">GAS ORDER,<br><span style="color:#ffe600">JANGAN MIKIR LAMA!</span></h1>
-    <p style="color:#aaa;margin:10px 0">Login dulu bang, biar orderan ke-detect!</p>
-    <input id="email" class="input" placeholder="Email">
-    <input id="pass" class="input" type="password" placeholder="Password">
-    <button class="btn btn-yellow" style="margin-top:12px" onclick="login()">LOGIN GAS!</button>
-    <button class="btn" style="margin-top:8px" onclick="register()">DAFTAR BARU</button>
-    <p id="loginMsg" style="color:#ff2d95;margin-top:10px;font-size:13px"></p>
-  </div>
-  <div class="card"><h3>LIVE SERVER - <span>ONLINE</span></h3><div id="serverBox">Loading...</div></div>
+  <div class="hero"><h1>GAS ORDER,<br><span>JANGAN MIKIR</span><br>LAMA!</h1><p>ZUAN STORE - VPS • Panel • Bot Tele • Nokos • Noktel • Ubot • Payment Gateway Cepat & Hemat. Style baru: Neo-Brutalism + Manga!</p><span class="sticker">BARU! 3 IN 1</span></div>
+  <div class="card"><h3>LOGIN DULU <span>BANG!</span></h3><input id="email" class="input" placeholder="Email lu..."><input id="pass" class="input" type="password" placeholder="Password..."><button class="btn btn-y" style="margin-top:12px" onclick="login()">LOGIN GAS! →</button><button class="btn" style="margin-top:10px" onclick="register()">DAFTAR BARU</button><p id="loginMsg" style="font-family:Arial;color:#FF2D95;margin-top:10px;font-size:13px;font-weight:700"></p></div>
+  <div class="card"><h3>LIVE SERVER</h3><div id="serverBox" style="font-family:Arial;font-weight:700">Loading...</div></div>
 </div>
 
-<!-- HOME -->
 <div id="page-home" class="page">
-  <div class="hero"><h1>GAS ORDER,<br>JANGAN MIKIR LAMA!</h1><p>ZUAN STORE - VPS • Panel • Bot Tele • Nokos • Noktel • Ubot • Payment Gateway Cepat & Hemat.</p><a class="btn" href="#" onclick="go('toko');return false">MULAI SEKARANG →</a></div>
-  <div class="card"><div class="profile"><div class="avatar" id="avatar">S</div><div><b id="namaUser" style="font-size:18px">Shann</b><br><span class="pill pill-y">LITE</span> <span class="pill pill-p">HABIS</span> <span class="pill pill-c" id="emailUser">pribadi...</span></div></div><div class="row3"><div class="mini"><b id="saldoUser">0</b><br><small>SALDO</small></div><div class="mini"><b id="poinUser">0</b><br><small>POIN</small></div><div class="mini"><b id="aktifUser">0</b><br><small>AKTIF</small></div></div></div>
-  <input class="search" placeholder="🔍 Cari produk, nokos, noktell, marketplace..." oninput="filterProduk(this.value)">
-  <div class="card"><h3>DOMPET - <span>14 hari terakhir</span></h3><div class="chart"><div class="bar" style="height:30%"></div><div class="bar c" style="height:60%"></div><div class="bar" style="height:40%"></div><div class="bar p" style="height:80%"></div><div class="bar" style="height:50%"></div><div class="bar c" style="height:90%"></div><div class="bar" style="height:65%"></div></div><p style="font-size:12px;color:#aaa;margin-top:8px">🟢 Masuk <b id="masukTxt">Rp 0</b> &nbsp; 🔴 Keluar <b>Rp 0</b></p></div>
-  <div class="card tips"><h3>🔔 TIPS ORDER</h3><p style="font-size:13px">Pengumuman baru, ketuk untuk membaca</p><button class="btn" style="margin-top:10px" onclick="alert('Tips: Login dulu, isi saldo, pilih produk, GAS ORDER!')">BACA</button></div>
-  <div class="card chat"><h3>💬 LIVE CHAT</h3><p style="font-size:13px;font-weight:700">Owner: Ada kendala? Tanya langsung...</p></div>
-  <div class="card promo"><h3>🔥 PROMO HARI INI <span style="float:right">3/4</span></h3><h2 style="font-size:22px">Userbot Premium!</h2><p style="color:#aaa;font-size:13px">Promosi otomatis ke ratusan grup, atur dari Mini App.</p><button class="btn btn-yellow" style="margin-top:10px" onclick="go('lainnya')">Buka My Ubot</button></div>
-  <div class="card"><h3>STATISTIK TERKINI - <span style="background:#00ff88;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">Live</span></h3><div class="stat"><span>Nominal Transaksi (24 jam)</span><b id="statNominal">Rp 500</b></div><div class="stat"><span>Pencairan Dana (24 jam)</span><b>Rp 0</b></div><div class="stat"><span>Total Pengguna</span><b>17</b></div><div class="stat"><span>Volume Deposit 24 jam</span><b>Rp 500 ▼ 66.7%</b></div></div>
-  <div class="card"><h3>LIVE SERVER - <span>ONLINE</span></h3><div id="serverBox2">Loading...</div></div>
-  <div class="card"><h3>QUICK ACTIONS</h3><div class="grid2">
-    <div class="q" onclick="go('toko')">Beli Nokos<small>Nomor OTP semua aplikasi</small></div>
-    <div class="q" onclick="go('toko')">Noktel<small>Akun Telegram siap pakai</small></div>
-    <div class="q" onclick="go('toko')">Beli Panel<small>Panel Pterodactyl bulanan</small></div>
-    <div class="q" onclick="go('toko')">Marketplace<small>Jual beli antar pengguna</small></div>
-    <div class="q" onclick="go('toko')">Up Role<small>Aktifkan userbot premium</small></div>
-    <div class="q" onclick="go('trx')">Top Up Saldo<small>Bayar QRIS, saldo masuk otomatis</small></div>
-    <div class="q" onclick="go('trx')">Riwayat<small>Pantau semua pesanan & transaksi</small></div>
-    <div class="q" onclick="go('lainnya')">Jasa Promosi<small>Iklan kamu di-share ke grup</small></div>
-  </div></div>
-  <div class="card"><h3>MENU LAINNYA</h3><div class="grid2"><div class="q" onclick="go('lainnya')">Panduan Ubot<small>Cara buat & cara kerja ubot</small></div><div class="q" onclick="go('lainnya')">Tools WA<small>React channel, vote & alat WA</small></div></div></div>
-  <div class="card"><h3>MY UBOT</h3><div class="stat"><span>⚡ LITE - Ubot belum tersambung</span><b style="color:#ff2d95">OFFLINE</b></div></div>
+  <div class="hero"><h1>GAS ORDER,<br><span>JANGAN MIKIR</span><br>LAMA!</h1><p>ZUAN STORE - VPS • Panel • Bot Tele • Nokos • Noktel • Ubot • Payment Gateway Cepat & Hemat.</p><button class="btn" onclick="go('toko')">MULAI SEKARANG →</button></div>
+  <div class="card"><h3>PROFIL <span>KAMU</span></h3><div class="profile"><div class="avatar" id="avatar">S</div><div><b id="namaUser" style="font-size:20px">Shann</b><br><span class="pill pill-y">LITE</span> <span class="pill pill-p">HABIS</span> <span class="pill pill-c" id="emailUser">pribadi...</span></div></div><div class="row3"><div class="mini"><b id="saldoUser">0</b><br><small>SALDO</small></div><div class="mini"><b id="poinUser">0</b><br><small>POIN</small></div><div class="mini"><b id="aktifUser">0</b><br><small>AKTIF</small></div></div></div>
+  <input class="search" placeholder="🔍 Cari produk, nokos, noktell..." oninput="filterProduk(this.value)">
+  <div class="card"><h3>DOMPET - <span>14 HARI</span></h3><div class="chart"><div class="bar y" style="height:30%"></div><div class="bar c" style="height:60%"></div><div class="bar y" style="height:40%"></div><div class="bar p" style="height:80%"></div><div class="bar y" style="height:50%"></div><div class="bar c" style="height:90%"></div><div class="bar y" style="height:65%"></div></div><p style="font-family:Arial;font-weight:700;font-size:12px;margin-top:8px">🟢 Masuk <b id="masukTxt">Rp 0</b> &nbsp; 🔴 Keluar Rp 0</p></div>
+  <div class="card" style="background:#FF2D95"><h3 style="background:#fff;color:#000">🔔 TIPS ORDER</h3><div class="bubble">Pengumuman baru, ketuk untuk membaca! Jangan sampai kehabisan stok!</div><button class="btn" style="margin-top:18px" onclick="alert('Tips: Login dulu, isi saldo, pilih produk, GAS ORDER!')">BACA →</button></div>
+  <div class="card" style="background:#00E5FF"><h3 style="background:#fff;color:#000">💬 LIVE CHAT</h3><div class="bubble">Owner: Ada kendala? Tanya langsung bang, fast respon!</div></div>
+  <div class="card"><h3>PROMO <span>HARI INI</span></h3><img class="manga-img" src="https://i.imgur.com/8Km9tLL.png"><h2 style="font-size:22px;margin-top:10px">Userbot Premium!</h2><p style="font-family:Arial;font-weight:700;font-size:13px">Promosi otomatis ke ratusan grup, atur dari Mini App.</p><button class="btn btn-y" style="margin-top:10px" onclick="go('lainnya')">Buka My Ubot →</button></div>
+  <div class="card"><h3>STATISTIK <span>TERKINI</span> <span class="sticker">LIVE</span></h3><div class="stat"><span>Nominal Transaksi (24 jam)</span><b>Rp 500</b></div><div class="stat"><span>Pencairan Dana (24 jam)</span><b>Rp 0</b></div><div class="stat"><span>Total Pengguna</span><b>17</b></div><div class="stat"><span>Volume Deposit 24 jam</span><b>Rp 500</b></div></div>
+  <div class="card"><h3>LIVE <span>SERVER</span></h3><div id="serverBox2" style="font-family:Arial;font-weight:700">Loading...</div></div>
+  <div class="card"><h3>QUICK <span>ACTIONS</span></h3><div class="grid2"><div class="q" onclick="go('toko')">🛒 Beli Nokos<small>Nomor OTP semua aplikasi</small></div><div class="q" onclick="go('toko')">📱 Noktel<small>Akun Telegram siap pakai</small></div><div class="q" onclick="go('toko')">🖥️ Beli Panel<small>Panel Pterodactyl</small></div><div class="q" onclick="go('toko')">🏪 Marketplace<small>Jual beli antar pengguna</small></div><div class="q" onclick="go('toko')">⬆️ Up Role<small>Aktifkan userbot premium</small></div><div class="q" onclick="go('trx')">💰 Top Up Saldo<small>Bayar QRIS, auto masuk</small></div><div class="q" onclick="go('trx')">🧾 Riwayat<small>Semua pesanan & transaksi</small></div><div class="q" onclick="go('lainnya')">📣 Jasa Promosi<small>Share ke ratusan grup</small></div></div></div>
+  <div class="card"><h3>MY <span>UBOT</span></h3><div class="stat"><span>⚡ LITE - Belum tersambung</span><b style="color:#FF2D95">OFFLINE</b></div></div>
 </div>
 
-<!-- TOKO -->
 <div id="page-toko" class="page">
-  <h2>KATALOG - <span style="color:#ffe600">MURAH POL!</span></h2><p style="color:#aaa;font-size:13px">Harga terbaru, langsung dari stok</p>
-  <div class="tabs" style="margin-top:12px"><button class="tab on" onclick="setTab(this,'nokos')">NOKOS OTP</button><button class="tab" onclick="setTab(this,'noktel')">NOKTEL</button><button class="tab" onclick="setTab(this,'role')">ROLE UBOT</button><button class="tab" onclick="setTab(this,'vps')">VPS & PANEL</button></div>
+  <div class="hero" style="padding:14px"><h1 style="font-size:26px">KATALOG - <span>MURAH POL!</span></h1><p>Harga terbaru, langsung dari stok.</p></div>
+  <div class="tabs" style="margin-top:14px"><button class="tab on" onclick="setTab(this,'nokos')">NOKOS OTP</button><button class="tab" onclick="setTab(this,'noktel')">NOKTEL</button><button class="tab" onclick="setTab(this,'role')">ROLE UBOT</button><button class="tab" onclick="setTab(this,'vps')">VPS & PANEL</button></div>
   <div id="listProduk"></div>
 </div>
 
-<!-- TRX -->
 <div id="page-trx" class="page">
-  <div class="card"><h3>TRANSAKSI - <span>Riwayat & Invoice QRIS</span></h3><input class="search" placeholder="Cari ID Invoice..."><button class="btn btn-yellow" style="margin-top:10px" onclick="alert('Buat invoice QRIS - hubungi admin / isi saldo dulu!')">+ BUAT INVOICE</button></div>
-  <div class="card"><h3>RIWAYAT</h3><p style="color:#aaa;font-size:13px">Total masuk <b style="color:#00ff88" id="totalMasuk">Rp 0</b> | Total keluar <b style="color:#ff2d95">Rp 0</b></p><div style="text-align:center;padding:20px;border:2px dashed #444;border-radius:12px;margin-top:10px"><b>Belum ada transaksi</b><p style="color:#aaa;font-size:13px">Isi saldo pertama kamu dan mulai belanja.</p><button class="btn btn-yellow" style="margin-top:10px" onclick="alert('Top Up via QRIS - chat admin!')">ISI SALDO</button></div></div>
-  <div id="orderList"></div>
+  <div class="card"><h3>TRANSAKSI <span>QRIS</span></h3><input class="search" placeholder="Cari ID Invoice..."><button class="btn btn-y" style="margin-top:10px" onclick="alert('Buat invoice QRIS - isi saldo dulu!')">+ BUAT INVOICE</button></div>
+  <div class="card"><h3>RIWAYAT</h3><p style="font-family:Arial;font-weight:700;font-size:13px">Total masuk <b id="totalMasuk">Rp 0</b> | Total keluar <b>Rp 0</b></p><div style="text-align:center;padding:20px;border:3px dashed #000;margin-top:10px"><b>Belum ada transaksi</b><p style="font-family:Arial;font-size:13px">Isi saldo pertama kamu dan mulai belanja.</p><button class="btn btn-y" style="margin-top:10px" onclick="alert('Top Up via QRIS - chat admin!')">ISI SALDO →</button></div></div><div id="orderList"></div>
 </div>
 
-<!-- PROFIT -->
 <div id="page-profit" class="page">
-  <div class="card"><h3>IKHTISAR</h3><div style="background:#ffe600;color:#000;border-radius:14px;padding:16px"><small>SALDO</small><h1 id="saldoBig" style="font-size:36px">RP 0</h1></div>
-  <div class="q3" style="margin-top:10px"><div class="q" onclick="go('trx')">Trx</div><div class="q" onclick="go('trx')">Tarik</div><div class="q" onclick="go('lainnya')">Profil</div></div>
-  <div class="stat"><span>PEMASUKAN</span><b style="color:#00ff88">Rp 0</b></div><div class="stat"><span>PENGELUARAN</span><b style="color:#ff2d95">Rp 0</b></div><div class="stat"><span>TRANSAKSI</span><b>0 Transaksi - Lihat Semua →</b></div></div>
-  <div class="card"><h3>GRAFIK TRANSAKSI - <span>Live</span></h3><div class="chart"><div class="bar" style="height:20%"></div><div class="bar c" style="height:45%"></div><div class="bar" style="height:30%"></div><div class="bar p" style="height:70%"></div><div class="bar" style="height:90%"></div></div><p style="font-size:12px;color:#aaa;margin-top:8px">Status sistem: Operasional | Rasio sukses 24 jam: 71% | Respon server: 319ms</p></div>
-  <div class="card"><h3>QRIS | API | AUTO</h3><div class="grid2"><div class="q">QRIS<small>Semua e-wallet & bank</small></div><div class="q">API<small>Integrasi simpel</small></div></div><div class="q" style="margin-top:10px">AUTO<small>Saldo masuk otomatis</small></div></div>
+  <div class="card"><h3>IKHTISAR <span>SALDO</span></h3><div style="background:#FFE600;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px"><small style="font-family:Arial;font-weight:900">SALDO</small><h1 id="saldoBig" style="font-size:36px">RP 0</h1></div><div class="q3" style="margin-top:12px"><div class="q" onclick="go('trx')">Trx</div><div class="q" onclick="go('trx')">Tarik</div><div class="q" onclick="go('lainnya')">Profil</div></div><div class="stat"><span>PEMASUKAN</span><b>Rp 0</b></div><div class="stat"><span>PENGELUARAN</span><b>Rp 0</b></div><div class="stat"><span>TRANSAKSI</span><b>0 Transaksi →</b></div></div>
+  <div class="card"><h3>GRAFIK <span>TRANSAKSI</span></h3><div class="chart"><div class="bar y" style="height:20%"></div><div class="bar c" style="height:45%"></div><div class="bar y" style="height:30%"></div><div class="bar p" style="height:70%"></div><div class="bar y" style="height:90%"></div></div><p style="font-family:Arial;font-size:12px;margin-top:8px">Status: Operasional | Rasio sukses 24 jam: 71% | Respon: 319ms</p></div>
+  <div class="card"><h3>QRIS | API | AUTO</h3><div class="grid2"><div class="q">QRIS<small>Semua e-wallet & bank</small></div><div class="q">API<small>Integrasi simpel</small></div></div></div>
 </div>
 
-<!-- TQ TO -->
 <div id="page-tqto" class="page">
-  <div class="card" style="background:#fff;color:#000"><small>💛 UCAPAN TERIMA KASIH</small><h1 style="font-size:30px">TERIMA KASIH!</h1><p style="font-size:13px;margin-top:8px">Website ini bisa jalan dan terus berkembang berkat orang-orang hebat di balik layar. Terima kasih sudah meluangkan waktu, tenaga, dan ide, mulai dari menulis kode, merancang tampilan, sampai menguji dan memberi masukan. Dukunganmu yang membuat kami terus semangat berkembang.</p></div>
-  <h3 style="margin-top:14px">YANG MEMBANTU MENGEMBANGKAN</h3>
-  <div class="tq-grid" style="margin-top:10px">
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>DEVELOPER</b><button class="btn btn-yellow" onclick="alert('Kunjungi Developer')">KUNJUNGI ↗</button></div>
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>GURU</b><button class="btn btn-yellow" onclick="alert('Kunjungi Guru')">KUNJUNGI ↗</button></div>
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>HUMAI</b><button class="btn btn-yellow" onclick="alert('Kunjungi Humai')">KUNJUNGI ↗</button></div>
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>MY FRIEND</b><button class="btn btn-yellow" onclick="alert('Kunjungi My Friend')">KUNJUNGI ↗</button></div>
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>LANKZ</b><button class="btn btn-yellow" onclick="alert('Kunjungi Lankz')">KUNJUNGI ↗</button></div>
-    <div class="tq"><img src="https://i.imgur.com/8Km9tLL.png"><b>RAMA</b><button class="btn btn-yellow" onclick="alert('Kunjungi Rama')">KUNJUNGI ↗</button></div>
+  <div class="card" style="background:#FFE600"><small style="font-family:Arial;font-weight:900">💛 UCAPAN TERIMA KASIH</small><h1 style="font-size:32px;margin-top:6px">TERIMA KASIH!</h1><p style="font-family:Arial;font-weight:700;font-size:13px;margin-top:8px">Website ini bisa jalan berkat orang-orang hebat di balik layar. Terima kasih sudah meluangkan waktu, tenaga, dan ide. Dukunganmu yang membuat kami terus semangat berkembang!</p></div>
+  <h3 style="margin-top:16px;background:#000;color:#fff;display:inline-block;padding:5px 10px">YANG MEMBANTU MENGEMBANGKAN</h3>
+  <div class="tq-grid" style="margin-top:14px">
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>DEVELOPER</b><button class="btn btn-y" onclick="alert('Kunjungi Developer')">KUNJUNGI ↗</button></div>
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>GURU</b><button class="btn btn-y" onclick="alert('Kunjungi Guru')">KUNJUNGI ↗</button></div>
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>HUMAI</b><button class="btn btn-y" onclick="alert('Kunjungi Humai')">KUNJUNGI ↗</button></div>
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>MY FRIEND</b><button class="btn btn-y" onclick="alert('Kunjungi My Friend')">KUNJUNGI ↗</button></div>
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>LANKZ</b><button class="btn btn-y" onclick="alert('Kunjungi Lankz')">KUNJUNGI ↗</button></div>
+    <div class="tq"><img class="manga-img" style="height:120px" src="https://i.imgur.com/8Km9tLL.png"><b>RAMA</b><button class="btn btn-y" onclick="alert('Kunjungi Rama')">KUNJUNGI ↗</button></div>
   </div>
-  <div class="card" style="background:#ffe600;color:#000;text-align:center;font-weight:800">💛 ZUAN STORE - Butuh bantuan? Hubungi Support</div>
 </div>
 
-<!-- LAINNYA -->
 <div id="page-lainnya" class="page">
-  <div class="card"><h3>PROFIL</h3><div style="background:#00e5ff;color:#000;border-radius:14px;padding:14px"><b id="profilNama">zuan</b> <span class="pill" style="background:#000;color:#fff">USER</span><br><small id="profilEmail">akun...</small></div><p style="font-size:13px;color:#aaa;margin-top:10px">ID User: <span id="userIdTxt">-</span> | Tanggal Bergabung: 30 November 2026</p><div style="background:#000;border:2px solid #333;border-radius:12px;padding:12px;margin-top:8px"><b>🔑 API Key</b><p>••••••••••••••••</p><small style="color:#aaa">Jangan bagikan API Key ke siapa pun.</small></div><button class="btn" style="margin-top:10px" onclick="alert('Edit Informasi - hubungi admin')">✏️ Edit Informasi</button></div>
-  <div class="card"><h3>BUAT UBOT</h3><p style="color:#aaa;font-size:13px">Login akun Telegram jadi ubot auto promosi</p><div class="q3" style="margin-top:10px"><div class="q">1<br><small>NOMOR</small></div><div class="q">2<br><small>KODE</small></div><div class="q">3<br><small>2FA</small></div></div><p style="font-size:13px;margin:10px 0">Sambungkan akun Telegram kamu jadi ubot auto promosi. Cukup nomor, kode login, dan password 2FA (kalau ada), semua dari sini.</p><button class="btn btn-yellow" onclick="alert('MULAI BUAT UBOT - hubungi admin untuk aktivasi!')">MULAI BUAT UBOT</button></div>
-  <div class="card"><h3>INFO</h3><p style="font-size:13px">Selamat Malam, <b>Shann!</b> Selamat datang kembali di ZUAN STORE. Nokos, noktell, role userbot, dan produk digital tersedia 24 jam dengan proses otomatis.</p></div>
-  <div class="card"><h3>PILIH MENU</h3><div class="q" style="text-align:left;margin-top:8px" onclick="alert('Panduan API - QRIS / API / AUTO, integrasi simpel!')">📘 Panduan API</div><div class="q" style="text-align:left;margin-top:8px" onclick="alert('Channel Informasi ZUAN STORE')">📢 Channel Informasi</div><div class="q" style="text-align:left;margin-top:8px;background:#ff2d95;color:#fff" onclick="logout()">🚪 Logout</div></div>
+  <div class="card"><h3>PROFIL <span>KAMU</span></h3><div style="background:#00E5FF;border:3px solid #000;padding:14px"><b id="profilNama" style="font-size:20px">zuan</b> <span class="pill" style="background:#000;color:#fff">USER</span><br><small id="profilEmail" style="font-family:Arial;font-weight:700">akun...</small></div><p style="font-family:Arial;font-size:13px;margin-top:10px">ID User: <span id="userIdTxt">-</span> | Bergabung: 30 November 2026</p><div style="background:#FFF6D6;border:3px solid #000;padding:12px;margin-top:8px"><b>🔑 API Key</b><p style="font-family:Arial">••••••••••••••••</p><small style="font-family:Arial">Jangan bagikan API Key ke siapa pun.</small></div></div>
+  <div class="card"><h3>BUAT <span>UBOT</span></h3><p style="font-family:Arial;font-weight:700;font-size:13px">Login akun Telegram jadi ubot auto promosi</p><div class="q3" style="margin-top:10px"><div class="q">1<br><small>NOMOR</small></div><div class="q">2<br><small>KODE</small></div><div class="q">3<br><small>2FA</small></div></div><button class="btn btn-y" style="margin-top:12px" onclick="alert('MULAI BUAT UBOT - hubungi admin!')">MULAI BUAT UBOT →</button></div>
+  <div class="card"><h3>INFO</h3><p style="font-family:Arial;font-weight:700;font-size:13px">Selamat Malam, <b>Shann!</b> Nokos, noktell, role userbot, dan produk digital tersedia 24 jam dengan proses otomatis.</p></div>
+  <div class="card"><h3>PILIH <span>MENU</span></h3><div class="q" style="text-align:left;margin-top:8px" onclick="alert('Panduan API - QRIS / API / AUTO!')">📘 Panduan API</div><div class="q" style="text-align:left;margin-top:8px" onclick="alert('Channel Informasi ZUAN STORE')">📢 Channel Informasi</div><div class="q" style="text-align:left;margin-top:8px;background:#FF2D95;color:#fff" onclick="logout()">🚪 Logout</div></div>
 </div>
 
 <div class="bottom">
@@ -170,84 +139,18 @@ let PRODUCTS=[
  {cat:'vps',name:'Panel Pterodactyl 4GB',desc:'Panel Pterodactyl 4GB',price:10000},
 ];
 let curTab='nokos';
-function go(p,btn){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));
-  if(btn) btn.classList.add('on');
-  window.scrollTo(0,0);
-}
+function go(p,btn){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');window.scrollTo(0,0);}
 function setTab(el,cat){curTab=cat;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderProduk('');}
-function renderProduk(q){
-  let list=PRODUCTS.filter(x=>x.cat===curTab && (!q || x.name.toLowerCase().includes(q.toLowerCase())));
-  if(!list.length) list=PRODUCTS.filter(x=>x.cat===curTab);
-  document.getElementById('listProduk').innerHTML=list.map(p=>`<div class="prod"><div><b>${p.name}</b><br><small>${p.desc}</small></div><div style="text-align:right"><div class="price">Rp ${p.price.toLocaleString('id-ID')}</div><button class="btn btn-yellow" style="padding:8px 14px;margin-top:6px;font-size:12px" onclick="order('${p.name}',${p.price})">GAS ORDER</button></div></div>`).join('');
-}
-function filterProduk(q){ if(document.getElementById('page-toko').classList.contains('active')) renderProduk(q); }
-async function login(){
-  let email=document.getElementById('email').value, pass=document.getElementById('pass').value;
-  if(!email||!pass) return document.getElementById('loginMsg').innerText='Isi email + password dulu!';
-  try{
-    let r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
-    let d=await r.json(); if(!d.success) throw new Error(d.message||'Login gagal');
-    localStorage.setItem('zuan_user',JSON.stringify(d.user)); localStorage.setItem('zuan_token',d.token||'');
-    afterLogin(d.user);
-  }catch(e){ document.getElementById('loginMsg').innerText='❌ '+e.message+' - Coba cek API_URL di config.js'; }
-}
-async function register(){
-  let email=document.getElementById('email').value, pass=document.getElementById('pass').value;
-  if(!email||!pass) return document.getElementById('loginMsg').innerText='Isi email + password dulu buat daftar!';
-  try{
-    let r=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:email.split('@')[0],email,password:pass})});
-    let d=await r.json(); document.getElementById('loginMsg').innerText=d.success?'✅ Daftar berhasil, sekarang LOGIN!':'❌ '+(d.message||'Gagal daftar');
-  }catch(e){ document.getElementById('loginMsg').innerText='❌ '+e.message; }
-}
-function afterLogin(u){
-  document.getElementById('loginPage').classList.remove('active');
-  document.getElementById('page-home').classList.add('active');
-  document.getElementById('topUser').innerHTML=(u.name||'Shann').toUpperCase()+' <b>USER</b>';
-  document.getElementById('namaUser').innerText=u.name||'Shann';
-  document.getElementById('emailUser').innerText=u.email||'';
-  document.getElementById('avatar').innerText=(u.name||'S')[0].toUpperCase();
-  document.getElementById('profilNama').innerText=u.name||'zuan';
-  document.getElementById('profilEmail').innerText=u.email||'';
-  document.getElementById('userIdTxt').innerText=u.id||'-';
-  loadOrders(); loadStats();
-}
-function logout(){ localStorage.removeItem('zuan_user'); location.reload(); }
-async function order(name,price){
-  let u=JSON.parse(localStorage.getItem('zuan_user')||'null');
-  if(!u) return alert('Login dulu bang!');
-  if(!confirm('GAS ORDER '+name+' - Rp '+price.toLocaleString('id-ID')+' ?')) return;
-  try{
-    let r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:u.id,product:name,price})});
-    let d=await r.json(); alert(d.success?'✅ Order berhasil! Cek Trx!':'✅ Order dicatat! Cek Trx!'); loadOrders(); go('trx');
-  }catch(e){ alert('Order dicatat lokal! Cek Trx!'); }
-}
-async function loadOrders(){
-  let u=JSON.parse(localStorage.getItem('zuan_user')||'null'); if(!u) return;
-  try{
-    let r=await fetch(API+'/api/orders/'+u.id); let d=await r.json();
-    let arr=d.orders||d||[];
-    let total=arr.reduce((a,b)=>a+(b.price||0),0);
-    document.getElementById('totalMasuk').innerText='Rp '+total.toLocaleString('id-ID');
-    document.getElementById('saldoBig').innerText='RP '+total.toLocaleString('id-ID');
-    document.getElementById('masukTxt').innerText='Rp '+total.toLocaleString('id-ID');
-    document.getElementById('saldoUser').innerText=total.toLocaleString('id-ID');
-    document.getElementById('aktifUser').innerText=arr.length;
-    document.getElementById('orderList').innerHTML=arr.map(o=>`<div class="card"><b>${o.product||o.name}</b><br><small>Rp ${(o.price||0).toLocaleString('id-ID')} - ${o.status||'pending'}</small></div>`).join('');
-  }catch(e){}
-}
-async function loadStats(){
-  try{ let r=await fetch(API+'/api/server-stats'); let d=await r.json();
-    let html=`CPU <b style="color:#ffe600">${d.cpu||14}%</b> | RAM <b style="color:#00e5ff">${d.ram_percent||42}%</b> | Uptime <b>${d.uptime||'280 jam'}</b>`;
-    document.getElementById('serverBox').innerHTML=html; document.getElementById('serverBox2').innerHTML=html;
-  }catch(e){ document.getElementById('serverBox').innerHTML='LIVE SERVER - ONLINE'; document.getElementById('serverBox2').innerHTML='LIVE SERVER - ONLINE'; }
-}
-renderProduk('');
-loadStats();
-let saved=localStorage.getItem('zuan_user');
-if(saved){ try{ afterLogin(JSON.parse(saved)); }catch(e){} }
+function renderProduk(q){let list=PRODUCTS.filter(x=>x.cat===curTab && (!q||x.name.toLowerCase().includes(q.toLowerCase())));if(!list.length)list=PRODUCTS.filter(x=>x.cat===curTab);document.getElementById('listProduk').innerHTML=list.map(p=>`<div class="prod"><div><b>${p.name}</b><br><small>${p.desc}</small></div><div style="text-align:right"><div class="price">Rp ${p.price.toLocaleString('id-ID')}</div><button class="btn btn-y" style="padding:8px 12px;margin-top:6px;font-size:12px;box-shadow:3px 3px 0 #000" onclick="order('${p.name}',${p.price})">GAS ORDER</button></div></div>`).join('');}
+function filterProduk(q){if(document.getElementById('page-toko').classList.contains('active'))renderProduk(q);}
+async function login(){let email=document.getElementById('email').value,pass=document.getElementById('pass').value;if(!email||!pass)return document.getElementById('loginMsg').innerText='Isi email + password dulu!';try{let r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});let d=await r.json();if(!d.success)throw new Error(d.message||'Login gagal');localStorage.setItem('zuan_user',JSON.stringify(d.user));localStorage.setItem('zuan_token',d.token||'');afterLogin(d.user);}catch(e){document.getElementById('loginMsg').innerText='❌ '+e.message;}}
+async function register(){let email=document.getElementById('email').value,pass=document.getElementById('pass').value;if(!email||!pass)return document.getElementById('loginMsg').innerText='Isi email + password dulu buat daftar!';try{let r=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:email.split('@')[0],email,password:pass})});let d=await r.json();document.getElementById('loginMsg').innerText=d.success?'✅ Daftar berhasil, sekarang LOGIN!':'❌ '+(d.message||'Gagal daftar');}catch(e){document.getElementById('loginMsg').innerText='❌ '+e.message;}}
+function afterLogin(u){document.getElementById('loginPage').classList.remove('active');document.getElementById('page-home').classList.add('active');document.getElementById('topUser').innerHTML=(u.name||'Shann').toUpperCase()+' • USER';document.getElementById('namaUser').innerText=u.name||'Shann';document.getElementById('emailUser').innerText=u.email||'';document.getElementById('avatar').innerText=(u.name||'S')[0].toUpperCase();document.getElementById('profilNama').innerText=u.name||'zuan';document.getElementById('profilEmail').innerText=u.email||'';document.getElementById('userIdTxt').innerText=u.id||'-';loadOrders();loadStats();}
+function logout(){localStorage.removeItem('zuan_user');location.reload();}
+async function order(name,price){let u=JSON.parse(localStorage.getItem('zuan_user')||'null');if(!u)return alert('Login dulu bang!');if(!confirm('GAS ORDER '+name+' - Rp '+price.toLocaleString('id-ID')+' ?'))return;try{let r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:u.id,product:name,price})});let d=await r.json();alert('✅ Order berhasil! Cek Trx!');loadOrders();go('trx');}catch(e){alert('Order dicatat lokal! Cek Trx!');}}
+async function loadOrders(){let u=JSON.parse(localStorage.getItem('zuan_user')||'null');if(!u)return;try{let r=await fetch(API+'/api/orders/'+u.id);let d=await r.json();let arr=d.orders||d||[];let total=arr.reduce((a,b)=>a+(b.price||0),0);document.getElementById('totalMasuk').innerText='Rp '+total.toLocaleString('id-ID');document.getElementById('saldoBig').innerText='RP '+total.toLocaleString('id-ID');document.getElementById('masukTxt').innerText='Rp '+total.toLocaleString('id-ID');document.getElementById('saldoUser').innerText=total.toLocaleString('id-ID');document.getElementById('aktifUser').innerText=arr.length;document.getElementById('orderList').innerHTML=arr.map(o=>`<div class="card"><b>${o.product||o.name}</b><br><small style="font-family:Arial">Rp ${(o.price||0).toLocaleString('id-ID')} - ${o.status||'pending'}</small></div>`).join('');}catch(e){}}
+async function loadStats(){try{let r=await fetch(API+'/api/server-stats');let d=await r.json();let html=`CPU <b>${d.cpu||14}%</b> | RAM <b>${d.ram_percent||42}%</b> | Uptime <b>${d.uptime||'280 jam'}</b>`;document.getElementById('serverBox').innerHTML=html;document.getElementById('serverBox2').innerHTML=html;}catch(e){document.getElementById('serverBox').innerHTML='LIVE SERVER - ONLINE';document.getElementById('serverBox2').innerHTML='LIVE SERVER - ONLINE';}}
+renderProduk('');loadStats();let saved=localStorage.getItem('zuan_user');if(saved){try{afterLogin(JSON.parse(saved));}catch(e){}}
 </script>
 </body>
 </html>

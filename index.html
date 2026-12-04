@@ -143,6 +143,7 @@ body {
   <label class="label">Password Kamu</label>
   <input id="pass" class="input" type="password" placeholder="Password rahasia kamu">
   <button class="btn btn-purple" onclick="loginMember(this)">LOGIN MEMBER</button>
+  <button class="btn btn-white" onclick="location.href='register.html'">BELUM PUNYA AKUN? DAFTAR DI SINI 👇</button>
   <div class="divider">— ATAU —</div>
   <button class="btn btn-black" onclick="toggleOwner(this)">LOGIN OWNER</button>
   <div id="ownerBox" class="owner-box">
@@ -205,7 +206,16 @@ function loginOwner(btn){
   document.getElementById('loginMsg').style.color = '#00a000';
   document.getElementById('loginMsg').innerText = 'BOOM! Masuk sebagai OWNER: ' + user.name + '. Akses penuh kebuka!';
 }
-try{
+// AUTO ISI SETELAH DAFTAR
+let params = new URLSearchParams(location.search);
+let justReg = params.get('registered') || localStorage.getItem('nexus_just_registered');
+if(justReg){
+  document.getElementById('email').value = justReg;
+  document.getElementById('loginMsg').innerText = 'BERHASIL DAFTAR! Tinggal pencet LOGIN MEMBER ya, ' + justReg.split('@')[0] + '!';
+  document.getElementById('loginMsg').style.color = '#00a000';
+  localStorage.removeItem('nexus_just_registered');
+}
+  try{
   if(window.Telegram && Telegram.WebApp){
     Telegram.WebApp.ready(); Telegram.WebApp.expand();
     let tgUser = Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;

@@ -198,6 +198,7 @@ function loginMember(btn){
   let user = getBaseUser(); user.role = 'member';
   localStorage.setItem('nexus_user', JSON.stringify(user));
   document.getElementById('loginMsg').innerText = 'Yess! Masuk sebagai Member: ' + user.name + '. Gas ke Beranda!';
+  location.href='home.html';
 }
 function toggleOwner(btn){
   let box = document.getElementById('ownerBox');

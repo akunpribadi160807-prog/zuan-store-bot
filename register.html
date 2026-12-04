@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS STORE - Daftar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#FFF6D6; background-image: radial-gradient(#000 1px, transparent 1px); background-size:18px 18px; color:#000; font-family:'Baloo 2', sans-serif; padding:14px; padding-bottom:30px; text-align:center; }
+.wrap { max-width:480px; margin:0 auto; }
+.header { background:#fff; background-image: linear-gradient(90deg, #7B2FFF 0 18px, transparent 18px); border:3px solid #000; box-shadow:4px 4px 0 #000; padding:18px 14px 16px 26px; display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; overflow:hidden; }
+.logo-svg { width:82px; height:82px; border:3.5px solid #000; box-shadow:4px 4px 0 #FF2D95; background:#fff; }
+.logo-name { font-family:'Bangers', cursive; font-size:36px; letter-spacing:2px; text-shadow:2px 2px 0 #E9D5FF, 3px 3px 0 #000; line-height:1; }
+.logo-sub { font-size:11px; font-weight:800; letter-spacing:2.5px; color:#7B2FFF; margin-top:4px; }
+.header-right { border:2px solid #000; background:#FF2D95; color:#fff; padding:5px 14px; font-family:'Bangers', cursive; font-size:16px; letter-spacing:2px; }
+.card { background:#fff; border:3px solid #000; box-shadow:5px 5px 0 #000; padding:18px 16px; margin-top:16px; text-align:center; position:relative; overflow:hidden; }
+.card-title { background:#FF2D95; color:#fff; display:inline-block; padding:7px 14px; font-family:'Bangers', cursive; font-size:20px; letter-spacing:2px; }
+.label { font-size:12px; font-weight:800; margin-top:16px; display:block; text-align:center; letter-spacing:1px; }
+.input { width:100%; padding:12px; border:3px solid #000; background:#F5EFFF; font-family:'Baloo 2', sans-serif; font-size:14px; font-weight:600; margin-top:6px; outline:none; text-align:center; }
+.input:focus { background:#fff; border-color:#7B2FFF; }
+.btn { width:100%; padding:13px; border:3px solid #000; font-family:'Bangers', cursive; font-size:20px; letter-spacing:2px; cursor:pointer; margin-top:14px; }
+.btn-pink { background:linear-gradient(90deg, #FF2D95, #FF6AB0); color:#fff; box-shadow:4px 4px 0 #000; text-shadow:1px 1px 0 #000; }
+.btn-white { background:#fff; color:#7B2FFF; box-shadow:4px 4px 0 #7B2FFF; font-size:17px; }
+.info-text { font-size:12px; line-height:1.7; color:#555; margin-top:10px; text-align:center; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+  <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="nsGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B2FFF"/><stop offset="1" stop-color="#FF2D95"/></linearGradient></defs>
+    <rect x="2" y="2" width="96" height="96" fill="white" stroke="black" stroke-width="3"/>
+    <text x="50" y="68" text-anchor="middle" font-family="Arial Black, Arial" font-size="48" font-weight="900" fill="url(#nsGrad)" stroke="black" stroke-width="1.5">NS</text>
+    <polygon points="78,12 81,19 88,19 82,23 84,30 78,26 72,30 74,23 68,19 75,19" fill="#FF2D95" stroke="black" stroke-width="1.5"/>
+  </svg>
+  <div style="text-align:center;"><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div></div>
+  <div class="header-right">DAFTAR</div>
+</div>
+
+<div class="card">
+  <div class="card-title">DAFTAR AKUN BARU!</div>
+  <p class="info-text">Cuma butuh Email + Password aja, gak ribet!</p>
+  <label class="label">Email Kamu</label>
+  <input id="regEmail" class="input" type="email" placeholder="contoh: shann@gmail.com">
+  <label class="label">Buat Password</label>
+  <input id="regPass" class="input" type="password" placeholder="Minimal 4 huruf / angka">
+  <button class="btn btn-pink" onclick="doRegister()">DAFTAR SEKARANG</button>
+  <button class="btn btn-white" onclick="location.href='index.html'">SUDAH PUNYA AKUN? LOGIN AJA</button>
+  <p class="info-text" id="regMsg"></p>
+</div>
+</div>
+<script>
+function doRegister(){
+  let email=document.getElementById('regEmail').value.trim();
+  let pass=document.getElementById('regPass').value.trim();
+  let msg=document.getElementById('regMsg');
+  if(!email || !email.includes('@')){ msg.style.color='#d00'; msg.innerText='Emailnya belum bener nih, cek lagi!'; return; }
+  if(!pass || pass.length<4){ msg.style.color='#d00'; msg.innerText='Passwordnya minimal 4 karakter ya!'; return; }
+  let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
+  if(users.find(u=>u.email.toLowerCase()===email.toLowerCase())){ msg.style.color='#d00'; msg.innerText='Email ini udah terdaftar, langsung login aja!'; return; }
+  users.push({email:email, pass:pass, created:Date.now()});
+  localStorage.setItem('nexus_users', JSON.stringify(users));
+  // SIMPEN + ARAHIN LAGI KE LOGIN
+  localStorage.setItem('nexus_just_registered', email);
+  location.href='index.html?registered='+encodeURIComponent(email);
+}
+try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+</script>
+</body>
+</html>

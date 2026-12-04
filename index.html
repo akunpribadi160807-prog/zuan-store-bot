@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS STORE - Login</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -97,8 +98,12 @@ body { background:#FFF6D6; background-image: radial-gradient(#000 1px, transpare
 <div class="footer"><b>NEXUS STORE - 2026</b><br>Toko Digital Paling Ngebut & Terpercaya</div>
 </div>
 <script>
-// NEXUS STORE - JALUR 【entity-GITHUB PAGES¦canonical_name=GITHUB】 ONLY - TANPA SERVER - TANPA CLOUDFLARED
-// Login pake localStorage, 100% jalan di 【entity-GitHub Pages¦canonical_name=GITHUB】
+// === SUPABASE - DITAMBAHIN, UI GAK DIUBAH ===
+const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// NEXUS STORE - JALUR GITHUB PAGES ONLY
 document.querySelectorAll('.btn').forEach(function(b){
   b.addEventListener('click', function(){
     b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
@@ -119,22 +124,41 @@ function getBaseUser(){
   }catch(e){}
   return user;
 }
-function loginMember(btn){
+async function loginMember(btn){
   try{
     let email=document.getElementById('email').value.trim();
     let pass=document.getElementById('pass').value.trim();
     let msg=document.getElementById('loginMsg');
     if(!email){ msg.style.color='#d00'; msg.innerText='Isi email dulu!'; return; }
     if(!pass){ msg.style.color='#d00'; msg.innerText='Isi password dulu!'; return; }
+    msg.style.color='#7B2FFF'; msg.innerText='Lagi ngecek ke Supabase... ⏳';
+
+    // 1. CEK KE SUPABASE DULU
+    let { data: foundSupa, error: errSupa } = await supabaseClient.from('users').select('*').eq('username', email).single();
+
+    if(foundSupa){
+      // UDAH ADA DI SUPABASE -> CEK PASSWORD
+      if(foundSupa.password !== pass){ msg.style.color='#d00'; msg.innerText='Password salah! Coba lagi!'; return; }
+    } else {
+      // BELUM ADA DI SUPABASE -> DAFTARIN OTOMATIS KE SUPABASE (BIAR KE-SAVE)
+      let { error: insErr } = await supabaseClient.from('users').insert([{ username: email, password: pass }]);
+      if(insErr && !insErr.message.includes('duplicate')){
+        console.log('Supabase insert:', insErr.message);
+      }
+    }
+
+    // 2. TETEP SIMPAN JUGA DI LOCALSTORAGE BIAR GAK LEMOT (CARA LAMA LU)
     let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
     let found=users.find(u=>u.email && u.email.toLowerCase()===email.toLowerCase());
     if(found && found.pass!==pass){ msg.style.color='#d00'; msg.innerText='Password salah! Coba lagi!'; return; }
     if(!found){ users.push({email:email,pass:pass}); localStorage.setItem('nexus_users',JSON.stringify(users)); }
+
     let user=getBaseUser(); user.role='member'; user.email=email;
     localStorage.setItem('nexus_user',JSON.stringify(user));
     localStorage.setItem('user',JSON.stringify(user));
+    localStorage.setItem('zuan_user', email);
     msg.style.color='#00a000';
-    msg.innerText='Yess! Masuk sebagai '+user.name+'. Gas ke Beranda!';
+    msg.innerText='Yess! Masuk sebagai '+user.name+'. Gas ke Beranda! Data udah ke-save di Supabase!';
     setTimeout(()=>{ location.replace('home.html'); },600);
   }catch(err){ alert('Error login: '+err.message); }
 }

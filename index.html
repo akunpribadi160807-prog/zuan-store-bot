@@ -198,10 +198,24 @@ function getBaseUser(){
   return user;
 }
 function loginMember(btn){
-  let user = getBaseUser(); user.role = 'member';
-  localStorage.setItem('nexus_user', JSON.stringify(user));
-  document.getElementById('loginMsg').innerText = 'Yess! Masuk sebagai Member: ' + user.name + '. Gas ke Beranda!';
-  location.href='home.html';
+  try{
+    let emailEl=document.getElementById('email');
+    let passEl=document.getElementById('pass') || document.getElementById('password');
+    let msg=document.getElementById('loginMsg');
+    let email=emailEl ? emailEl.value.trim() : '';
+    let pass=passEl ? passEl.value.trim() : '';
+    if(!email){ msg.style.color='#d00'; msg.innerText='Isi email dulu!'; return; }
+    if(!pass){ msg.style.color='#d00'; msg.innerText='Isi password dulu!'; return; }
+    let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
+    let found=users.find(u=>u.email && u.email.toLowerCase()===email.toLowerCase());
+    if(found && found.pass!==pass){ msg.style.color='#d00'; msg.innerText='Password salah! Coba lagi!'; return; }
+    if(!found){ users.push({email:email,pass:pass}); localStorage.setItem('nexus_users',JSON.stringify(users)); }
+    let user=getBaseUser(); user.role='member'; user.email=email;
+    localStorage.setItem('nexus_user',JSON.stringify(user));
+    msg.style.color='#00a000';
+    msg.innerText='Yess! Masuk sebagai '+user.name+'. Gas ke Beranda!';
+    setTimeout(()=>{ location.replace('home.html'); },600);
+  }catch(err){ alert('Error login: '+err.message); }
 }
 function toggleOwner(btn){
   let box = document.getElementById('ownerBox');

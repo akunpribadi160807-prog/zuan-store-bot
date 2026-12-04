@@ -173,16 +173,23 @@ document.querySelectorAll('.btn').forEach(function(b){
   });
 });
 function getBaseUser(){
-  let email = document.getElementById('email').value.trim();
-  if(!email) email = 'Member';
-  let name = email.split('@')[0] || 'Member';
-  let user = { name: name, email: email, id: 'TG-' + Date.now(), role: 'member' };
+  let email=document.getElementById('email').value.trim(); if(!email) email='Member';
+  // DEFAULT: pake email dulu
+  let user={name:email, email:email, username:email, id:'TG-'+Date.now(), role:'member'};
+
+  // INI KUNCINYA: AMBIL @USERNAME TELEGRAM ASLI
   try{
     if(window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user){
-      let tu = Telegram.WebApp.initDataUnsafe.user;
-      user.name = tu.first_name || name;
-      user.email = '@' + (tu.username || 'telegram');
-      user.id = tu.id;
+      let tu=Telegram.WebApp.initDataUnsafe.user;
+      if(tu.username){
+        user.username='@'+tu.username; // <-- ini yang bakal tampil di Home
+        user.name='@'+tu.username;
+        user.id=tu.id;
+      }
+      if(tu.first_name && !tu.username){
+        user.username=tu.first_name;
+        user.name=tu.first_name;
+      }
     }
   }catch(e){}
   return user;

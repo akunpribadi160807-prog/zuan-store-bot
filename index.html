@@ -251,5 +251,51 @@ if(justReg){
   }
 }catch(e){}
 </script>
+
+<script>
+async function fixLogin2(){
+  const emailEl = document.getElementById('email');
+  const passEl = document.getElementById('password') || document.querySelector('input[type="password"]');
+  let identifier = emailEl ? emailEl.value.trim() : '';
+  let password = passEl ? passEl.value.trim() : '';
+  if(!identifier || !password){ alert('Isi Nama/Email dan Password dulu!'); return; }
+  try{
+    const res = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: identifier, name: identifier, username: identifier, password: password}) });
+    const data = await res.json();
+    if(data.success){
+      // SESUAIIN SAMA KODE ASLI LU: pake nexus_user
+      localStorage.setItem('nexus_user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.token);
+      alert('Berhasil Login! Halo ' + data.user.name);
+      location.reload();
+    } else {
+      alert(data.message || 'Gagal login!');
+    }
+  }catch(e){ alert('Server tidak merespon! Cek VPS.'); }
+}
+async function fixRegister2(){
+  const inputs = document.querySelectorAll('input');
+  let identifier = document.getElementById('email')?.value.trim() || inputs[0]?.value.trim() || '';
+  let pw1 = document.getElementById('password')?.value || inputs[1]?.value || '';
+  let pw2 = inputs[2]?.value || pw1;
+  if(!identifier || !pw1){ alert('Isi Nama/Email dan Password dulu!'); return; }
+  if(pw1 !== pw2){ alert('Password tidak sama!'); return; }
+  try{
+    const res = await fetch('/api/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: identifier, name: identifier, username: identifier, password: pw1}) });
+    const data = await res.json();
+    if(data.success){
+      localStorage.setItem('nexus_user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.token);
+      alert('Berhasil Daftar! Halo ' + data.user.name);
+      location.reload();
+    } else { alert(data.message || 'Gagal daftar!'); }
+  }catch(e){ alert('Server tidak merespon!'); }
+}
+document.addEventListener('click', function(e){
+  const txt = (e.target.innerText || '').toUpperCase();
+  if(txt.includes('LOGIN MEMBER')){ e.preventDefault(); e.stopPropagation(); fixLogin2(); }
+  if(txt.includes('DAFTAR SEKARANG')){ e.preventDefault(); e.stopPropagation(); fixRegister2(); }
+}, true);
+</script>
 </body>
 </html>

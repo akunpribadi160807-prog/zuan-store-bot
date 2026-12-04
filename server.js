@@ -1,8 +1,10 @@
 const express = require('express');
+const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
@@ -14,11 +16,17 @@ db.serialize(() => {
 
 const tokens = new Map();
 function makeToken() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+function getEmail(body) { return (body.email || body.username || body.name || '').toString().trim().toLowerCase(); }
+function getPassword(body) { return (body.password || body.pass || '').toString().trim(); }
+function getName(body) { return (body.name || body.username || body.email || '').toString().trim(); }
 
 app.post('/api/register', (req, res) => {
-  const { name, email, whatsapp, password } = req.body;
+  const email = getEmail(req.body);
+  const password = getPassword(req.body);
+  const name = getName(req.body);
+  const whatsapp = (req.body.whatsapp || '').toString().trim();
   if (!email || !password) return res.json({ success: false, message: 'Isi email dan password!' });
-  db.run("INSERT INTO users (name, email, whatsapp, password) VALUES (?,?,?,?)", [name||'', email, whatsapp||'', password], function(err){
+  db.run("INSERT INTO users (name, email, whatsapp, password) VALUES (?,?,?,?)", [name, email, whatsapp, password], function(err){
     if (err) return res.json({ success: false, message: 'Email sudah terdaftar!' });
     const token = makeToken(); tokens.set(token, this.lastID);
     res.json({ success: true, token, user: { id: this.lastID, name, email, whatsapp } });
@@ -26,8 +34,10 @@ app.post('/api/register', (req, res) => {
 });
 
 app.post('/api/login', (req, res) => {
-  const { email, password } = req.body;
-  db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
+  const email = getEmail(req.body);
+  const password = getPassword(req.body);
+  if (!email || !password) return res.json({ success: false, message: 'Isi email dan password!' });
+  db.get("SELECT * FROM users WHERE LOWER(email) = ?", [email], (err, user) => {
     if (!user) return res.json({ success: false, message: 'Email belum terdaftar!' });
     if (user.password !== password) return res.json({ success: false, message: 'Password salah!' });
     const token = makeToken(); tokens.set(token, user.id);
@@ -41,6 +51,19 @@ app.get('/api/me', (req, res) => {
   if (!uid) return res.json({ success: false });
   db.get("SELECT id, name, email, whatsapp, photo FROM users WHERE id = ?", [uid], (err, user) => {
     res.json({ success: true, user });
+  });
+});
+
+app.post('/api/order', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ','');
+  const uid = tokens.get(token);
+  const product = (req.body.product || req.body.name || '').toString();
+  const price = parseInt(req.body.price || 0);
+  if (!product) return res.json({ success: false, message: 'Produk kosong!' });
+  const finalUid = uid || 0;
+  db.run("INSERT INTO orders (user_id, product, price, status) VALUES (?,?,?,?)", [finalUid, product, price, 'pending'], function(err){
+    if (err) return res.json({ success: false, message: 'Gagal order!' });
+    res.json({ success: true, message: 'Order berhasil!', order_id: this.lastID });
   });
 });
 

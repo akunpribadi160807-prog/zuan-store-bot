@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS STORE - Daftar</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -39,20 +40,42 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 </div>
 </div>
 <script>
-function doRegister(){
+// === SUPABASE - DITAMBAHIN, UI GAK DIUBAH ===
+const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function doRegister(){
   let email=document.getElementById('email').value.trim();
   let p1=document.getElementById('pass').value.trim();
   let p2=document.getElementById('pass2').value.trim();
   let msg=document.getElementById('msg');
   if(!email || !p1){ msg.style.color='#d00'; msg.innerText='Isi email + password dulu!'; return; }
   if(p1!==p2){ msg.style.color='#d00'; msg.innerText='Password-nya beda! Samain dulu!'; return; }
+  msg.style.color='#7B2FFF'; msg.innerText='Lagi nyimpen ke Supabase... ⏳';
+
+  // 1. CEK KE SUPABASE DULU - UDAH ADA BELUM?
+  let { data: existing } = await supabaseClient.from('users').select('*').eq('username', email).single();
+  if(existing){
+    msg.style.color='#d00'; msg.innerText='Email ini udah terdaftar! Langsung login aja!';
+    return;
+  }
+
+  // 2. SIMPAN KE SUPABASE (YANG BARU!)
+  let { error: supaErr } = await supabaseClient.from('users').insert([{ username: email, password: p1 }]);
+  if(supaErr){
+    msg.style.color='#d00'; msg.innerText='Gagal daftar ke database: '+supaErr.message;
+    return;
+  }
+
+  // 3. TETEP SIMPAN JUGA KE LOCALSTORAGE (CARA LAMA LU, BIAR GAK LEMOT)
   let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
   if(users.find(u=>u.email && u.email.toLowerCase()===email.toLowerCase())){ msg.style.color='#d00'; msg.innerText='Email ini udah terdaftar! Langsung login aja!'; return; }
   users.push({email:email,pass:p1});
   localStorage.setItem('nexus_users',JSON.stringify(users));
   localStorage.setItem('nexus_just_registered',email);
   msg.style.color='#00a000';
-  msg.innerText='BERHASIL DAFTAR! Lagi dibalikin ke Login...';
+  msg.innerText='BERHASIL DAFTAR! Udah ke-save di Supabase! Lagi dibalikin ke Login...';
   setTimeout(()=>{ location.replace('index.html?registered='+encodeURIComponent(email)); },800);
 }
 try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}

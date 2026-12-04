@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS STORE - Home</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -98,30 +99,64 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 <button onclick="doLogout()">👤 LOGOUT</button>
 </div>
 <script>
+// === SUPABASE - DITAMBAHIN, UI GAK DIUBAH ===
+const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let user=null;
 try{ user=JSON.parse(localStorage.getItem('nexus_user') || localStorage.getItem('user') || '{}'); }catch(e){ user={}; }
 if(!user || !user.username){ location.href='index.html'; }
 let uname=user.username||user.name||'@member';
+// Biar username di Supabase sama kayak di login (email/username yg diinput di login)
+let supaUsername = localStorage.getItem('zuan_user') || user.email || uname;
 let jam=new Date().getHours();
 let sapa='Selamat Malam'; if(jam<11) sapa='Selamat Pagi'; else if(jam<15) sapa='Selamat Siang'; else if(jam<19) sapa='Selamat Sore';
 document.getElementById('halo').innerText='Halo, '+uname+'!';
 document.getElementById('sapa').innerText=sapa+', mau order apa hari ini? ⚡';
 function tick(){ let d=new Date(); document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'; }
 setInterval(tick,1000); tick();
+// Countdown flash sale (tetep jalan, UI lama)
+let cdSec = 2*3600 + 59*60 + 59;
+setInterval(()=>{ if(cdSec>0) cdSec--; let h=String(Math.floor(cdSec/3600)).padStart(2,'0'), m=String(Math.floor((cdSec%3600)/60)).padStart(2,'0'), s=String(cdSec%60).padStart(2,'0'); let el=document.getElementById('countdown'); if(el) el.innerText=h+':'+m+':'+s; },1000);
 let photo=user.photo||'';
 if(photo){ document.getElementById('pp').src=photo; document.getElementById('pp').style.display='block'; document.getElementById('ppFallback').style.display='none'; }else{ document.getElementById('ppFallback').innerText=(uname.replace('@','').charAt(0)||'S').toUpperCase(); }
 if(user.email) document.getElementById('emailShow').innerText=user.email;
+
+// === LOAD ORDER DARI SUPABASE (TAPI TETEP PAKE CARA LAMA BUAT FALLBACK) ===
+async function loadStatsFromSupabase(){
+  try{
+    let { data } = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
+    if(!data) return;
+    let today=new Date().toDateString();
+    let todayOrders=data.filter(o=>new Date(o.created_at).toDateString()===today);
+    let myOrders=data.filter(o=>o.username===supaUsername);
+    document.getElementById('orderToday').innerText=todayOrders.length;
+    document.getElementById('orderHalo').innerText=todayOrders.filter(o=>o.username===supaUsername).length+' Pesanan';
+    document.getElementById('totalOrder').innerText=myOrders.length+' Pesanan';
+    // Feed live dari Supabase
+    let feed=document.getElementById('feed'); feed.innerHTML='';
+    if(todayOrders.length===0){ document.getElementById('emptyFeed').style.display='block'; }
+    else{
+      document.getElementById('emptyFeed').style.display='none';
+      todayOrders.slice(0,4).forEach(o=>{ let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+o.username+'</b> order '+o.produk; feed.appendChild(div); });
+    }
+  }catch(e){ console.log('Supabase load error', e); }
+}
+// Fallback cara lama (localStorage) biar gak kosong pas offline
 let orders=[]; try{ orders=JSON.parse(localStorage.getItem('nexus_orders')||'[]'); }catch(e){}
 let today=new Date().toDateString();
-let todayOrders=orders.filter(o=>new Date(o.time||Date.now()).toDateString()===today);
-document.getElementById('orderToday').innerText=todayOrders.length;
+let todayOrdersLocal=orders.filter(o=>new Date(o.time||Date.now()).toDateString()===today);
+document.getElementById('orderToday').innerText=todayOrdersLocal.length;
 document.getElementById('online').innerText=1;
-let myOrders=orders.filter(o=>o.user===uname);
-document.getElementById('orderHalo').innerText=todayOrders.filter(o=>o.user===uname).length+' Pesanan';
-document.getElementById('totalOrder').innerText=myOrders.length+' Pesanan';
+let myOrdersLocal=orders.filter(o=>o.user===uname);
+document.getElementById('orderHalo').innerText=todayOrdersLocal.filter(o=>o.user===uname).length+' Pesanan';
+document.getElementById('totalOrder').innerText=myOrdersLocal.length+' Pesanan';
 if(user.role==='owner'){ document.getElementById('statusMember').innerText='👑 OWNER'; document.getElementById('statusMember').style.color='#FF2D95'; }
 let feed=document.getElementById('feed');
-if(todayOrders.length===0){ document.getElementById('emptyFeed').style.display='block'; }else{ todayOrders.slice(-4).reverse().forEach(o=>{ let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+o.user+'</b> order '+o.name; feed.appendChild(div); }); }
+if(todayOrdersLocal.length===0){ document.getElementById('emptyFeed').style.display='block'; }else{ todayOrdersLocal.slice(-4).reverse().forEach(o=>{ let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+o.user+'</b> order '+o.name; feed.appendChild(div); }); }
+loadStatsFromSupabase();
+
 let products=[
 {name:'VPS 2GB RAM',cat:'VPS',spec:'RAM 2GB / 2 CPU / 40GB SSD',price:25000,tag:'🔥 BEST SELLER'},
 {name:'VPS 4GB RAM',cat:'VPS',spec:'RAM 4GB / 4 CPU / 80GB SSD',price:45000,tag:'⚡ LAKU KERAS'},
@@ -137,10 +172,22 @@ function render(){
   document.getElementById('list').innerHTML=html;
 }
 function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); render(); }
-function order(n,p){ let arr=[]; try{ arr=JSON.parse(localStorage.getItem('nexus_orders')||'[]'); }catch(e){} arr.push({name:n,price:p,user:uname,time:Date.now()}); localStorage.setItem('nexus_orders',JSON.stringify(arr)); let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')'; window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank'); }
-function doLogout(){ localStorage.removeItem('nexus_user'); localStorage.removeItem('user'); location.href='index.html'; }
+async function order(n,p){
+  // 1. SIMPAN KE SUPABASE (YANG BARU!)
+  let { error } = await supabaseClient.from('orders').insert([{ username: supaUsername, produk: n, harga: p, status: 'pending' }]);
+  if(error){ alert('Gagal order ke database: '+error.message); return; }
+  // 2. TETEP SIMPAN KE LOCALSTORAGE (CARA LAMA LU, BIAR GAK ILANG)
+  let arr=[]; try{ arr=JSON.parse(localStorage.getItem('nexus_orders')||'[]'); }catch(e){}
+  arr.push({name:n,price:p,user:uname,time:Date.now()});
+  localStorage.setItem('nexus_orders',JSON.stringify(arr));
+  // 3. REFRESH STATS DARI SUPABASE
+  loadStatsFromSupabase();
+  let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')';
+  window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank');
+}
+function doLogout(){ localStorage.removeItem('nexus_user'); localStorage.removeItem('user'); localStorage.removeItem('zuan_user'); location.href='index.html'; }
 render();
 try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
 </script>
 </body>
-</html>
+  </html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS STORE - Home</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:90px}
+.wrap{max-width:480px;margin:0 auto}
+.header{background:#fff;background-image:linear-gradient(90deg,#7B2FFF 0 18px,transparent 18px);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 14px 14px 26px;display:flex;justify-content:space-between;align-items:center}
+.logo-name{font-family:'Bangers',cursive;font-size:30px;letter-spacing:1px;text-shadow:2px 2px 0 #E9D5FF,3px 3px 0 #000;line-height:1}
+.logo-sub{font-size:10px;font-weight:800;letter-spacing:2px;color:#7B2FFF}
+.badge-live{background:#FF2D95;color:#fff;border:2px solid #000;padding:4px 10px;font-family:'Bangers',cursive;letter-spacing:1px;font-size:14px;box-shadow:2px 2px 0 #000}
+.dot{width:9px;height:9px;background:#00FF88;border:2px solid #000;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.card{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;margin-top:14px}
+.halo{font-family:'Bangers',cursive;font-size:26px;letter-spacing:1px}
+.sub{font-size:12px;color:#555;font-weight:600}
+.clock{font-family:'Bangers',cursive;font-size:20px;background:#000;color:#00FF88;display:inline-block;padding:5px 12px;letter-spacing:2px;margin-top:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#F5EFFF;border:3px solid #000;padding:10px 5px;text-align:center}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:10px;font-weight:800}
+.flash{background:linear-gradient(90deg,#FF2D95,#7B2FFF);color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;margin-top:14px;text-align:center}
+.flash b{font-family:'Bangers',cursive;font-size:22px;letter-spacing:2px}
+.count{font-family:'Bangers',cursive;font-size:28px;letter-spacing:3px;background:#000;color:#fff;display:inline-block;padding:4px 14px;margin-top:6px}
+.feed-item{display:flex;gap:8px;align-items:center;background:#FFF6D6;border:2px solid #000;padding:8px 10px;margin-top:8px;font-size:12px;font-weight:600;text-align:left}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:5px 2px;margin-top:14px}
+.cat button{white-space:nowrap;border:3px solid #000;background:#fff;padding:7px 14px;font-family:'Bangers',cursive;letter-spacing:1px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.cat button.on{background:#7B2FFF;color:#fff}
+.prod{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:14px;margin-top:12px;text-align:left}
+.prod .tag{background:#FF2D95;color:#fff;font-family:'Bangers',cursive;padding:2px 10px;font-size:13px;letter-spacing:1px;display:inline-block}
+.prod h3{font-family:'Bangers',cursive;font-size:22px;letter-spacing:1px;margin-top:8px}
+.prod p{font-size:12px;color:#555;font-weight:600}
+.price{font-size:18px;font-weight:800;color:#7B2FFF;margin-top:6px}
+.btn{width:100%;padding:11px;border:3px solid #000;font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;cursor:pointer;margin-top:10px;background:linear-gradient(90deg,#FF2D95,#FF6AB0);color:#fff;box-shadow:3px 3px 0 #000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid #000;display:flex;max-width:480px;margin:0 auto;z-index:99}
+.bottom button{flex:1;padding:12px 2px;border:none;background:#fff;font-family:'Bangers',cursive;letter-spacing:1px;cursor:pointer;font-size:15px}
+.bottom button.on{background:#7B2FFF;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+<div><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div></div>
+<div class="badge-live"><span class="dot"></span> LIVE</div>
+</div>
+
+<div class="card">
+<div class="halo" id="halo">Halo, @member!</div>
+<div class="sub" id="sapa">Selamat datang kembali di NEXUS!</div>
+<div class="clock" id="clock">00:00:00 WIB</div>
+<div class="stats">
+<div class="stat"><b id="online">12</b><span>🟢 ONLINE</span></div>
+<div class="stat"><b id="orderToday">8</b><span>📦 ORDER HARI INI</span></div>
+<div class="stat"><b>98%</b><span>⭐ RATING</span></div>
+</div>
+</div>
+
+<div class="flash">
+<b>⚡ FLASH SALE - DISKON 20%</b><br>
+<span style="font-size:12px;font-weight:700">Berakhir dalam:</span><br>
+<div class="count" id="countdown">02:59:59</div>
+</div>
+
+<div class="card">
+<b style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:1px">🔴 AKTIVITAS LIVE</b>
+<div id="feed"></div>
+</div>
+
+<div class="cat">
+<button class="on" onclick="filterCat('ALL',this)">SEMUA</button>
+<button onclick="filterCat('VPS',this)">VPS</button>
+<button onclick="filterCat('PANEL',this)">PANEL</button>
+<button onclick="filterCat('UBOT',this)">UBOT</button>
+<button onclick="filterCat('NOKOS',this)">NOKOS</button>
+</div>
+
+<div id="list"></div>
+
+<div class="card" style="text-align:center">
+<b style="font-family:'Bangers',cursive;font-size:20px">BUTUH YANG LAIN?</b>
+<p class="sub" style="margin-top:6px">Chat owner langsung, fast respon!</p>
+<button class="btn" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button>
+</div>
+</div>
+
+<div class="bottom">
+<button class="on">🏠 HOME</button>
+<button onclick="alert('Keranjang segera hadir!')">🛒 KERANJANG</button>
+<button onclick="alert('Riwayat pesanan kamu masih kosong!')">📦 PESANAN</button>
+<button onclick="doLogout()">👤 LOGOUT</button>
+</div>
+
+<script>
+let user={username:'@member'}; try{ user=JSON.parse(localStorage.getItem('nexus_user')||'{}'); }catch(e){}
+if(!user || !user.username){ location.href='index.html'; }
+let uname=user.username||user.name||'@member';
+let jam=new Date().getHours();
+let sapa='Selamat Malam'; if(jam<11) sapa='Selamat Pagi'; else if(jam<15) sapa='Selamat Siang'; else if(jam<19) sapa='Selamat Sore';
+document.getElementById('halo').innerText='Halo, '+uname+'!';
+document.getElementById('sapa').innerText=sapa+', mau order apa hari ini? ⚡';
+
+function tick(){
+  let d=new Date();
+  document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB';
+}
+setInterval(tick,1000); tick();
+
+let online=12; setInterval(()=>{ online=Math.max(8,Math.min(25,online+Math.floor(Math.random()*5)-2)); document.getElementById('online').innerText=online; },3000);
+let ord=8; setInterval(()=>{ if(Math.random()>0.6){ ord++; document.getElementById('orderToday').innerText=ord; } },8000);
+
+let end=Date.now()+2*3600*1000+59*60*1000;
+setInterval(()=>{ let s=Math.max(0,Math.floor((end-Date.now())/1000)); let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0'); document.getElementById('countdown').innerText=h+':'+m+':'+ss; },1000);
+
+let names=['@budi***','@andi***','@rizk***','@dimas***','@fajar***','@sinta***'];
+let prods=['VPS 2GB','Panel Pterodactyl','Ubot','Nokos'];
+let feed=document.getElementById('feed');
+function addFeed(){
+  let n=names[Math.floor(Math.random()*names.length)]; let p=prods[Math.floor(Math.random()*prods.length)];
+  let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+n+'</b> baru aja order '+p+' - baru saja';
+  feed.prepend(div); if(feed.children.length>4) feed.removeChild(feed.lastChild);
+}
+addFeed(); addFeed(); setInterval(addFeed,7000);
+
+let products=[
+{name:'VPS 2GB RAM',cat:'VPS',spec:'RAM 2GB / 2 CPU / 40GB SSD',price:25000,tag:'🔥 BEST SELLER'},
+{name:'VPS 4GB RAM',cat:'VPS',spec:'RAM 4GB / 4 CPU / 80GB SSD',price:45000,tag:'⚡ LAKU KERAS'},
+{name:'Panel Pterodactyl',cat:'PANEL',spec:'Unlimited RAM / Anti Delay',price:10000,tag:'💎 MURAH'},
+{name:'Ubot Premium',cat:'UBOT',spec:'Userbot Telegram 1 Bulan',price:15000,tag:'🔥 BEST SELLER'},
+{name:'Nokos Indo',cat:'NOKOS',spec:'Nomor Kosong Siap Pakai',price:5000,tag:'🆕 BARU'},
+];
+let curCat='ALL';
+function render(){
+  let html=''; products.filter(p=>curCat==='ALL'||p.cat===curCat).forEach(p=>{
+    html+='<div class="prod"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.spec+'<br>Kategori: '+p.cat+'</p><div class="price">Rp '+p.price.toLocaleString('id-ID')+'</div><button class="btn" onclick="order(\''+p.name+'\','+p.price+')">🛒 ORDER SEKARANG</button></div>';
+  });
+  document.getElementById('list').innerHTML=html;
+}
+function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); render(); }
+function order(n,p){ let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')'; window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank'); }
+function doLogout(){ localStorage.removeItem('nexus_user'); location.href='index.html'; }
+render();
+try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+</script>
+</body>
+</html>

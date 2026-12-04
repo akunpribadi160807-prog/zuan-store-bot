@@ -185,6 +185,9 @@ function getBaseUser(){
         user.username='@'+tu.username; // <-- ini yang bakal tampil di Home
         user.name='@'+tu.username;
         user.id=tu.id;
+      if(tu.photo_url){ user.photo=tu.photo_url; }
+      }
+      if(tu.photo_url && !user.photo){ user.photo=tu.photo_url; }
       }
       if(tu.first_name && !tu.username){
         user.username=tu.first_name;

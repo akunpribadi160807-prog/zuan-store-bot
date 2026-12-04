@@ -8,78 +8,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body {
-  background:#FFF6D6;
-  background-image: radial-gradient(#000 1px, transparent 1px);
-  background-size: 18px 18px;
-  color:#000;
-  font-family: 'Baloo 2', Arial, sans-serif;
-  padding: 14px;
-  padding-bottom: 30px;
-  text-align:center;
-}
+body { background:#FFF6D6; background-image: radial-gradient(#000 1px, transparent 1px); background-size: 18px 18px; color:#000; font-family: 'Baloo 2', Arial, sans-serif; padding: 14px; padding-bottom: 30px; text-align:center; }
 .wrap { max-width:480px; margin:0 auto; }
-.header {
-  background:#fff;
-  background-image: linear-gradient(90deg, #7B2FFF 0 18px, transparent 18px);
-  border:3px solid #000;
-  box-shadow: 4px 4px 0 #000;
-  padding: 16px 14px 14px 26px;
-  display:flex; flex-direction:column; align-items:center; gap:10px;
-  position:relative; overflow:hidden;
-}
+.header { background:#fff; background-image: linear-gradient(90deg, #7B2FFF 0 18px, transparent 18px); border:3px solid #000; box-shadow: 4px 4px 0 #000; padding: 16px 14px 14px 26px; display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; overflow:hidden; }
 .header::after { content:"⚡ ⚡ ⚡"; position:absolute; right:8px; top:6px; font-size:10px; letter-spacing:4px; color:#FF2D95; }
 .logo-row { display:flex; align-items:center; gap:12px; justify-content:center; }
-/* LOGO SVG - NEMPEL DI CODE, GAK PERLU FILE */
-.logo-svg {
-  width:56px; height:56px; flex-shrink:0;
-  border:3px solid #000;
-  box-shadow: 3px 3px 0 #FF2D95;
-  background:#fff;
-}
+.logo-svg { width:56px; height:56px; flex-shrink:0; border:3px solid #000; box-shadow: 3px 3px 0 #FF2D95; background:#fff; }
 .logo-text { line-height:1.1; text-align:left; }
-.logo-name {
-  font-family: 'Bangers', cursive;
-  font-size:32px; letter-spacing:2px;
-  text-shadow: 2px 2px 0 #E9D5FF, 3px 3px 0 #000;
-  line-height:1;
-}
+.logo-name { font-family: 'Bangers', cursive; font-size:32px; letter-spacing:2px; text-shadow: 2px 2px 0 #E9D5FF, 3px 3px 0 #000; line-height:1; }
 .logo-sub { font-size:10px; font-weight:800; letter-spacing:2.5px; color:#7B2FFF; margin-top:3px; }
-.header-right {
-  border:2px solid #000; background:#FF2D95; color:#fff;
-  padding:5px 14px; font-family:'Bangers', cursive; font-size:16px; letter-spacing:2px;
-}
-.card {
-  background:#fff; border:3px solid #000; box-shadow: 5px 5px 0 #000;
-  padding:18px 16px; margin-top:16px; text-align:center; position:relative; overflow:hidden;
-}
-.card-welcome {
-  background:
-    linear-gradient(90deg, #7B2FFF 0 40px, #FF2D95 40px 80px, #7B2FFF 80px 120px, transparent 120px) top left / 100% 6px no-repeat,
-    radial-gradient(#E9D5FF 2px, transparent 2px) top right / 60px 60px no-repeat, #fff;
-}
+.header-right { border:2px solid #000; background:#FF2D95; color:#fff; padding:5px 14px; font-family:'Bangers', cursive; font-size:16px; letter-spacing:2px; }
+.card { background:#fff; border:3px solid #000; box-shadow: 5px 5px 0 #000; padding:18px 16px; margin-top:16px; text-align:center; position:relative; overflow:hidden; }
+.card-welcome { background: linear-gradient(90deg, #7B2FFF 0 40px, #FF2D95 40px 80px, #7B2FFF 80px 120px, transparent 120px) top left / 100% 6px no-repeat, radial-gradient(#E9D5FF 2px, transparent 2px) top right / 60px 60px no-repeat, #fff; }
 .card-welcome::before { content:""; position:absolute; left:0; top:0; width:0; height:0; border-top:22px solid #FF2D95; border-right:22px solid transparent; }
-.card-login {
-  background:
-    radial-gradient(#000 1px, transparent 1px) bottom left / 80px 40px no-repeat,
-    radial-gradient(#FF2D95 2px, transparent 2px) top right / 70px 40px no-repeat, #fff;
-}
+.card-login { background: radial-gradient(#000 1px, transparent 1px) bottom left / 80px 40px no-repeat, radial-gradient(#FF2D95 2px, transparent 2px) top right / 70px 40px no-repeat, #fff; }
 .card-login::after { content:""; position:absolute; bottom:0; left:0; right:0; height:5px; background: repeating-linear-gradient(90deg, #7B2FFF 0 10px, #FF2D95 10px 20px); }
 .card-status { background: linear-gradient(180deg, #F5EFFF 0%, #fff 55%); }
 .card-status::before { content:"● ● ●"; position:absolute; top:8px; right:10px; font-size:9px; letter-spacing:3px; color:#7B2FFF; opacity:0.5; }
 .card-title { background:#000; color:#fff; display:inline-block; padding:7px 14px; font-family:'Bangers', cursive; font-size:20px; letter-spacing:2px; }
 .card-title span { color:#FF9DE2; }
 .hero-title { font-family:'Bangers', cursive; font-size:34px; line-height:1.15; margin-top:14px; letter-spacing:1.5px; text-shadow: 2px 2px 0 #E9D5FF; }
-.hero-title .highlight {
-  background: linear-gradient(90deg, #7B2FFF, #FF2D95); color:#fff; border:2px solid #000;
-  padding: 2px 10px; display:inline-block; box-shadow: 3px 3px 0 #000;
-}
+.hero-title .highlight { background: linear-gradient(90deg, #7B2FFF, #FF2D95); color:#fff; border:2px solid #000; padding: 2px 10px; display:inline-block; box-shadow: 3px 3px 0 #000; }
 .hero-desc { font-size:14px; line-height:1.7; margin-top:12px; color:#444; max-width:380px; margin-left:auto; margin-right:auto; font-weight:600; }
 .badge-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
 .badge { border:2px solid #000; padding:5px 10px; font-size:11px; font-weight:800; box-shadow: 2px 2px 0 #000; letter-spacing:0.5px; }
-.badge-purple { background:#7B2FFF; color:#fff; }
-.badge-pink { background:#FF2D95; color:#fff; }
-.badge-white { background:#fff; color:#000; }
+.badge-purple { background:#7B2FFF; color:#fff; } .badge-pink { background:#FF2D95; color:#fff; } .badge-white { background:#fff; color:#000; }
 .label { font-size:12px; font-weight:800; margin-top:16px; display:block; text-align:center; letter-spacing:1px; }
 .input { width:100%; padding:12px; border:3px solid #000; background:#F5EFFF; font-family:'Baloo 2', sans-serif; font-size:14px; font-weight:600; margin-top:6px; outline:none; text-align:center; }
 .input:focus { background:#fff; border-color:#7B2FFF; }
@@ -87,6 +40,7 @@ body {
 .btn-purple { background: linear-gradient(90deg, #7B2FFF, #9D4DFF); color:#fff; box-shadow: 4px 4px 0 #000; text-shadow: 1px 1px 0 #000; }
 .btn-pink { background: linear-gradient(90deg, #FF2D95, #FF6AB0); color:#fff; box-shadow: 4px 4px 0 #000; text-shadow: 1px 1px 0 #000; }
 .btn-black { background:#000; color:#FF9DE2; box-shadow: 4px 4px 0 #FF2D95; }
+.btn-white { background:#fff; color:#000; box-shadow: 4px 4px 0 #000; }
 .btn:active { transform: translateY(3px) scale(0.98); box-shadow: 1px 1px 0 #000; }
 .btn.bounce { animation: bounceBack 0.35s ease; }
 @keyframes bounceBack { 0% { transform: translateY(3px) scale(0.98); } 40% { transform: translateY(-4px) scale(1.02); } 70% { transform: translateY(1px) scale(1.0); } 100% { transform: translateY(0) scale(1); } }
@@ -104,37 +58,21 @@ body {
 </head>
 <body>
 <div class="wrap">
-
 <div class="header">
   <div class="logo-row">
-    <!-- LOGO NS UNGU-PINK - LANGSUNG DI CODE -->
-    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="nsGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B2FFF"/><stop offset="1" stop-color="#FF2D95"/></linearGradient></defs>
-      <rect x="2" y="2" width="96" height="96" fill="white" stroke="black" stroke-width="3"/>
-      <text x="50" y="68" text-anchor="middle" font-family="Arial Black, Arial" font-size="48" font-weight="900" fill="url(#nsGrad)" stroke="black" stroke-width="1.5">NS</text>
-      <polygon points="78,12 81,19 88,19 82,23 84,30 78,26 72,30 74,23 68,19 75,19" fill="#FF2D95" stroke="black" stroke-width="1.5"/>
-    </svg>
-    <div class="logo-text">
-      <div class="logo-name">NEXUS STORE</div>
-      <div class="logo-sub">DIGITAL MARKETPLACE</div>
-    </div>
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nsGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B2FFF"/><stop offset="1" stop-color="#FF2D95"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" fill="white" stroke="black" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-family="Arial Black, Arial" font-size="48" font-weight="900" fill="url(#nsGrad)" stroke="black" stroke-width="1.5">NS</text><polygon points="78,12 81,19 88,19 82,23 84,30 78,26 72,30 74,23 68,19 75,19" fill="#FF2D95" stroke="black" stroke-width="1.5"/></svg>
+    <div class="logo-text"><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div></div>
   </div>
   <div class="header-right">LOGIN</div>
 </div>
-
 <div class="card card-welcome">
   <div class="card-title">YOOO, <span>SELAMAT DATANG!</span></div>
   <div class="hero-title">Butuh Apa Hari Ini?<br>Semua Ada Di <span class="highlight">NEXUS!</span></div>
   <p class="hero-desc">Dari VPS sampai Ubot, dari Nokos sampai Panel. Semua lengkap, prosesnya ngebut, harganya bersahabat. Tinggal klik, langsung gas!</p>
   <div class="comic-bubble">⚡ POW! ORDER JADI GAMPANG! ⚡</div>
-  <div class="badge-row">
-    <span class="badge badge-purple">TERPERCAYA</span>
-    <span class="badge badge-pink">PROSES NGEBUT</span>
-    <span class="badge badge-white">HARGA BERSAHABAT</span>
-  </div>
+  <div class="badge-row"><span class="badge badge-purple">TERPERCAYA</span><span class="badge badge-pink">PROSES NGEBUT</span><span class="badge badge-white">HARGA BERSAHABAT</span></div>
   <img class="manga-img" src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=800&q=80">
 </div>
-
 <div class="card card-login">
   <div class="card-title">MASUK <span>DULU, YUK!</span></div>
   <p class="info-text" id="teleInfo">Lagi ngintip akun Telegram kamu...</p>
@@ -155,16 +93,12 @@ body {
   <p class="info-text">Member bisa liat katalog & order.<br>Owner bisa atur semua produk & pesanan.</p>
   <p class="info-text" id="loginMsg" style="color:#00a000; font-weight:800;"></p>
 </div>
-
-<div class="card card-status">
-  <div class="small-title">Status Layanan</div>
-  <p class="info-text"><span class="status-dot">● Online</span> - WebApp Telegram<br>Semua layanan lagi jalan normal, siap digas!</p>
-</div>
-
+<div class="card card-status"><div class="small-title">Status Layanan</div><p class="info-text"><span class="status-dot">● Online</span> - WebApp Telegram<br>Semua layanan lagi jalan normal, siap digas!</p></div>
 <div class="footer"><b>NEXUS STORE - 2026</b><br>Toko Digital Paling Ngebut & Terpercaya</div>
-
 </div>
 <script>
+// NEXUS STORE - JALUR 【entity-GITHUB PAGES¦canonical_name=GITHUB】 ONLY - TANPA SERVER - TANPA CLOUDFLARED
+// Login pake localStorage, 100% jalan di 【entity-GitHub Pages¦canonical_name=GITHUB】
 document.querySelectorAll('.btn').forEach(function(b){
   b.addEventListener('click', function(){
     b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
@@ -174,36 +108,22 @@ document.querySelectorAll('.btn').forEach(function(b){
 });
 function getBaseUser(){
   let email=document.getElementById('email').value.trim(); if(!email) email='Member';
-  // DEFAULT: pake email dulu
   let user={name:email, email:email, username:email, id:'TG-'+Date.now(), role:'member'};
-
-  // INI KUNCINYA: AMBIL @USERNAME TELEGRAM ASLI
   try{
     if(window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user){
       let tu=Telegram.WebApp.initDataUnsafe.user;
-      if(tu.username){
-        user.username='@'+tu.username; // <-- ini yang bakal tampil di Home
-        user.name='@'+tu.username;
-        user.id=tu.id;
+      if(tu.username){ user.username='@'+tu.username; user.name='@'+tu.username; user.id=tu.id; }
       if(tu.photo_url){ user.photo=tu.photo_url; }
-      }
-      if(tu.photo_url && !user.photo){ user.photo=tu.photo_url; }
-      }
-      if(tu.first_name && !tu.username){
-        user.username=tu.first_name;
-        user.name=tu.first_name;
-      }
+      if(tu.first_name && !tu.username){ user.username=tu.first_name; user.name=tu.first_name; }
     }
   }catch(e){}
   return user;
 }
 function loginMember(btn){
   try{
-    let emailEl=document.getElementById('email');
-    let passEl=document.getElementById('pass') || document.getElementById('password');
+    let email=document.getElementById('email').value.trim();
+    let pass=document.getElementById('pass').value.trim();
     let msg=document.getElementById('loginMsg');
-    let email=emailEl ? emailEl.value.trim() : '';
-    let pass=passEl ? passEl.value.trim() : '';
     if(!email){ msg.style.color='#d00'; msg.innerText='Isi email dulu!'; return; }
     if(!pass){ msg.style.color='#d00'; msg.innerText='Isi password dulu!'; return; }
     let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
@@ -212,90 +132,51 @@ function loginMember(btn){
     if(!found){ users.push({email:email,pass:pass}); localStorage.setItem('nexus_users',JSON.stringify(users)); }
     let user=getBaseUser(); user.role='member'; user.email=email;
     localStorage.setItem('nexus_user',JSON.stringify(user));
+    localStorage.setItem('user',JSON.stringify(user));
     msg.style.color='#00a000';
     msg.innerText='Yess! Masuk sebagai '+user.name+'. Gas ke Beranda!';
     setTimeout(()=>{ location.replace('home.html'); },600);
   }catch(err){ alert('Error login: '+err.message); }
 }
 function toggleOwner(btn){
-  let box = document.getElementById('ownerBox');
+  let box=document.getElementById('ownerBox');
   box.classList.toggle('show');
   if(box.classList.contains('show')) document.getElementById('ownerCode').focus();
 }
 function loginOwner(btn){
-  let code = document.getElementById('ownerCode').value.trim();
-  if(!code){ document.getElementById('loginMsg').innerText = 'Eits, masukin kode owner dulu ya!'; document.getElementById('loginMsg').style.color = '#d00'; return; }
-  if(code !== 'NEXUS123'){ document.getElementById('loginMsg').innerText = 'Yah, kode ownernya salah. Coba lagi!'; document.getElementById('loginMsg').style.color = '#d00'; return; }
-  let user = getBaseUser(); user.role = 'owner';
-  localStorage.setItem('nexus_user', JSON.stringify(user));
-  document.getElementById('loginMsg').style.color = '#00a000';
-  document.getElementById('loginMsg').innerText = 'BOOM! Masuk sebagai OWNER: ' + user.name + '. Akses penuh kebuka!';
+  let code=document.getElementById('ownerCode').value.trim();
+  let msg=document.getElementById('loginMsg');
+  if(!code){ msg.innerText='Eits, masukin kode owner dulu ya!'; msg.style.color='#d00'; return; }
+  if(code!=='NEXUS123'){ msg.innerText='Yah, kode ownernya salah. Coba lagi!'; msg.style.color='#d00'; return; }
+  let user=getBaseUser(); user.role='owner';
+  localStorage.setItem('nexus_user',JSON.stringify(user));
+  localStorage.setItem('user',JSON.stringify(user));
+  msg.style.color='#00a000';
+  msg.innerText='BOOM! Masuk sebagai OWNER: '+user.name+'. Akses penuh kebuka!';
+  setTimeout(()=>{ location.replace('home.html'); },600);
 }
-// AUTO ISI SETELAH DAFTAR
-let params = new URLSearchParams(location.search);
-let justReg = params.get('registered') || localStorage.getItem('nexus_just_registered');
+let params=new URLSearchParams(location.search);
+let justReg=params.get('registered')||localStorage.getItem('nexus_just_registered');
 if(justReg){
-  document.getElementById('email').value = justReg;
-  document.getElementById('loginMsg').innerText = 'BERHASIL DAFTAR! Tinggal pencet LOGIN MEMBER ya, ' + justReg.split('@')[0] + '!';
-  document.getElementById('loginMsg').style.color = '#00a000';
+  document.getElementById('email').value=justReg;
+  document.getElementById('loginMsg').innerText='BERHASIL DAFTAR! Tinggal pencet LOGIN MEMBER ya, '+justReg.split('@')[0]+'!';
+  document.getElementById('loginMsg').style.color='#00a000';
   localStorage.removeItem('nexus_just_registered');
 }
-  try{
+try{
   if(window.Telegram && Telegram.WebApp){
     Telegram.WebApp.ready(); Telegram.WebApp.expand();
-    let tgUser = Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
+    let tgUser=Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
     if(tgUser){
-      document.getElementById('teleInfo').innerText = 'Halo ' + tgUser.first_name + ' (@' + (tgUser.username || '-') + ')! Akun kamu udah kedeteksi, tinggal pilih login.';
-      document.getElementById('email').value = tgUser.first_name;
+      document.getElementById('teleInfo').innerText='Halo '+tgUser.first_name+' (@'+(tgUser.username||'-')+')! Akun kamu udah kedeteksi, tinggal pilih login.';
+      document.getElementById('email').value=tgUser.first_name;
     }
   }
 }catch(e){}
-</script>
-
-<script>
-async function fixLogin2(){
-  const emailEl = document.getElementById('email');
-  const passEl = document.getElementById('password') || document.querySelector('input[type="password"]');
-  let identifier = emailEl ? emailEl.value.trim() : '';
-  let password = passEl ? passEl.value.trim() : '';
-  if(!identifier || !password){ alert('Isi Nama/Email dan Password dulu!'); return; }
-  try{
-    const res = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: identifier, name: identifier, username: identifier, password: password}) });
-    const data = await res.json();
-    if(data.success){
-      // SESUAIIN SAMA KODE ASLI LU: pake nexus_user
-      localStorage.setItem('nexus_user', JSON.stringify(data.user));
-      localStorage.setItem('token', data.token);
-      alert('Berhasil Login! Halo ' + data.user.name);
-      location.reload();
-    } else {
-      alert(data.message || 'Gagal login!');
-    }
-  }catch(e){ alert('Server tidak merespon! Cek VPS.'); }
-}
-async function fixRegister2(){
-  const inputs = document.querySelectorAll('input');
-  let identifier = document.getElementById('email')?.value.trim() || inputs[0]?.value.trim() || '';
-  let pw1 = document.getElementById('password')?.value || inputs[1]?.value || '';
-  let pw2 = inputs[2]?.value || pw1;
-  if(!identifier || !pw1){ alert('Isi Nama/Email dan Password dulu!'); return; }
-  if(pw1 !== pw2){ alert('Password tidak sama!'); return; }
-  try{
-    const res = await fetch('/api/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: identifier, name: identifier, username: identifier, password: pw1}) });
-    const data = await res.json();
-    if(data.success){
-      localStorage.setItem('nexus_user', JSON.stringify(data.user));
-      localStorage.setItem('token', data.token);
-      alert('Berhasil Daftar! Halo ' + data.user.name);
-      location.reload();
-    } else { alert(data.message || 'Gagal daftar!'); }
-  }catch(e){ alert('Server tidak merespon!'); }
-}
-document.addEventListener('click', function(e){
-  const txt = (e.target.innerText || '').toUpperCase();
-  if(txt.includes('LOGIN MEMBER')){ e.preventDefault(); e.stopPropagation(); fixLogin2(); }
-  if(txt.includes('DAFTAR SEKARANG')){ e.preventDefault(); e.stopPropagation(); fixRegister2(); }
-}, true);
+try{
+  let saved=localStorage.getItem('nexus_user')||localStorage.getItem('user');
+  if(saved && JSON.parse(saved).username){ location.replace('home.html'); }
+}catch(e){}
 </script>
 </body>
 </html>

@@ -44,22 +44,30 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 </head>
 <body>
 <div class="wrap">
-<div class="header">
-<div><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div></div>
-<div class="badge-live"><span class="dot"></span> LIVE</div>
+<div class="header" style="flex-direction:column;text-align:center;padding:14px">
+<div class="logo-name">NEXUS STORE</div>
+<div class="logo-sub">DIGITAL MARKETPLACE</div>
+<div class="clock" id="clock" style="margin-top:8px">00:00:00 WIB</div>
+<div class="badge-live" style="margin-top:8px"><span class="dot"></span> LIVE</div>
 </div>
 
-<div class="card">
+<div class="card" style="text-align:left">
+<div style="display:flex;gap:12px;align-items:center">
+<img id="pp" src="" style="width:60px;height:60px;border:3px solid #000;box-shadow:3px 3px 0 #FF2D95;object-fit:cover;display:none">
+<div id="ppFallback" style="width:60px;height:60px;min-width:60px;border:3px solid #000;box-shadow:3px 3px 0 #FF2D95;background:#7B2FFF;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bangers',cursive;font-size:28px">S</div>
+<div>
 <div class="halo" id="halo">Halo, @member!</div>
-<div class="sub" id="sapa">Selamat datang kembali di NEXUS!</div>
-<div class="clock" id="clock">00:00:00 WIB</div>
-<div class="stats">
-<div class="stat"><b id="online">12</b><span>🟢 ONLINE</span></div>
-<div class="stat"><b id="orderToday">8</b><span>📦 ORDER HARI INI</span></div>
-<div class="stat"><b>98%</b><span>⭐ RATING</span></div>
+<div class="sub" id="sapa">Selamat datang!</div>
+<div class="sub" id="emailShow" style="font-size:11px;color:#999"></div>
 </div>
 </div>
-
+<div style="background:#FFF6D6;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-top:14px">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;padding:4px 0;border-bottom:2px dashed #000"><span>● STATUS</span><span id="statusMember" style="color:#00A651">MEMBER AKTIF</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;padding:4px 0;border-bottom:2px dashed #000"><span>📦 ORDER HARI INI</span><span id="orderHalo">0 Pesanan</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;padding:4px 0"><span>🛒 TOTAL ORDER KAMU</span><span id="totalOrder">0 Pesanan</span></div>
+</div>
+</div>
+  
 <div class="flash">
 <b>⚡ FLASH SALE - DISKON 20%</b><br>
 <span style="font-size:12px;font-weight:700">Berakhir dalam:</span><br>
@@ -68,7 +76,13 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 
 <div class="card">
 <b style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:1px">🔴 AKTIVITAS LIVE</b>
-<div id="feed"></div>
+<div class="stats" style="margin-top:10px">
+<div class="stat"><b id="online">1</b><span>🟢 ONLINE</span></div>
+<div class="stat"><b id="orderToday">0</b><span>📦 ORDER HARI INI</span></div>
+<div class="stat"><b>-</b><span>⭐ RATING</span></div>
+</div>
+<div id="feed" style="margin-top:10px"></div>
+<div id="emptyFeed" style="display:none;background:#FFF6D6;border:2px dashed #000;padding:12px;margin-top:10px;font-size:12px;font-weight:600">Belum ada aktivitas hari ini.<br>Jadilah pembeli pertama! ⚡</div>
 </div>
 
 <div class="cat">
@@ -110,22 +124,25 @@ function tick(){
 }
 setInterval(tick,1000); tick();
 
-let online=12; setInterval(()=>{ online=Math.max(8,Math.min(25,online+Math.floor(Math.random()*5)-2)); document.getElementById('online').innerText=online; },3000);
-let ord=8; setInterval(()=>{ if(Math.random()>0.6){ ord++; document.getElementById('orderToday').innerText=ord; } },8000);
+// PP OTOMATIS
+let photo=user.photo||'';
+if(photo){ document.getElementById('pp').src=photo; document.getElementById('pp').style.display='block'; document.getElementById('ppFallback').style.display='none'; }else{ document.getElementById('ppFallback').innerText=(uname.replace('@','').charAt(0)||'S').toUpperCase(); }
+if(user.email) document.getElementById('emailShow').innerText=user.email;
 
-let end=Date.now()+2*3600*1000+59*60*1000;
-setInterval(()=>{ let s=Math.max(0,Math.floor((end-Date.now())/1000)); let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0'); document.getElementById('countdown').innerText=h+':'+m+':'+ss; },1000);
+// DATA REAL - BUKAN NGARANG
+let orders=[]; try{ orders=JSON.parse(localStorage.getItem('nexus_orders')||'[]'); }catch(e){}
+let today=new Date().toDateString();
+let todayOrders=orders.filter(o=>new Date(o.time||Date.now()).toDateString()===today);
+document.getElementById('orderToday').innerText=todayOrders.length;
+document.getElementById('online').innerText=1;
+let myOrders=orders.filter(o=>o.user===uname);
+document.getElementById('orderHalo').innerText=todayOrders.filter(o=>o.user===uname).length+' Pesanan';
+document.getElementById('totalOrder').innerText=myOrders.length+' Pesanan';
+if(user.role==='owner'){ document.getElementById('statusMember').innerText='👑 OWNER'; document.getElementById('statusMember').style.color='#FF2D95'; }
 
-let names=['@budi***','@andi***','@rizk***','@dimas***','@fajar***','@sinta***'];
-let prods=['VPS 2GB','Panel Pterodactyl','Ubot','Nokos'];
+// FEED REAL
 let feed=document.getElementById('feed');
-function addFeed(){
-  let n=names[Math.floor(Math.random()*names.length)]; let p=prods[Math.floor(Math.random()*prods.length)];
-  let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+n+'</b> baru aja order '+p+' - baru saja';
-  feed.prepend(div); if(feed.children.length>4) feed.removeChild(feed.lastChild);
-}
-addFeed(); addFeed(); setInterval(addFeed,7000);
-
+if(todayOrders.length===0){ document.getElementById('emptyFeed').style.display='block'; }else{ todayOrders.slice(-4).reverse().forEach(o=>{ let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+o.user+'</b> order '+o.name; feed.appendChild(div); }); }
 let products=[
 {name:'VPS 2GB RAM',cat:'VPS',spec:'RAM 2GB / 2 CPU / 40GB SSD',price:25000,tag:'🔥 BEST SELLER'},
 {name:'VPS 4GB RAM',cat:'VPS',spec:'RAM 4GB / 4 CPU / 80GB SSD',price:45000,tag:'⚡ LAKU KERAS'},
@@ -141,7 +158,7 @@ function render(){
   document.getElementById('list').innerHTML=html;
 }
 function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); render(); }
-function order(n,p){ let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')'; window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank'); }
+function order(n,p){ let arr=[]; try{ arr=JSON.parse(localStorage.getItem('nexus_orders')||'[]'); }catch(e){} arr.push({name:n,price:p,user:uname,time:Date.now()}); localStorage.setItem('nexus_orders',JSON.stringify(arr)); let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')'; window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank'); }
 function doLogout(){ localStorage.removeItem('nexus_user'); location.href='index.html'; }
 render();
 try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}

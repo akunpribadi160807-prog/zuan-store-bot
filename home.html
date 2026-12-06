@@ -670,28 +670,30 @@ goRincian = function(){
   },50);
 }
 </script>
-<!-- FIX PINDAH HALAMAN -->
+<!-- FIX V2 - PINDAH HALAMAN -->
 <style>
-body.mode-vps > *:not(#page-vps):not(script):not(style){display:none !important}
-body.mode-vps #page-vps{display:block !important}
-body.mode-home > *:not(#page-home):not(script):not(style){display:block}
+body.mode-vps #page-vps{display:block !important; background:#0a0014; min-height:100vh; padding:15px}
+body.mode-vps .bottom-nav, body.mode-vps nav, body.mode-vps footer{display:flex !important}
+#page-vps{color:#fff}
 </style>
 <script>
-// TIMPA showPage LAMA
 function showPage(p){
   document.body.classList.remove('mode-vps','mode-home');
   document.body.classList.add('mode-'+p);
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   let t=document.getElementById('page-'+p);
   if(t) t.classList.add('active');
+  // Sembunyiin HOME manual, jangan sembunyiin menu bawah
+  let home=document.getElementById('page-home');
+  if(home) home.style.display = (p==='home' ? 'block' : 'none');
+  // Sembunyiin filter + flash sale + chat owner kalo lagi di VPS
+  document.querySelectorAll('.filter-bar, .flash-sale, .chat-owner-box').forEach(el=>{
+    el.style.display = (p==='home' ? '' : 'none');
+  });
   window.scrollTo(0,0);
 }
 function backHome(){
-  document.body.classList.remove('mode-vps');
-  document.body.classList.add('mode-home');
   showPage('home');
-  let l=document.getElementById('list');
-  if(l) l.style.display='block';
 }
 </script>
 </body>

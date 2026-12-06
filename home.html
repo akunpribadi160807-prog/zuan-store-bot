@@ -47,6 +47,38 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 .price,.prod .price{color:#D8B4FE !important;text-shadow:0 0 14px #A855F7,0 2px 4px rgba(0,0,0,0.9) !important;}
 .cat button.on,.bottom button.on{background:rgba(168,85,247,0.65) !important;color:#fff !important;box-shadow:0 0 18px rgba(168,85,247,0.8) !important;}
 .btn,.prod .btn{background:linear-gradient(135deg,#A855F7,#7B2FFF) !important;color:#fff !important;border:none !important;box-shadow:0 0 20px rgba(168,85,247,0.9) !important;}
+/* === CYBERPUNK GLITCH - GARIS TEPI KOTAK + TEKS === */
+.wrap,.wrap>div,.wrap section,.wrap header,.card,.stat,.prod,.header,.hero,.box,.section{border:2px solid rgba(0,255,240,0.9) !important;border-radius:22px !important;box-shadow:0 0 14px rgba(0,255,240,0.6),inset 0 0 14px rgba(0,255,240,0.25) !important;background:transparent !important;}
+
+/* Selang-seling biar rame: kotak genap kuning, kotak ganjil pink */
+.wrap>div:nth-child(even),.prod:nth-child(even){border-color:#FFE600 !important;box-shadow:0 0 14px rgba(255,230,0,0.7),inset 0 0 14px rgba(255,230,0,0.25) !important;}
+.wrap>div:nth-child(odd),.prod:nth-child(odd){border-color:#FF00E5 !important;box-shadow:0 0 14px rgba(255,0,229,0.7),inset 0 0 14px rgba(255,0,229,0.25) !important;}
+
+/* Tombol kategori + bawah, ujungnya tumpul juga */
+.cat button,.bottom,.bottom button,.btn,.prod .btn{border-radius:20px !important;}
+.cat button{border:2px solid #FFE600 !important;box-shadow:0 0 10px rgba(255,230,0,0.6) !important;}
+.cat button.on{background:#FF00E5 !important;box-shadow:0 0 18px #FF00E5 !important;border-color:#FF00E5 !important;}
+
+/* === GARIS TEPI TEKS + GLITCH === */
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{
+color:#fff !important;
+-webkit-text-stroke:1px #FFE600 !important;
+text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7,0 3px 6px rgba(0,0,0,0.9) !important;
+}
+.wrap p,.wrap span,.wrap div,.wrap small{
+color:#fff !important;
+-webkit-text-stroke:0.4px rgba(0,255,240,0.9) !important;
+text-shadow:1.5px 0 0 rgba(255,0,229,0.8),-1.5px 0 0 rgba(0,255,240,0.8),0 2px 5px rgba(0,0,0,0.9) !important;
+}
+.price,.prod .price{
+color:#FFE600 !important;
+-webkit-text-stroke:0.6px #fff !important;
+text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;
+}
+
+/* Efek glitch kedip dikit */
+@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-1px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
+.wrap h1,.wrap h2{animation:glitch 2.5s infinite !important;}
 </style>
 </head>
 <body>

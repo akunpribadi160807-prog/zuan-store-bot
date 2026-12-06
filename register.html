@@ -6,69 +6,61 @@
 <title>NEXUS STORE - Daftar</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--cyan:#00F0FF;--pink:#FF2D78;--yellow:#FCEE0A;--bg:#05060F}
-body{background:var(--bg);color:#fff;font-family:'Rajdhani',sans-serif;padding:14px;text-align:center;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
-body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.25) 2px 4px);pointer-events:none;z-index:99;opacity:.35}
-.wrap{max-width:480px;margin:0 auto;position:relative;z-index:1}
-.cyber{position:relative;background:rgba(10,12,28,.9);border:1px solid var(--cyan);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:0 0 18px rgba(0,240,255,.35),inset 0 0 18px rgba(0,240,255,.08);padding:20px;margin-top:14px}
-.cyber::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yellow),var(--cyan));background-size:200% 100%;animation:jalan 2.5s linear infinite}
-@keyframes jalan{to{background-position:200% 0}}
-.cyber-pink{border-color:var(--pink);box-shadow:0 0 18px rgba(255,45,120,.35)}
-.logo{font-family:'Orbitron';font-size:30px;font-weight:900;letter-spacing:2px;line-height:1}
-.logo span{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
-.logo-sub{font-size:10px;letter-spacing:4px;color:var(--yellow);font-weight:700;margin-top:6px}
-.badge{display:inline-block;background:var(--pink);color:#fff;font-family:'Orbitron';font-weight:800;font-size:12px;padding:7px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);letter-spacing:1px}
-.label{font-family:'Orbitron';font-size:10px;letter-spacing:2px;color:var(--cyan);margin-top:16px;display:block;text-align:left}
-.input{width:100%;padding:13px;background:#0A0E1E;border:1px solid #2A3555;color:#fff;font-family:'Rajdhani';font-size:16px;font-weight:700;outline:none;margin-top:6px;text-align:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.input:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 18px rgba(0,240,255,.4)}
-.btn{width:100%;padding:14px;font-family:'Orbitron';font-weight:800;font-size:14px;letter-spacing:2px;cursor:pointer;margin-top:14px;border:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:.15s}
+body{background:#05060F;color:#fff;font-family:Arial,sans-serif;padding:14px;text-align:center}
+.wrap{max-width:480px;margin:0 auto}
+/* HEADER - CYBERPUNK SIMPLE */
+.header{background:#0A0E1E;border:2px solid #00F0FF;padding:18px;box-shadow:0 0 20px #00F0FF55}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00F0FF;text-shadow:0 0 12px #00F0FF}
+.logo-sub{font-size:10px;letter-spacing:4px;color:#FCEE0A;font-weight:700;margin-top:6px}
+.status{font-size:10px;letter-spacing:2px;color:#8A93B2;margin-top:8px}
+/* CARD */
+.card{background:#0A0E1E;border:2px solid #FF2D78;padding:20px;margin-top:14px;box-shadow:0 0 20px #FF2D7855}
+/* GARIS NEON ATAS - PAKE DIV BIASA, BUKAN ::before BIAR PASTI MUNCUL */
+.neon-line{height:4px;background:linear-gradient(90deg,#00F0FF,#FF2D78,#FCEE0A,#00F0FF);margin:-20px -20px 16px -20px}
+.badge{display:inline-block;background:#FF2D78;color:#fff;font-weight:900;font-size:13px;padding:8px 16px;letter-spacing:1px}
+.desc{font-size:13px;color:#B8C0D8;font-weight:600;margin-top:10px}
+.label{font-size:11px;letter-spacing:2px;color:#00F0FF;margin-top:16px;display:block;text-align:left;font-weight:800}
+.input{width:100%;padding:13px;background:#05060F;border:2px solid #2A3555;color:#fff;font-size:16px;font-weight:700;outline:none;margin-top:6px;text-align:center;border-radius:8px}
+.input:focus{border-color:#00F0FF;box-shadow:0 0 15px #00F0FF88}
+.btn{width:100%;padding:14px;font-weight:900;font-size:15px;letter-spacing:2px;cursor:pointer;margin-top:14px;border:none;border-radius:8px}
+.btn-pink{background:#FF2D78;color:#fff;box-shadow:0 0 20px #FF2D7888}
 .btn:active{transform:scale(.97)}
-.btn-pink{background:var(--pink);color:#fff;box-shadow:0 0 22px rgba(255,45,120,.5)}
-.btn-ghost{background:transparent;color:#fff;border:1px solid #2A3555}
-.dot{width:8px;height:8px;background:#00FF88;border-radius:50%;display:inline-block;box-shadow:0 0 10px #00FF88;animation:kedip 1s infinite}
-@keyframes kedip{50%{opacity:.3}}
+.btn-ghost{background:transparent;color:#fff;border:2px solid #2A3555}
+.tag{display:inline-block;border:1px solid #00F0FF;color:#00F0FF;font-size:10px;font-weight:800;padding:5px 8px;margin:2px}
+.tag2{border-color:#FF2D78;color:#FF2D78}
+.tag3{border-color:#FCEE0A;color:#FCEE0A}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="cyber" style="text-align:center">
-  <div style="font-family:'Orbitron';font-size:10px;letter-spacing:3px;color:#8A93B2">SYSTEM ONLINE // V.2077</div>
+<div class="header">
+  <div class="status">SYSTEM ONLINE // V.2077</div>
   <div class="logo" style="margin-top:8px">NEXUS <span>STORE</span></div>
   <div class="logo-sub">DIGITAL MARKETPLACE</div>
 </div>
-<div class="cyber cyber-pink">
+<div class="card">
+  <div class="neon-line"></div>
   <div><span class="badge">DAFTAR DULU, YUK!</span></div>
-  <p style="font-size:13px;color:#B8C0D8;font-weight:600;margin-top:10px">Daftar sekali, langsung bisa login terus!</p>
+  <p class="desc">Daftar sekali, langsung bisa login terus!</p>
   <label class="label">▶ NAMA / EMAIL KAMU</label>
   <input id="email" class="input" placeholder="contoh: pribadi082007@gmail.com">
   <label class="label">▶ PASSWORD KAMU</label>
   <input id="pass" class="input" type="password" placeholder="Bikin password">
   <label class="label">▶ ULANGI PASSWORD</label>
   <input id="pass2" class="input" type="password" placeholder="Ulangi password yang sama">
-  <button class="btn btn-pink" onclick="doRegister()">DAFTAR SEKARANG &gt;&gt;</button>
-  <button class="btn btn-ghost" onclick="location.href='index.html'">UDAH PUNYA AKUN? LOGIN DI SINI</button>
+  <button type="button" class="btn btn-pink" onclick="doRegister()">DAFTAR SEKARANG >></button>
+  <button type="button" class="btn btn-ghost" onclick="location.href='index.html'">UDAH PUNYA AKUN? LOGIN DI SINI</button>
   <p id="msg" style="font-size:13px;font-weight:800;margin-top:12px;color:#00F0FF"></p>
-  <div style="margin-top:14px;display:flex;gap:6px;justify-content:center">
-    <span style="border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron';font-size:9px;padding:5px 8px">GRATIS</span>
-    <span style="border:1px solid var(--pink);color:var(--pink);font-family:'Orbitron';font-size:9px;padding:5px 8px">10 DETIK</span>
-    <span style="border:1px solid var(--yellow);color:var(--yellow);font-family:'Orbitron';font-size:9px;padding:5px 8px">AUTO LOGIN</span>
-  </div>
-</div>
-<div class="cyber">
-  <div style="font-family:'Orbitron';font-weight:800;letter-spacing:2px;font-size:13px;text-align:left">STATUS LAYANAN</div>
-  <p style="margin-top:8px;font-size:14px;font-weight:600;text-align:left"><span class="dot"></span> <b style="color:#00FF88">Online</b> <span style="color:#8A93B2">- Database Supabase Tersambung</span></p>
+  <div style="margin-top:10px"><span class="tag">GRATIS</span><span class="tag tag2">10 DETIK</span><span class="tag tag3">AUTO LOGIN</span></div>
 </div>
 </div>
 <script>
-// === SUPABASE - DITAMBAHIN, UI GAK DIUBAH ===
 const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 async function doRegister(){
   let email=document.getElementById('email').value.trim();
   let p1=document.getElementById('pass').value.trim();
@@ -76,19 +68,12 @@ async function doRegister(){
   let msg=document.getElementById('msg');
   if(!email || !p1){ msg.style.color='#FF2D78'; msg.innerText='Isi email + password dulu!'; return; }
   if(p1!==p2){ msg.style.color='#FF2D78'; msg.innerText='Password-nya beda! Samain dulu!'; return; }
-  msg.style.color='#00F0FF'; msg.innerText='Lagi nyimpen ke Supabase... ⏳';
+  msg.style.color='#00F0FF'; msg.innerText='Lagi nyimpen ke Supabase...';
   let { data: existing } = await supabaseClient.from('users').select('*').eq('username', email).single();
-  if(existing){
-    msg.style.color='#FF2D78'; msg.innerText='Email ini udah terdaftar! Langsung login aja!';
-    return;
-  }
+  if(existing){ msg.style.color='#FF2D78'; msg.innerText='Email ini udah terdaftar! Langsung login aja!'; return; }
   let { error: supaErr } = await supabaseClient.from('users').insert([{ username: email, password: p1 }]);
-  if(supaErr){
-    msg.style.color='#FF2D78'; msg.innerText='Gagal daftar ke database: '+supaErr.message;
-    return;
-  }
+  if(supaErr){ msg.style.color='#FF2D78'; msg.innerText='Gagal daftar ke database: '+supaErr.message; return; }
   let users=[]; try{ users=JSON.parse(localStorage.getItem('nexus_users')||'[]'); }catch(e){}
-  if(users.find(u=>u.email && u.email.toLowerCase()===email.toLowerCase())){ msg.style.color='#FF2D78'; msg.innerText='Email ini udah terdaftar! Langsung login aja!'; return; }
   users.push({email:email,pass:p1});
   localStorage.setItem('nexus_users',JSON.stringify(users));
   localStorage.setItem('nexus_just_registered',email);

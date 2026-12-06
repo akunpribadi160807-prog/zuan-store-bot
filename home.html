@@ -670,45 +670,32 @@ goRincian = function(){
   },50);
 }
 </script>
-<!-- FIX V2 - PINDAH HALAMAN -->
+<!-- FIX V3 - PUTUS TOTAL DARI HOME -->
 <style>
-body.mode-vps #page-vps{display:block !important; background:#0a0014; min-height:100vh; padding:15px}
-body.mode-vps .bottom-nav, body.mode-vps nav, body.mode-vps footer{display:flex !important}
-#page-vps{color:#fff}
+body.mode-vps #page-home{display:none !important}
+body.mode-vps #page-vps{display:block !important; background:#0a0014; min-height:100vh}
 </style>
 <script>
 function showPage(p){
   document.body.classList.remove('mode-vps','mode-home');
   document.body.classList.add('mode-'+p);
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.style.display='none');
   let t=document.getElementById('page-'+p);
-  if(t) t.classList.add('active');
-  // Sembunyiin HOME manual, jangan sembunyiin menu bawah
-  let home=document.getElementById('page-home');
-  if(home) home.style.display = (p==='home' ? 'block' : 'none');
-  // Sembunyiin filter + flash sale + chat owner kalo lagi di VPS
-  document.querySelectorAll('.filter-bar, .flash-sale, .chat-owner-box').forEach(el=>{
-    el.style.display = (p==='home' ? '' : 'none');
+  if(t) t.style.display='block';
+
+  // CARA BARBAR: cari yang ada tulisan HOME, sembunyiin wadahnya!
+  document.querySelectorAll('div').forEach(el=>{
+    let txt = el.innerText || '';
+    let isInVPS = el.closest('#page-vps');
+    if(isInVPS) return; // kalo di dalem VPS, jangan diutak-atik
+    if(txt.includes('BUTUH YANG LAIN') || txt.includes('Berakhir dalam') || txt.includes('SEMUA') && txt.includes('NOKOS')){
+      // cuma sembunyiin wadah yang paling kecil yang ada tulisan itu
+      if(el.children.length < 5) el.style.display = (p==='home' ? '' : 'none');
+    }
   });
   window.scrollTo(0,0);
 }
-function backHome(){
-  showPage('home');
-}
-</script>
-<!-- FIX LEMOT -->
-<style>
-*{transition:none !important; animation-duration:0.01s !important}
-#page-vps{will-change:auto}
-img{loading:lazy}
-</style>
-<script>
-// Bikin pindah halaman INSTAN, tanpa nunggu
-let _oldShow = showPage;
-showPage = function(p){
-  document.getElementById('page-'+p).style.display='block';
-  _oldShow(p);
-};
+function backHome(){ showPage('home'); location.reload(); }
 </script>
 </body>
 </html>

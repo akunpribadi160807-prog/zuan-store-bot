@@ -288,7 +288,8 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
   <p style="text-align:center;color:#FFE600;font-size:12px;font-weight:800">DARI 0, BUAT KALIAN ❤️</p>
 </div>
 <div id="overlay2" onclick="closeAll()"></div>
-<script>
+<audio id="bgMusicHome" loop preload="auto"></audio>
+  <script>
 const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -451,7 +452,6 @@ renderPlaylist();
   <div id="listLagu"></div>
   <button class="lagu-stop" onclick="stopMusik()">■ STOP MUSIK</button>
 </div>
-<audio id="bgMusicHome" loop preload="auto"></audio>
 
 </body>
 </html>

@@ -136,6 +136,14 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 
 /* Biar isinya gak ketutup garisnya */
 .prod > *, .card > *, .header > * { position: relative !important; z-index: 2 !important; }
+.btn-musik-float{position:fixed !important;bottom:78px !important;right:14px !important;z-index:9999 !important;width:54px;height:54px;background:#05060F;border:2px solid #00F0FF;border-radius:12px;color:#00F0FF;font-size:24px;cursor:pointer;animation:none !important;transform:none !important;box-shadow:none !important}
+.btn-musik-float.playing{border-color:#FF2D78;color:#FF2D78}
+.playlist-panel{position:fixed !important;bottom:140px !important;right:12px !important;left:12px !important;z-index:9999 !important;background:#0A0E1E;border:2px solid #00F0FF;border-radius:12px;padding:12px;display:none;text-align:left}
+.playlist-panel.open{display:block}
+.lagu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#05060F;border:1px solid #2A3555;color:#fff;padding:11px 10px;margin-top:8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700}
+.lagu-item.active{border-color:#FF2D78;color:#FF2D78}
+.lagu-nomor{background:#00F0FF;color:#000;font-weight:900;font-size:11px;padding:4px 8px;border-radius:4px;min-width:28px;text-align:center}
+.lagu-stop{background:#FF2D78;color:#fff;border:none;width:100%;padding:11px;border-radius:8px;font-weight:900;margin-top:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -399,6 +407,51 @@ function openSejarah(){ document.getElementById('sejarahBox').classList.add('ope
 function closeAll(){ document.querySelectorAll('.popup').forEach(p=>p.classList.remove('open')); document.getElementById('overlay2').classList.remove('show'); }
 function openOrder(){ let el=document.getElementById('list'); if(el) window.scrollTo({top:el.offsetTop-100, behavior:'smooth'}); addHist('pending','Klik tombol ORDER - Lihat katalog'); }
 addHist('login','Login ke Nexus Store');
+const PLAYLIST = [
+  { judul: '01 - Musik 1', file: 'musik1.mp3', artis: 'NEXUS' },
+  { judul: '02 - Musik 2', file: 'musik2.mp3', artis: 'NEXUS' },
+  { judul: '03 - Musik 3', file: 'musik3.mp3', artis: 'NEXUS' },
+];
+let laguAktif = -1;
+let audioHome = document.getElementById('bgMusicHome');
+audioHome.volume = 0.5;
+function renderPlaylist(){
+  let wrap = document.getElementById('listLagu');
+  wrap.innerHTML = '';
+  PLAYLIST.forEach((lagu, i) => {
+    let b = document.createElement('button');
+    b.className = 'lagu-item' + (i === laguAktif ? ' active' : '');
+    b.innerHTML = '<span class="lagu-nomor">' + (i+1) + '</span><span style="flex:1">' + lagu.judul + '</span><span>' + (i === laguAktif ? '▶' : '♫') + '</span>';
+    b.onclick = () => playLagu(i);
+    wrap.appendChild(b);
+  });
+}
+function togglePlaylist(){ document.getElementById('playlistPanel').classList.toggle('open'); }
+function playLagu(i){
+  laguAktif = i;
+  audioHome.src = PLAYLIST[i].file;
+  audioHome.play().then(()=>{
+    document.getElementById('btnMusikFloat').classList.add('playing');
+    document.getElementById('btnMusikFloat').innerText = '⏸';
+    renderPlaylist();
+  });
+}
+function stopMusik(){
+  audioHome.pause(); audioHome.currentTime = 0; laguAktif = -1;
+  document.getElementById('btnMusikFloat').classList.remove('playing');
+  document.getElementById('btnMusikFloat').innerText = '♫';
+  renderPlaylist();
+}
+renderPlaylist();
 </script>
+
+<button class="btn-musik-float" id="btnMusikFloat" onclick="togglePlaylist()">♫</button>
+<div class="playlist-panel" id="playlistPanel">
+  <div style="font-size:11px;letter-spacing:2px;color:#FCEE0A;font-weight:900;margin-bottom:8px;text-align:center">▶ NEXUS PLAYLIST // CYBERPUNK</div>
+  <div id="listLagu"></div>
+  <button class="lagu-stop" onclick="stopMusik()">■ STOP MUSIK</button>
+</div>
+<audio id="bgMusicHome" loop preload="auto"></audio>
+
 </body>
 </html>

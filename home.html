@@ -696,5 +696,19 @@ function backHome(){
   showPage('home');
 }
 </script>
+<!-- FIX LEMOT -->
+<style>
+*{transition:none !important; animation-duration:0.01s !important}
+#page-vps{will-change:auto}
+img{loading:lazy}
+</style>
+<script>
+// Bikin pindah halaman INSTAN, tanpa nunggu
+let _oldShow = showPage;
+showPage = function(p){
+  document.getElementById('page-'+p).style.display='block';
+  _oldShow(p);
+};
+</script>
 </body>
 </html>

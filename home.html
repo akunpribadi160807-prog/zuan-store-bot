@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:90px}
+body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:110px}
 .wrap{max-width:480px;margin:0 auto}
 .header{background:#fff;background-image:linear-gradient(90deg,#7B2FFF 0 18px,transparent 18px);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 14px 14px 26px;display:flex;justify-content:space-between;align-items:center}
 .logo-name{font-family:'Bangers',cursive;font-size:30px;letter-spacing:1px;text-shadow:2px 2px 0 #E9D5FF,3px 3px 0 #000;line-height:1}
@@ -47,56 +47,23 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 .price,.prod .price{color:#D8B4FE !important;text-shadow:0 0 14px #A855F7,0 2px 4px rgba(0,0,0,0.9) !important;}
 .cat button.on,.bottom button.on{background:rgba(168,85,247,0.65) !important;color:#fff !important;box-shadow:0 0 18px rgba(168,85,247,0.8) !important;}
 .btn,.prod .btn{background:linear-gradient(135deg,#A855F7,#7B2FFF) !important;color:#fff !important;border:none !important;box-shadow:0 0 20px rgba(168,85,247,0.9) !important;}
-/* === CYBERPUNK GLITCH - GARIS TEPI KOTAK + TEKS === */
 .wrap,.wrap>div,.wrap section,.wrap header,.card,.stat,.prod,.header,.hero,.box,.section{border:2px solid rgba(0,255,240,0.9) !important;border-radius:22px !important;box-shadow:0 0 14px rgba(0,255,240,0.6),inset 0 0 14px rgba(0,255,240,0.25) !important;background:transparent !important;}
-
-/* Selang-seling biar rame: kotak genap kuning, kotak ganjil pink */
 .wrap>div:nth-child(even),.prod:nth-child(even){border-color:#FFE600 !important;box-shadow:0 0 14px rgba(255,230,0,0.7),inset 0 0 14px rgba(255,230,0,0.25) !important;}
 .wrap>div:nth-child(odd),.prod:nth-child(odd){border-color:#FF00E5 !important;box-shadow:0 0 14px rgba(255,0,229,0.7),inset 0 0 14px rgba(255,0,229,0.25) !important;}
-
-/* Tombol kategori + bawah, ujungnya tumpul juga */
 .cat button,.bottom,.bottom button,.btn,.prod .btn{border-radius:20px !important;}
 .cat button{border:2px solid #FFE600 !important;box-shadow:0 0 10px rgba(255,230,0,0.6) !important;}
 .cat button.on{background:#FF00E5 !important;box-shadow:0 0 18px #FF00E5 !important;border-color:#FF00E5 !important;}
-
-/* === GARIS TEPI TEKS + GLITCH === */
-.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{
-color:#fff !important;
--webkit-text-stroke:1px #FFE600 !important;
-text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7,0 3px 6px rgba(0,0,0,0.9) !important;
-}
-.wrap p,.wrap span,.wrap div,.wrap small{
-color:#fff !important;
--webkit-text-stroke:0.4px rgba(0,255,240,0.9) !important;
-text-shadow:1.5px 0 0 rgba(255,0,229,0.8),-1.5px 0 0 rgba(0,255,240,0.8),0 2px 5px rgba(0,0,0,0.9) !important;
-}
-.price,.prod .price{
-color:#FFE600 !important;
--webkit-text-stroke:0.6px #fff !important;
-text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;
-}
-
-/* Efek glitch kedip dikit */
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{color:#fff !important;-webkit-text-stroke:1px #FFE600 !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7,0 3px 6px rgba(0,0,0,0.9) !important;}
+.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;-webkit-text-stroke:0.4px rgba(0,255,240,0.9) !important;text-shadow:1.5px 0 0 rgba(255,0,229,0.8),-1.5px 0 0 rgba(0,255,240,0.8),0 2px 5px rgba(0,0,0,0.9) !important;}
+.price,.prod .price{color:#FFE600 !important;-webkit-text-stroke:0.6px #fff !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;}
 @keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-1px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
 .wrap h1,.wrap h2{animation:glitch 2.5s infinite !important;}
-/* ILANGIN GARIS PANJANG SI BAPAK - BIAR CUMAN KOTAK DALEM YANG ADA GARIS */
 .wrap{border:none !important;box-shadow:none !important;outline:none !important;background:transparent !important;}
 .hex-mini{display:inline-flex;align-items:center;justify-content:center;width:26px;height:28px;font-size:14px;font-weight:900;color:#FFE600 !important;background:rgba(255,230,0,0.2) !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);filter:drop-shadow(0 0 6px #FFE600) !important;margin-right:5px;}
 /* === STACKING + BLUR IN - KOMBO SULTAN === */
 #list{display:flex !important;flex-direction:column !important;gap:18px !important;}
-#list > div,.prod{
-position:sticky !important;
-top:85px !important;
-filter:blur(10px) brightness(0.6) !important;
-opacity:0.5 !important;
-transform:scale(0.94) translateY(30px) !important;
-transition:filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease !important;
-}
-#list > div.in-view,.prod.in-view{
-filter:blur(0px) brightness(1) !important;
-opacity:1 !important;
-transform:scale(1) translateY(0) !important;
-}
+#list > div,.prod{position:sticky !important;top:85px !important;filter:blur(10px) brightness(0.6) !important;opacity:0.5 !important;transform:scale(0.94) translateY(30px) !important;transition:filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease !important;}
+#list > div.in-view,.prod.in-view{filter:blur(0px) brightness(1) !important;opacity:1 !important;transform:scale(1) translateY(0) !important;}
 #list > div:nth-child(1){top:85px !important;z-index:1 !important;}
 #list > div:nth-child(2){top:100px !important;z-index:2 !important;}
 #list > div:nth-child(3){top:115px !important;z-index:3 !important;}
@@ -107,6 +74,36 @@ transform:scale(1) translateY(0) !important;
 #list > div:nth-child(8){top:190px !important;z-index:8 !important;}
 #list > div:nth-child(9){top:205px !important;z-index:9 !important;}
 #list > div:nth-child(10){top:220px !important;z-index:10 !important;}
+/* === HEADER ATAS + DRAWER + SETTING === */
+.topbar{position:sticky !important;top:0 !important;z-index:100 !important;display:flex !important;align-items:center !important;justify-content:space-between !important;padding:10px 12px !important;background:rgba(0,0,0,0.85) !important;backdrop-filter:blur(10px) !important;border-bottom:1px solid rgba(255,230,0,0.4) !important;border-radius:0 0 16px 16px !important;}
+.tbtn{width:42px !important;height:42px !important;font-size:22px !important;background:rgba(255,230,0,0.15) !important;color:#FFE600 !important;border:1px solid #FFE600 !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%) !important;display:flex !important;align-items:center !important;justify-content:center !important;cursor:pointer;}
+.tlogo{font-weight:900 !important;letter-spacing:2px !important;color:#fff !important;text-shadow:0 0 10px #A855F7 !important;font-size:14px !important;}
+.drawer,.setbox{position:fixed !important;top:0 !important;width:270px !important;height:100% !important;background:#0a0a12 !important;z-index:9999 !important;padding:16px !important;transition:0.35s !important;border:1px solid #A855F7 !important;overflow-y:auto;}
+.drawer{left:-290px !important;} .drawer.open{left:0 !important;}
+.setbox{right:-290px !important;} .setbox.open{right:0 !important;}
+.dhead{display:flex !important;justify-content:space-between !important;font-weight:900 !important;color:#FFE600 !important;margin-bottom:14px !important;letter-spacing:1px;}
+.dhead span{cursor:pointer;}
+.drawer button{width:100% !important;text-align:left !important;padding:12px !important;margin-bottom:8px !important;background:rgba(255,255,255,0.06) !important;color:#fff !important;border:1px solid rgba(255,255,255,0.1) !important;border-radius:10px !important;cursor:pointer;font-family:'Baloo 2',sans-serif;font-weight:700;}
+.srow{display:flex !important;justify-content:space-between !important;align-items:center !important;padding:12px 0 !important;border-bottom:1px solid rgba(255,255,255,0.08) !important;color:#fff !important;font-size:14px;}
+.sw{padding:5px 12px !important;border-radius:20px !important;background:#333 !important;color:#fff !important;border:none;cursor:pointer;} .sw.on{background:#FFE600 !important;color:#000 !important;}
+.sbtn{width:100% !important;padding:12px !important;margin-top:12px !important;background:#222 !important;color:#fff !important;border-radius:10px !important;border:none;cursor:pointer;font-weight:700;}
+.sbtn.red{background:#ff2d55 !important;}
+#overlay{position:fixed !important;inset:0 !important;background:rgba(0,0,0,0.6) !important;z-index:9998 !important;display:none !important;} #overlay.show{display:block !important;}
+/* === BOTTOM NAV 5 - TEKS SINGKAT === */
+.bottomnav{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;display:flex !important;justify-content:space-between !important;align-items:flex-end !important;background:rgba(5,0,15,0.95) !important;border-top:1px solid #A855F7 !important;padding:6px 2px 8px !important;z-index:999 !important;backdrop-filter:blur(10px) !important;max-width:480px !important;margin:0 auto !important;}
+.bottomnav button{background:none !important;color:#ccc !important;border:none !important;display:flex !important;flex-direction:column !important;align-items:center !important;font-size:19px !important;gap:1px !important;flex:1 !important;min-width:0 !important;padding:0 !important;cursor:pointer;}
+.bottomnav button span{font-size:9px !important;font-weight:800 !important;letter-spacing:0.5px !important;white-space:nowrap !important;}
+.order-center{transform:translateY(-22px) !important;background:linear-gradient(135deg,#FFE600,#A855F7) !important;color:#000 !important;width:60px !important;height:60px !important;max-width:60px !important;min-width:60px !important;border-radius:50% !important;border:3px solid #0a0a12 !important;box-shadow:0 0 20px #A855F7 !important;font-size:24px !important;justify-content:center !important;flex:none !important;}
+.order-center span{color:#000 !important;font-size:9px !important;}
+.popup{position:fixed !important;left:50% !important;bottom:80px !important;transform:translateX(-50%) translateY(20px) !important;width:92% !important;max-width:380px !important;max-height:70vh !important;overflow:auto !important;background:#0a0a12 !important;border:1px solid #A855F7 !important;border-radius:16px !important;z-index:10000 !important;padding:14px !important;display:none !important;}
+.popup.open{display:block !important;}
+.phead{display:flex !important;justify-content:space-between !important;color:#FFE600 !important;font-weight:900 !important;margin-bottom:10px !important;}
+.phead span{cursor:pointer;}
+.tabs{display:flex !important;gap:6px !important;margin-bottom:10px !important;} .tabs button{flex:1 !important;padding:7px !important;background:#222 !important;color:#fff !important;border-radius:8px !important;font-size:11px !important;border:none;cursor:pointer;} .tabs button.on{background:#FFE600 !important;color:#000 !important;}
+.hist-item{padding:10px !important;background:rgba(255,255,255,0.06) !important;border-radius:10px !important;margin-bottom:8px !important;color:#fff !important;font-size:13px !important;}
+.hist-item small{color:#aaa !important;}
+.tqcard{background:rgba(255,230,0,0.08) !important;border:1px solid rgba(255,230,0,0.3) !important;padding:12px !important;border-radius:12px !important;margin-bottom:10px !important;color:#fff !important;font-size:14px;}
+#overlay2{position:fixed !important;inset:0 !important;background:rgba(0,0,0,0.6) !important;z-index:9999 !important;display:none !important;} #overlay2.show{display:block !important;}
 </style>
 </head>
 <body>
@@ -121,6 +118,11 @@ transform:scale(1) translateY(0) !important;
   </div>
 </div>
 <div class="wrap" style="position:relative; z-index:1;">
+<div class="topbar">
+  <button class="tbtn" onclick="openDrawer()">☰</button>
+  <div class="tlogo">NEXUS STORE</div>
+  <button class="tbtn" onclick="openSet()">⚙</button>
+</div>
 <div class="header" style="flex-direction:column;text-align:center;padding:14px">
 <div class="logo-name">NEXUS STORE</div>
 <div class="logo-sub">DIGITAL MARKETPLACE</div>
@@ -128,36 +130,28 @@ transform:scale(1) translateY(0) !important;
 <div class="badge-live" style="margin-top:8px"><span class="dot"></span> LIVE</div>
 </div>
 <div style="background:#ffffff; border:3px solid #000; box-shadow:5px 5px 0 #000; padding:16px; margin-top:12px; text-align:center; color:#000;">
-
   <div style="font-size:14px; letter-spacing:2px;">✦ ━━━━━━━━━━━ ✦</div>
   <div style="font-family:'Bangers',cursive; font-size:32px; letter-spacing:2px; margin:6px 0 0; line-height:1;">⚡ NEXUS STORE ⚡</div>
   <div style="font-family:'Bangers',cursive; font-size:20px; letter-spacing:2px;">CEPAT. STABIL. TANPA RIBET.</div>
   <div style="display:flex; gap:12px; align-items:center; justify-content:center; background:#fff; border:2px solid #000; padding:10px; margin:14px 0 4px;">
-
   <img id="pp" src="" style="width:72px; height:72px; min-width:72px; border:3px solid #000; box-shadow:3px 3px 0 #FF2D95; object-fit:cover; display:none;">
-
   <div id="ppFallback" style="width:72px; height:72px; min-width:72px; border:3px solid #000; box-shadow:3px 3px 0 #FF2D95; background:#7B2FFF; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Bangers',cursive; font-size:32px;">S</div>
-
   <div style="text-align:left;">
     <div class="halo" id="halo" style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:1px; line-height:1;">Halo, member</div>
     <div id="emailShow" style="font-size:11px; color:#999;"></div>
   </div>
 </div>
   <div style="font-size:14px; letter-spacing:2px; margin:6px 0;">✦ ━━━━━━━━━━━ ✦</div>
-
   <div style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:2px; margin-top:10px;">WELCOME TO</div>
   <div style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:2px;">✦ NEXUS STORE ✦</div>
-
   <p style="font-size:14px; margin:12px 0; text-align:center; line-height:1.5;">
   <b>「 Terima kasih banyak 」</b><br>
   udah mampir dan percaya sama kami.<br>
   Di sini kakak nggak cuma beli produk,<br>
   tapi kakak juga dapet <b>KENYAMANAN</b> dan <b>KEAMANAN.</b>
   </p>
-
   <div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
   <div style="font-family:'Bangers',cursive; font-size:24px; letter-spacing:2px; margin:8px 0;">KEUNGGULAN BELI DI KAMI</div>
-
   <div style="text-align:center; font-size:14px; line-height:1.5;">
     <p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">1. ⚡ SPEED NGEBUT</b><br>Server kami memakai NVMe Gen4 + 1Gbps. Dijamin ngebut, anti lemot, anti ngelag buat bot, web, atau game.</p>
     <p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">2. 🛡️ ANTI DOWN - UPTIME 99.9%</b><br>Server kami dipantau 24 jam nonstop. Kakak bisa tidur tenang, server tetap jalan stabil.</p>
@@ -165,25 +159,20 @@ transform:scale(1) translateY(0) !important;
     <p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">4. 👨‍💼 ADMIN FAST RESPON 24 JAM</b><br>Nggak ada cerita kakak ditidurin admin. Chat dibalas 1-5 menit, dibantu sampai beres.</p>
     <p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">5. 💎 FULL GARANSI</b><br>Kalau server down tanpa sebab, kami ganti! Kakak nggak akan rugi sepeserpun.</p>
   </div>
-
   <div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
   <div style="background:#ffeb3b; border:2px solid #000; padding:10px; margin:10px 0;">
     <div style="font-family:'Bangers',cursive; font-size:24px; letter-spacing:2px;">🔥 PROMO HARI INI 🔥</div>
     <div style="font-weight:700; font-size:14px; line-height:1.5;">Beli VPS 2 GB ke atas :<br>➤ GRATIS Setup VPS sampe Selesai!<br>➤ GRATIS Panel Pterodactyl!</div>
   </div>
   <div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
-
   <p style="font-size:14px; text-align:left; margin-top:10px; line-height:1.5;">
   | Mau order yang mana nih ?<br>
   | Langsung klik aja di bawah,<br>
   | jangan sampe kehabisan slotnya
   </p>
-
   <div style="font-family:'Bangers',cursive; font-size:22px; letter-spacing:1px; margin-top:10px;">「 Salam sukses dari NEXUS STORE 」</div>
   <div style="font-size:14px; margin-top:6px;">✦━━━━━━━━━━━━━━━━━━✦</div>
-
 </div>
-  
 <div class="flash"><b>⚡ FLASH SALE - DISKON 20%</b><br><span style="font-size:12px;font-weight:700">Berakhir dalam:</span><br><div class="count" id="countdown">02:59:59</div></div>
 <div class="card">
 <b style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:1px">🔴 AKTIVITAS LIVE</b>
@@ -210,12 +199,66 @@ transform:scale(1) translateY(0) !important;
 <button class="btn" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button>
 </div>
 </div>
-<div class="bottom">
-<button class="on"><span class="hex-mini">⌂</span> HOME</button>
-<button onclick="alert('Keranjang segera hadir!')"><span class="hex-mini">⊞</span> KERANJANG</button>
-<button onclick="alert('Riwayat pesanan kamu masih kosong!')"><span class="hex-mini">▦</span> PESANAN</button>
-<button onclick="doLogout()"><span class="hex-mini">✕</span> LOGOUT</button>
+<!-- DRAWER KIRI - VERSI RAPI -->
+<div id="drawer" class="drawer">
+  <div class="dhead">MENU <span onclick="closeDrawer()">✕</span></div>
+  <button onclick="filterCat('NOKOS',document.querySelectorAll('.cat button')[4]);closeDrawer()">✦ NOKOS</button>
+  <button onclick="filterCat('UBOT',document.querySelectorAll('.cat button')[3]);closeDrawer()">⬡ UBOT</button>
+  <button onclick="alert('Promo hari ini: VPS 2GB diskon!');closeDrawer()">🔥 PROMO HARI INI</button>
+  <button onclick="alert('Cara order: Pilih produk > Klik Order > Chat Owner!');closeDrawer()">❓ CARA ORDER</button>
+  <button onclick="alert('Testimoni: 1000+ pembeli puas, rating 4.9!');closeDrawer()">⭐ TESTIMONI</button>
 </div>
+<!-- SETTING KANAN - LOGOUT PINDAH KE SINI -->
+<div id="setBox" class="setbox">
+  <div class="dhead">PENGATURAN <span onclick="closeSet()">✕</span></div>
+  <div class="srow"><span>👤 Profil</span><b id="setUname">@member</b></div>
+  <div class="srow"><span>🌙 Mode Gelap</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <div class="srow"><span>🔊 Suara Klik</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <div class="srow"><span>🔔 Notif Promo</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <button class="sbtn" onclick="localStorage.removeItem('nexus_hist');alert('Cache dibersihkan!')">🗑️ HAPUS CACHE</button>
+  <button class="sbtn red" onclick="doLogout()">🚪 LOGOUT</button>
+</div>
+<div id="overlay" onclick="closeDrawer();closeSet()"></div>
+<!-- BOTTOM NAV - 5 TOMBOL FINAL -->
+<div class="bottomnav">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<span>HOME</span></button>
+  <button onclick="openRiwayat()">📜<span>RIWAYAT</span></button>
+  <button class="order-center" onclick="openOrder()">🛒<span>ORDER</span></button>
+  <button onclick="openTq()">💖<span>TQ TO</span></button>
+  <button onclick="openSejarah()">📖<span>SEJARAH</span></button>
+</div>
+<!-- RIWAYAT -->
+<div id="riwayatBox" class="popup">
+  <div class="phead">📜 RIWAYAT KAMU <span onclick="closeAll()">✕</span></div>
+  <div class="tabs">
+    <button onclick="showHist('all',this)" class="on">SEMUA</button>
+    <button onclick="showHist('login',this)">LOGIN</button>
+    <button onclick="showHist('pending',this)">PENDING</button>
+    <button onclick="showHist('selesai',this)">SELESAI</button>
+  </div>
+  <div id="histList"></div>
+  <button class="sbtn" onclick="if(confirm('Hapus semua riwayat?')){localStorage.removeItem('nexus_hist');showHist('all')}">🗑️ HAPUS RIWAYAT</button>
+</div>
+<!-- TQ TO -->
+<div id="tqBox" class="popup">
+  <div class="phead">💖 TQ TO <span onclick="closeAll()">✕</span></div>
+  <div class="tqcard">🙏 <b>ALLAH SWT</b><br><span>Yang kasih rezeki & kesehatan</span></div>
+  <div class="tqcard">👨‍👩‍👧 <b>KELUARGA</b><br><span>Yang selalu support dari 0</span></div>
+  <div class="tqcard">💎 <b>CUSTOMER NEXUS</b><br><span>@SHANXPLD & semua yang udah percaya!</span></div>
+  <div class="tqcard">🤝 <b>RESELLER & PARTNER</b><br><span>Yang bantu gedein store ini</span></div>
+  <div class="tqcard">⚡ <b>TEAM NEXUS STORE</b><br><span>Admin yang 24 jam standby</span></div>
+  <p style="text-align:center;color:#aaa;font-size:12px">Tanpa kalian, Nexus Store bukan apa-apa ❤️</p>
+</div>
+<!-- SEJARAH NEXUS STORE -->
+<div id="sejarahBox" class="popup">
+  <div class="phead">📖 SEJARAH NEXUS <span onclick="closeAll()">✕</span></div>
+  <div class="tqcard">🌱 <b>2023 - AWAL MULA</b><br><span>Berdiri dari 0, jualan dari HP doang. Modal nekat + niat bantu orang yang butuh VPS murah tapi kenceng.</span></div>
+  <div class="tqcard">⚡ <b>2024 - MULAI NAIK</b><br><span>100+ customer pertama! Mulai jual PANEL, NOKOS, UBOT. Banyak yang repeat order.</span></div>
+  <div class="tqcard">🔥 <b>2025 - NEXUS STORE</b><br><span>Resmi jadi NEXUS STORE. 1000+ order selesai. Rating 4.9, CS 24 jam standby.</span></div>
+  <div class="tqcard">🚀 <b>2026 - SEKARANG</b><br><span>Udah jadi toko langganan ribuan orang. Visi: Jadi toko VPS & Panel paling dipercaya di Indo!</span></div>
+  <p style="text-align:center;color:#FFE600;font-size:12px;font-weight:800">DARI 0, BUAT KALIAN ❤️</p>
+</div>
+<div id="overlay2" onclick="closeAll()"></div>
 <script>
 const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
@@ -228,6 +271,7 @@ let supaUsername = localStorage.getItem('zuan_user') || user.email || uname;
 let jam=new Date().getHours();
 let sapa='Selamat Malam'; if(jam<11) sapa='Selamat Pagi'; else if(jam<15) sapa='Selamat Siang'; else if(jam<19) sapa='Selamat Sore';
 document.getElementById('halo').innerText='Halo, '+uname+'!';
+document.getElementById('setUname').innerText=uname;
 function tick(){ let d=new Date(); document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'; }
 setInterval(tick,1000); tick();
 let cdSec = 2*3600 + 59*60 + 59;
@@ -241,7 +285,6 @@ async function loadStatsFromSupabase(){
     if(!data) return;
     let today=new Date().toDateString();
     let todayOrders=data.filter(o=>new Date(o.created_at).toDateString()===today);
-    let myOrders=data.filter(o=>o.username===supaUsername);
     document.getElementById('orderToday').innerText=todayOrders.length;
     let feed=document.getElementById('feed'); feed.innerHTML='';
     if(todayOrders.length===0){ document.getElementById('emptyFeed').style.display='block'; }
@@ -252,7 +295,6 @@ async function loadStatsFromSupabase(){
   }catch(e){ console.log(e); }
 }
 loadStatsFromSupabase();
-// ===== INI INTINYA BANG: SETIAP MEMBER YANG ONLINE LANGSUNG KEHITUNG =====
 async function heartbeat(){
   let { error } = await supabaseClient.from('online_users').upsert({ username: supaUsername, last_seen: new Date().toISOString() });
   if(error){
@@ -283,9 +325,11 @@ function render(){
     html+='<div class="prod"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.spec+'<br>Kategori: '+p.cat+'</p><div class="price">Rp '+p.price.toLocaleString('id-ID')+'</div><button class="btn" onclick="order(\''+p.name+'\','+p.price+')">🛒 ORDER SEKARANG</button></div>';
   });
   document.getElementById('list').innerHTML=html;
+  observeCards();
 }
-function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); render(); }
+function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); render(); }
 async function order(n,p){
+  addHist('pending','Order '+n+' - Pending');
   let { error } = await supabaseClient.from('orders').insert([{ username: supaUsername, produk: n, harga: p, status: 'pending' }]);
   if(error){ alert('Gagal order: '+error.message); return; }
   loadStatsFromSupabase();
@@ -293,13 +337,12 @@ async function order(n,p){
   window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank');
 }
 async function doLogout(){
+  addHist('login','Logout dari Nexus Store');
   await supabaseClient.from('online_users').delete().eq('username', supaUsername);
   localStorage.removeItem('nexus_user'); localStorage.removeItem('user'); localStorage.removeItem('zuan_user'); location.href='index.html';
 }
 render();
-
 try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
-
 // BLUR IN + STACKING - VERSI FIX
 function observeCards(){
   const cards = document.querySelectorAll('#list > div, .prod');
@@ -310,8 +353,31 @@ function observeCards(){
     });
   },{threshold:0.4});
   cards.forEach(c=>obs.observe(c));
+  }
+  observeCards();
+// DRAWER + SETTING
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function openSet(){document.getElementById('setBox').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeSet(){document.getElementById('setBox').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+// RIWAYAT - RECORD SEMUA
+function addHist(type, teks){
+  let h = JSON.parse(localStorage.getItem('nexus_hist')||'[]');
+  h.unshift({type:type, teks:teks, time:new Date().toLocaleString('id-ID')});
+  localStorage.setItem('nexus_hist', JSON.stringify(h.slice(0,50)));
 }
-observeCards();
+function showHist(filter, btn){
+  if(btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); }
+  let h = JSON.parse(localStorage.getItem('nexus_hist')||'[]');
+  let f = filter==='all' ? h : h.filter(x=>x.type===filter || (filter==='pending' && x.type.includes('pending')) || (filter==='selesai' && x.type.includes('selesai')));
+  document.getElementById('histList').innerHTML = f.length ? f.map(x=>`<div class="hist-item">📋 ${x.teks}<br><small>${x.time} • ${x.type.toUpperCase()}</small></div>`).join('') : '<p style="color:#aaa;text-align:center">Belum ada riwayat</p>';
+}
+function openRiwayat(){ showHist('all'); document.getElementById('riwayatBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
+function openTq(){ document.getElementById('tqBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
+function openSejarah(){ document.getElementById('sejarahBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
+function closeAll(){ document.querySelectorAll('.popup').forEach(p=>p.classList.remove('open')); document.getElementById('overlay2').classList.remove('show'); }
+function openOrder(){ let el=document.getElementById('list'); if(el) window.scrollTo({top:el.offsetTop-100, behavior:'smooth'}); addHist('pending','Klik tombol ORDER - Lihat katalog'); }
+addHist('login','Login ke Nexus Store');
 </script>
 </body>
 </html>

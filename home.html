@@ -670,5 +670,29 @@ goRincian = function(){
   },50);
 }
 </script>
+<!-- FIX PINDAH HALAMAN -->
+<style>
+body.mode-vps > *:not(#page-vps):not(script):not(style){display:none !important}
+body.mode-vps #page-vps{display:block !important}
+body.mode-home > *:not(#page-home):not(script):not(style){display:block}
+</style>
+<script>
+// TIMPA showPage LAMA
+function showPage(p){
+  document.body.classList.remove('mode-vps','mode-home');
+  document.body.classList.add('mode-'+p);
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  let t=document.getElementById('page-'+p);
+  if(t) t.classList.add('active');
+  window.scrollTo(0,0);
+}
+function backHome(){
+  document.body.classList.remove('mode-vps');
+  document.body.classList.add('mode-home');
+  showPage('home');
+  let l=document.getElementById('list');
+  if(l) l.style.display='block';
+}
+</script>
 </body>
 </html>

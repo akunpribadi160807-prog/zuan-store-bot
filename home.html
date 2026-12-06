@@ -44,7 +44,17 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 </style>
 </head>
 <body>
-<div class="wrap">
+<video autoplay muted loop playsinline style="position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1;">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+<div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,246,214,0.55); z-index:0;"></div>
+<div style="position:fixed; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; z-index:0; pointer-events:none;">
+  <div style="text-align:center; opacity:0.30;">
+    <div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#A855F7; letter-spacing:4px; text-shadow:0 0 20px #A855F7;">NEXUS</div>
+    <div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#fff; letter-spacing:8px; text-shadow:0 0 20px #fff;">STORE</div>
+  </div>
+</div>
+<div class="wrap" style="position:relative; z-index:1;">
 <div class="header" style="flex-direction:column;text-align:center;padding:14px">
 <div class="logo-name">NEXUS STORE</div>
 <div class="logo-sub">DIGITAL MARKETPLACE</div>

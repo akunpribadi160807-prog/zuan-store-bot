@@ -159,7 +159,6 @@ let supaUsername = localStorage.getItem('zuan_user') || user.email || uname;
 let jam=new Date().getHours();
 let sapa='Selamat Malam'; if(jam<11) sapa='Selamat Pagi'; else if(jam<15) sapa='Selamat Siang'; else if(jam<19) sapa='Selamat Sore';
 document.getElementById('halo').innerText='Halo, '+uname+'!';
-document.getElementById('sapa').innerText=sapa+', mau order apa hari ini? ⚡';
 function tick(){ let d=new Date(); document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'; }
 setInterval(tick,1000); tick();
 let cdSec = 2*3600 + 59*60 + 59;

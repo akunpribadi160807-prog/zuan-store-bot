@@ -82,6 +82,31 @@ text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;
 /* ILANGIN GARIS PANJANG SI BAPAK - BIAR CUMAN KOTAK DALEM YANG ADA GARIS */
 .wrap{border:none !important;box-shadow:none !important;outline:none !important;background:transparent !important;}
 .hex-mini{display:inline-flex;align-items:center;justify-content:center;width:26px;height:28px;font-size:14px;font-weight:900;color:#FFE600 !important;background:rgba(255,230,0,0.2) !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);filter:drop-shadow(0 0 6px #FFE600) !important;margin-right:5px;}
+/* === STACKING + BLUR IN - KOMBO SULTAN === */
+#list{display:flex !important;flex-direction:column !important;gap:18px !important;}
+#list > div,.prod{
+position:sticky !important;
+top:85px !important;
+filter:blur(10px) brightness(0.6) !important;
+opacity:0.5 !important;
+transform:scale(0.94) translateY(30px) !important;
+transition:filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease !important;
+}
+#list > div.in-view,.prod.in-view{
+filter:blur(0px) brightness(1) !important;
+opacity:1 !important;
+transform:scale(1) translateY(0) !important;
+}
+#list > div:nth-child(1){top:85px !important;z-index:1 !important;}
+#list > div:nth-child(2){top:100px !important;z-index:2 !important;}
+#list > div:nth-child(3){top:115px !important;z-index:3 !important;}
+#list > div:nth-child(4){top:130px !important;z-index:4 !important;}
+#list > div:nth-child(5){top:145px !important;z-index:5 !important;}
+#list > div:nth-child(6){top:160px !important;z-index:6 !important;}
+#list > div:nth-child(7){top:175px !important;z-index:7 !important;}
+#list > div:nth-child(8){top:190px !important;z-index:8 !important;}
+#list > div:nth-child(9){top:205px !important;z-index:9 !important;}
+#list > div:nth-child(10){top:220px !important;z-index:10 !important;}
 </style>
 </head>
 <body>
@@ -272,7 +297,21 @@ async function doLogout(){
   localStorage.removeItem('nexus_user'); localStorage.removeItem('user'); localStorage.removeItem('zuan_user'); location.href='index.html';
 }
 render();
+
 try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+
+// BLUR IN + STACKING - VERSI FIX
+function observeCards(){
+  const cards = document.querySelectorAll('#list > div, .prod');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+      else{ e.target.classList.remove('in-view'); }
+    });
+  },{threshold:0.4});
+  cards.forEach(c=>obs.observe(c));
+}
+observeCards();
 </script>
 </body>
 </html>

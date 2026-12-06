@@ -221,7 +221,9 @@ body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1p
 <button onclick="filterCat('UBOT',this)">UBOT</button>
 <button onclick="filterCat('NOKOS',this)">NOKOS</button>
 </div>
-<div id="list"></div>
+<div id="page-home" class="page active">
+  <div id="list"></div>
+</div>
 <!-- BAGIAN VPS DETAIL - LANGKAH 1 -->
 <div id="vpsSection" style="display:none; margin-top:20px;">
   <h2 style="text-align:center;">⚙️ PILIH VPS</h2>
@@ -470,11 +472,11 @@ heartbeat();
 setInterval(heartbeat, 5000);
 window.addEventListener('beforeunload', ()=>{ supabaseClient.from('online_users').delete().eq('username', supaUsername); });
 let products=[
-{name:'VPS 2GB RAM',cat:'VPS',spec:'RAM 2GB / 2 CPU / 40GB SSD',price:25000,tag:'🔥 BEST SELLER'},
-{name:'VPS 4GB RAM',cat:'VPS',spec:'RAM 4GB / 4 CPU / 80GB SSD',price:45000,tag:'⚡ LAKU KERAS'},
-{name:'Panel Pterodactyl',cat:'PANEL',spec:'Unlimited RAM / Anti Delay',price:10000,tag:'💎 MURAH'},
-{name:'Ubot Premium',cat:'UBOT',spec:'Userbot Telegram 1 Bulan',price:15000,tag:'🔥 BEST SELLER'},
-{name:'Nokos Indo',cat:'NOKOS',spec:'Nomor Kosong Siap Pakai',price:5000,tag:'🆕 BARU'},
+{name:'PAKET VPS',cat:'VPS',spec:'',price:'',tag:''},
+{name:'PANEL PTERO LEGAL',cat:'PANEL',spec:'',price:'',tag:''},
+{name:'PANEL PTERO',cat:'PANEL',spec:'',price:'',tag:''},
+{name:'UBOT PREMIUM',cat:'UBOT',spec:'',price:'',tag:''},
+{name:'NOKOS INDO',cat:'NOKOS',spec:'',price:'',tag:''},
 ];
 let curCat='ALL';
 function render(){
@@ -584,6 +586,89 @@ renderPlaylist();
   <div id="listLagu"></div>
   <button class="lagu-stop" onclick="stopMusik()">■ STOP MUSIK</button>
 </div>
+<!-- LANGKAH 7 - SISTEM PINDAH HALAMAN (1 FILE) -->
+<style>
+.page{display:none}
+.page.active{display:block}
+.btn-back{background:#333 !important; margin-bottom:10px}
+</style>
 
+<script>
+// SEMBUNYIIN SEMUA HALAMAN, TAMPILIN 1 DOANG
+function showPage(p){
+  // Sembunyiin semua page
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  // Sembunyiin section lama biar gak numpuk
+  ['vpsSection','rakitSection','rincianSection'].forEach(id=>{
+    let e=document.getElementById(id); if(e) e.style.display='none';
+  });
+  // Tampilin yang dipilih
+  let target=document.getElementById('page-'+p);
+  if(target){ target.classList.add('active'); }
+  window.scrollTo(0,0);
+}
+function backHome(){
+  showPage('home');
+  document.getElementById('list').style.display='block';
+}
+
+// OVERRIDE - VPS JADI HALAMAN SENDIRI
+let showVPS_asli = showVPS;
+showVPS = function(){
+  document.getElementById('list').style.display='none';
+  // Bikin halaman VPS kalo belum ada
+  if(!document.getElementById('page-vps')){
+    let d=document.createElement('div');
+    d.id='page-vps'; d.className='page';
+    d.innerHTML='<button class="btn btn-back" onclick="backHome()">⬅️ KEMBALI KE HOME</button><div id="vpsPageIsi"></div>';
+    document.body.appendChild(d);
+  }
+  showPage('vps');
+  showVPS_asli();
+  document.getElementById('vpsSection').style.display='block';
+  document.getElementById('vpsSection').classList.add('active');
+  document.getElementById('vpsPageIsi').appendChild(document.getElementById('vpsSection'));
+  // Pindahin list VPS ke dalam page
+  document.getElementById('vpsPageIsi').appendChild(document.getElementById('vpsList'));
+}
+
+// OVERRIDE - RAKIT JADI HALAMAN SENDIRI
+let goRakit_asli = goRakit;
+goRakit = function(){
+  goRakit_asli();
+  setTimeout(()=>{
+    document.getElementById('page-vps').classList.remove('active');
+    document.getElementById('vpsSection').style.display='none';
+    if(!document.getElementById('page-rakit')){
+      let d=document.createElement('div');
+      d.id='page-rakit'; d.className='page';
+      d.innerHTML='<button class="btn btn-back" onclick="showPage(\'vps\');document.getElementById(\'vpsSection\').style.display=\'block\'">⬅️ KEMBALI KE PILIH VPS</button><div id="rakitPageIsi"></div>';
+      document.body.appendChild(d);
+    }
+    showPage('rakit');
+    document.getElementById('rakitSection').style.display='block';
+    document.getElementById('rakitPageIsi').appendChild(document.getElementById('rakitSection'));
+  },50);
+}
+
+// OVERRIDE - RINCIAN JADI HALAMAN SENDIRI
+let goRincian_asli = goRincian;
+goRincian = function(){
+  goRincian_asli();
+  setTimeout(()=>{
+    document.getElementById('page-rakit').classList.remove('active');
+    document.getElementById('rakitSection').style.display='none';
+    if(!document.getElementById('page-rincian')){
+      let d=document.createElement('div');
+      d.id='page-rincian'; d.className='page';
+      d.innerHTML='<button class="btn btn-back" onclick="showPage(\'rakit\');document.getElementById(\'rakitSection\').style.display=\'block\'">⬅️ KEMBALI KE RAKIT</button><div id="rincianPageIsi"></div>';
+      document.body.appendChild(d);
+    }
+    showPage('rincian');
+    document.getElementById('rincianSection').style.display='block';
+    document.getElementById('rincianPageIsi').appendChild(document.getElementById('rincianSection'));
+  },50);
+}
+</script>
 </body>
 </html>

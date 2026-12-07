@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS STORE - PANEL PTERO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:110px}
+.wrap{max-width:480px;margin:0 auto}
+.header{background:#fff;border:3px solid #000;padding:16px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo-name{font-family:'Bangers',cursive;font-size:30px;text-shadow:2px 2px 0 #E9D5FF,3px 3px 0 #000}
+.logo-sub{font-size:10px;font-weight:800;letter-spacing:2px;color:#7B2FFF}
+.badge-live{background:#FF2D95;color:#fff;border:2px solid #000;padding:4px 10px;font-family:'Bangers',cursive;font-size:14px}
+.dot{width:9px;height:9px;background:#00FF88;border:2px solid #000;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.card{background:#fff;border:3px solid #000;padding:16px;margin-top:14px}
+.clock{font-family:'Bangers',cursive;font-size:20px;background:#000;color:#00FF88;display:inline-block;padding:5px 12px;margin-top:8px}
+.prod{border:3px solid #000;background:#fff;padding:14px;margin-top:12px}
+.prod .tag{background:#FF2D95;color:#fff;font-family:'Bangers',cursive;padding:2px 10px;font-size:13px;display:inline-block}
+.prod h3{font-family:'Bangers',cursive;font-size:22px;margin-top:8px}
+.prod p{font-size:12px;color:#555;font-weight:600}
+.btn{width:100%;padding:11px;border:3px solid #000;font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;cursor:pointer;margin-top:10px;background:linear-gradient(90deg,#FF2D95,#FF6AB0);color:#fff;display:block;text-align:center;text-decoration:none}
+.btn-back{background:#333 !important}
+.wrap,.wrap div,.card,.prod,.header{background:transparent !important;border:none !important;box-shadow:none !important}
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b,.prod h3{color:#fff !important;text-shadow:0 0 12px #A855F7,0 2px 6px rgba(0,0,0,0.9) !important}
+.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;text-shadow:0 2px 6px rgba(0,0,0,0.9) !important}
+.btn,.prod .btn{background:linear-gradient(135deg,#A855F7,#7B2FFF) !important;color:#fff !important;border:none !important;box-shadow:0 0 20px rgba(168,85,247,0.9) !important}
+.wrap,.wrap>div,.card,.prod,.header{border:2px solid rgba(0,255,240,0.9) !important;border-radius:22px !important;box-shadow:0 0 14px rgba(0,255,240,0.6) !important;background:transparent !important}
+.wrap>div:nth-child(even),.prod:nth-child(even){border-color:#FFE600 !important;box-shadow:0 0 14px rgba(255,230,0,0.7) !important}
+.wrap>div:nth-child(odd),.prod:nth-child(odd){border-color:#FF00E5 !important;box-shadow:0 0 14px rgba(255,0,229,0.7) !important}
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{color:#fff !important;-webkit-text-stroke:1px #FFE600 !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7 !important}
+@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-1px,1px)}40%{transform:translate(1px,-1px)}}
+.wrap h1,.wrap h2{animation:glitch 2.5s infinite !important}
+@property --a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+.prod,.card,.header{position:relative !important;overflow:visible !important}
+.prod::before,.card::before,.header::before{content:'' !important;position:absolute !important;inset:-2px !important;border-radius:22px !important;padding:2px !important;background:conic-gradient(from var(--a),#00FFF0 0%,#FFE600 25%,#FF00E5 50%,#A855F7 75%,#00FFF0 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;animation:drawSpin 4s linear infinite !important;pointer-events:none !important;z-index:1 !important}
+@keyframes drawSpin{from{--a:0deg}to{--a:360deg}}
+.prod>*,.card>*,.header>*{position:relative !important;z-index:2 !important}
+input{width:90%;padding:12px;margin:6px 0;border-radius:10px;border:2px solid #A855F7;background:#111;color:#fff;font-weight:700}
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(0,0,0,0.85);border-radius:0 0 16px 16px}
+.tbtn{width:42px;height:42px;font-size:22px;background:rgba(255,230,0,0.15);color:#FFE600;border:1px solid #FFE600;cursor:pointer}
+.tlogo{font-weight:900;color:#fff;font-size:14px}
+#panelList{display:flex;flex-direction:column;gap:18px}
+#panelList>div,.prod{position:sticky;top:85px;filter:blur(10px) brightness(0.6);opacity:0.5;transform:scale(0.94) translateY(30px);transition:0.6s}
+#panelList>div.in-view,.prod.in-view{filter:blur(0) brightness(1);opacity:1;transform:scale(1)}
+</style>
+</head>
+<body>
+<video autoplay muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1"><source src="bg.mp4" type="video/mp4"></video>
+<div class="wrap" style="position:relative;z-index:1">
+<div class="topbar"><button class="tbtn" onclick="location.href='home.html'">⬅</button><div class="tlogo">NEXUS - PANEL PTERO</div><button class="tbtn" onclick="location.href='home.html'">🏠</button></div>
+<a href="home.html" class="btn btn-back" style="margin-bottom:14px">⬅️ KEMBALI KE HOME</a>
+<div class="header" style="flex-direction:column;text-align:center"><div class="logo-name">NEXUS STORE</div><div class="logo-sub">PANEL PTERO</div><div class="clock" id="clock">00:00:00 WIB</div><div class="badge-live" style="margin-top:8px"><span class="dot"></span> LIVE - MURAH MERIAH</div></div>
+<div class="card" style="text-align:center"><h2 style="font-family:'Bangers',cursive;font-size:28px">⚡ PANEL PTERO</h2><p style="font-size:13px">Panel murah buat bot / server!<br>Klik panelnya, muncul harga + masa aktif kaya VPS!</p><div style="margin-top:8px">✦ ━━━━━━━━━━━ ✦</div><p style="font-size:13px;margin-top:8px">✅ Harga Pelajar ✅ Aktif Cepat ✅ Admin 24 Jam</p></div>
+<div id="panelList"></div>
+<div id="rincianSection" class="card" style="display:none;text-align:center"><h2>🧾 RINCIAN ORDER</h2><div id="rincianBox"></div></div>
+<a href="home.html" class="btn btn-back" style="margin-top:16px">⬅️ KEMBALI KE HOME</a>
+<div class="card" style="text-align:center"><b>BUTUH YANG LAIN?</b><p style="font-size:12px;margin-top:6px">Chat owner langsung!</p><button class="btn" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button></div>
+</div>
+<script>
+function tick(){let d=new Date();let el=document.getElementById('clock');if(el)el.innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'}setInterval(tick,1000);tick();
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
+// HARGA PANEL BIASA - MURAH BUAT NARIK BOCIL, TETEP CUAN!
+let panelData=[
+ {name:'PANEL 1GB', ram:'1 GB', cpu:'30%', disk:'1 GB', harga:{1:500,3:1200,5:2000,7:2500,14:4500,30:8000}},
+ {name:'PANEL 2GB', ram:'2 GB', cpu:'50%', disk:'2 GB', harga:{1:800,3:2000,5:3000,7:4000,14:7000,30:12000}},
+ {name:'PANEL 3GB', ram:'3 GB', cpu:'70%', disk:'3 GB', harga:{1:1000,3:2500,5:4000,7:5000,14:9000,30:15000}},
+ {name:'PANEL 4GB', ram:'4 GB', cpu:'100%', disk:'4 GB', harga:{1:1500,3:3500,5:5000,7:7000,14:12000,30:18000}},
+ {name:'PANEL 5GB', ram:'5 GB', cpu:'120%', disk:'5 GB', harga:{1:2000,3:4500,5:6500,7:8500,14:15000,30:22000}},
+ {name:'PANEL 7GB', ram:'7 GB', cpu:'160%', disk:'7 GB', harga:{1:2500,3:5500,5:8000,7:11000,14:19000,30:28000}},
+ {name:'PANEL 9GB', ram:'9 GB', cpu:'200%', disk:'9 GB', harga:{1:3000,3:7000,5:10000,7:14000,14:24000,30:35000}},
+ {name:'PANEL UNLI', ram:'UNLIMITED', cpu:'UNLIMITED', disk:'UNLIMITED', harga:{1:5000,3:10000,5:15000,7:20000,14:35000,30:50000}},
+];
+let pilihPanel=null,pilihHari=null;
+function showPanel(){let html='';panelData.forEach((v,i)=>{html+='<div class="prod"><span class="tag">PANEL</span><h3>'+v.name+'</h3><p>RAM: '+v.ram+' / CPU: '+v.cpu+' / Disk: '+v.disk+'<br>Murah Meriah - Mulai Rp '+v.harga[1].toLocaleString('id-ID')+'</p><button class="btn" onclick="pilihPaket('+i+')">PILIH '+v.name+'</button><div id="durasi-'+i+'"></div></div>'});document.getElementById('panelList').innerHTML=html;observeCards()}
+function pilihPaket(i){
+  pilihPanel=i; pilihHari=null;
+  let v=panelData[i];
+  let h='';
+  // SAMA KAYA VPS: 1,3,5,7,14,30 HARI!
+  [1,3,5,7,14,30].forEach(d=>{
+    h+='<button class="btn" style="margin:3px" onclick="pilihDurasi('+d+','+i+')">'+d+' Hari - Rp '+v.harga[d].toLocaleString('id-ID')+'</button>';
+  });
+  document.getElementById('durasi-'+i).innerHTML='<div style="margin-top:10px"><b>PILIH MASA AKTIF '+v.name+':</b><br>'+h+'</div>';
+}
+function pilihDurasi(d,i){pilihHari=d;let v=panelData[i];document.getElementById('durasi-'+i).innerHTML='<div style="margin-top:10px;background:#111;padding:10px;border-radius:10px"><b>'+v.name+' - '+d+' Hari</b><br>Harga: Rp '+v.harga[d].toLocaleString('id-ID')+'<br><br><button class="btn" onclick="goRincian()">➡️ LIHAT RINCIAN ORDER</button></div>'}
+function goRincian(){let v=panelData[pilihPanel];document.getElementById('rincianSection').style.display='block';document.getElementById('rincianSection').scrollIntoView({behavior:'smooth'});document.getElementById('rincianBox').innerHTML='<div style="text-align:left;background:#222;padding:12px;border-radius:10px"><b>Paket:</b> '+v.name+'<br><b>RAM:</b> '+v.ram+'<br><b>CPU:</b> '+v.cpu+'<br><b>Disk:</b> '+v.disk+'<br><b>Masa Aktif:</b> '+pilihHari+' Hari<br><b>Harga:</b> Rp '+v.harga[pilihHari].toLocaleString('id-ID')+'<br></div><br><button class="btn btn-back" onclick="document.getElementById(\'rincianSection\').style.display=\'none\'">⬅️ BACK</button><button class="btn" onclick="goBayar()">✅ YA, BAYAR</button><div id="bayarBox"></div>'}
+function goBayar(){document.getElementById('bayarBox').innerHTML='<br><div style="background:#222;padding:12px;border-radius:10px"><b>ISI DATA PANEL:</b><br><br><input id="userPanel" placeholder="Username Panel"><br><input id="passPanel" type="password" placeholder="Password Panel"><br><br><button class="btn" onclick="kunciOrder()">🔒 KUNCI ORDER</button></div>'}
+function kunciOrder(){let u=document.getElementById('userPanel').value;let p=document.getElementById('passPanel').value;if(!u||!p){alert('Isi Username + Password dulu bang!');return}let v=panelData[pilihPanel];document.getElementById('bayarBox').innerHTML='<br><div style="background:green;padding:12px;border-radius:10px"><b>✅ ORDER DIKUNCI!</b><br><br>Paket: '+v.name+'<br>Masa Aktif: '+pilihHari+' Hari<br>Username: '+u+'<br>Harga: Rp '+v.harga[pilihHari].toLocaleString('id-ID')+'<br><br>Silahkan lanjut ke Pembayaran!</div>'}
+function observeCards(){const cards=document.querySelectorAll('#panelList > div, .prod');const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in-view');else x.target.classList.remove('in-view')})},{threshold:0.4});cards.forEach(c=>obs.observe(c))}
+showPanel();
+</script>
+</body>
+</html>

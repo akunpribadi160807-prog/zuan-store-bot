@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS STORE - VPS</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:110px}
+.wrap{max-width:480px;margin:0 auto}
+.header{background:#fff;background-image:linear-gradient(90deg,#7B2FFF 0 18px,transparent 18px);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 14px 14px 26px;display:flex;justify-content:space-between;align-items:center}
+.logo-name{font-family:'Bangers',cursive;font-size:30px;letter-spacing:1px;text-shadow:2px 2px 0 #E9D5FF,3px 3px 0 #000;line-height:1}
+.logo-sub{font-size:10px;font-weight:800;letter-spacing:2px;color:#7B2FFF}
+.badge-live{background:#FF2D95;color:#fff;border:2px solid #000;padding:4px 10px;font-family:'Bangers',cursive;letter-spacing:1px;font-size:14px;box-shadow:2px 2px 0 #000}
+.dot{width:9px;height:9px;background:#00FF88;border:2px solid #000;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.card{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;margin-top:14px}
+.halo{font-family:'Bangers',cursive;font-size:26px;letter-spacing:1px}
+.sub{font-size:12px;color:#555;font-weight:600}
+.clock{font-family:'Bangers',cursive;font-size:20px;background:#000;color:#00FF88;display:inline-block;padding:5px 12px;letter-spacing:2px;margin-top:8px}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:5px 2px;margin-top:14px}
+.cat button{white-space:nowrap;border:3px solid #000;background:#fff;padding:7px 14px;font-family:'Bangers',cursive;letter-spacing:1px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.prod{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:14px;margin-top:12px;text-align:left}
+.prod .tag{background:#FF2D95;color:#fff;font-family:'Bangers',cursive;padding:2px 10px;font-size:13px;letter-spacing:1px;display:inline-block}
+.prod h3{font-family:'Bangers',cursive;font-size:22px;letter-spacing:1px;margin-top:8px}
+.prod p{font-size:12px;color:#555;font-weight:600}
+.price{font-size:18px;font-weight:800;color:#7B2FFF;margin-top:6px}
+.btn{width:100%;padding:11px;border:3px solid #000;font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;cursor:pointer;margin-top:10px;background:linear-gradient(90deg,#FF2D95,#FF6AB0);color:#fff;box-shadow:3px 3px 0 #000;display:block;text-align:center;text-decoration:none}
+.btn-back{background:#333 !important}
+.wrap,.wrap div,.wrap section,.wrap header,.wrap main,.card,.stat,.prod,.header,.hero,.box,.section,.cat button{background:transparent !important;background-image:none !important;border:none !important;outline:none !important;box-shadow:none !important;backdrop-filter:none !important;}
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b,.prod h3{color:#fff !important;text-shadow:0 0 12px #A855F7,0 2px 6px rgba(0,0,0,0.9) !important;}
+.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;text-shadow:0 2px 6px rgba(0,0,0,0.9),0 0 8px rgba(168,85,247,0.6) !important;}
+.price,.prod .price{color:#D8B4FE !important;text-shadow:0 0 14px #A855F7,0 2px 4px rgba(0,0,0,0.9) !important;}
+.btn,.prod .btn{background:linear-gradient(135deg,#A855F7,#7B2FFF) !important;color:#fff !important;border:none !important;box-shadow:0 0 20px rgba(168,85,247,0.9) !important;}
+.wrap,.wrap>div,.wrap section,.wrap header,.card,.stat,.prod,.header,.hero,.box,.section{border:2px solid rgba(0,255,240,0.9) !important;border-radius:22px !important;box-shadow:0 0 14px rgba(0,255,240,0.6),inset 0 0 14px rgba(0,255,240,0.25) !important;background:transparent !important;}
+.wrap>div:nth-child(even),.prod:nth-child(even){border-color:#FFE600 !important;box-shadow:0 0 14px rgba(255,230,0,0.7),inset 0 0 14px rgba(255,230,0,0.25) !important;}
+.wrap>div:nth-child(odd),.prod:nth-child(odd){border-color:#FF00E5 !important;box-shadow:0 0 14px rgba(255,0,229,0.7),inset 0 0 14px rgba(255,0,229,0.25) !important;}
+.cat button,.btn,.prod .btn{border-radius:20px !important;}
+.cat button{border:2px solid #FFE600 !important;box-shadow:0 0 10px rgba(255,230,0,0.6) !important;}
+.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{color:#fff !important;-webkit-text-stroke:1px #FFE600 !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7,0 3px 6px rgba(0,0,0,0.9) !important;}
+.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;-webkit-text-stroke:0.4px rgba(0,255,240,0.9) !important;text-shadow:1.5px 0 0 rgba(255,0,229,0.8),-1.5px 0 0 rgba(0,255,240,0.8),0 2px 5px rgba(0,0,0,0.9) !important;}
+.price,.prod .price{color:#FFE600 !important;-webkit-text-stroke:0.6px #fff !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;}
+@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-1px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
+.wrap h1,.wrap h2{animation:glitch 2.5s infinite !important;}
+.wrap{border:none !important;box-shadow:none !important;outline:none !important;background:transparent !important;}
+#vpsList{display:flex !important;flex-direction:column !important;gap:18px !important;}
+#vpsList > div,.prod{position:sticky !important;top:85px !important;filter:blur(10px) brightness(0.6) !important;opacity:0.5 !important;transform:scale(0.94) translateY(30px) !important;transition:filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease !important;}
+#vpsList > div.in-view,.prod.in-view{filter:blur(0px) brightness(1) !important;opacity:1 !important;transform:scale(1) translateY(0) !important;}
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.prod, .card, .header { position: relative !important; overflow: visible !important; }
+.prod::before, .card::before, .header::before { content: '' !important; position: absolute !important; inset: -2px !important; border-radius: 22px !important; padding: 2px !important; background: conic-gradient(from var(--a), #00FFF0 0%, #FFE600 25%, #FF00E5 50%, #A855F7 75%, #00FFF0 100%) !important; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important; -webkit-mask-composite: xor !important; mask-composite: exclude !important; animation: drawSpin 4s linear infinite !important; pointer-events: none !important; z-index: 1 !important; }
+@keyframes drawSpin { from { --a: 0deg; } to { --a: 360deg; } }
+.prod > *, .card > *, .header > * { position: relative !important; z-index: 2 !important; }
+input{width:90%;padding:12px;margin:6px 0;border-radius:10px;border:2px solid #A855F7;background:#111;color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700}
+.topbar{position:sticky !important;top:0 !important;z-index:100 !important;display:flex !important;align-items:center !important;justify-content:space-between !important;padding:10px 12px !important;background:rgba(0,0,0,0.85) !important;backdrop-filter:blur(10px) !important;border-bottom:1px solid rgba(255,230,0,0.4) !important;border-radius:0 0 16px 16px !important;}
+.tbtn{width:42px !important;height:42px !important;font-size:22px !important;background:rgba(255,230,0,0.15) !important;color:#FFE600 !important;border:1px solid #FFE600 !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%) !important;display:flex !important;align-items:center !important;justify-content:center !important;cursor:pointer;}
+.tlogo{font-weight:900 !important;letter-spacing:2px !important;color:#fff !important;text-shadow:0 0 10px #A855F7 !important;font-size:14px !important;}
+</style>
+</head>
+<body>
+<video autoplay muted loop playsinline style="position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1;"><source src="bg.mp4" type="video/mp4"></video>
+<div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,246,214,0.15); z-index:0;"></div>
+<div style="position:fixed; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; z-index:0; pointer-events:none;"><div style="text-align:center; opacity:0.30;"><div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#A855F7; letter-spacing:4px; text-shadow:0 0 20px #A855F7;">NEXUS</div><div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#fff; letter-spacing:8px; text-shadow:0 0 20px #fff;">STORE</div></div></div>
+<div class="wrap" style="position:relative; z-index:1;">
+<div class="topbar"><button class="tbtn" onclick="location.href='home.html'">⬅</button><div class="tlogo">NEXUS STORE - VPS</div><button class="tbtn" onclick="location.href='home.html'">🏠</button></div>
+<a href="home.html" class="btn btn-back" style="margin-bottom:14px">⬅️ KEMBALI KE HOME</a>
+<div class="header" style="flex-direction:column;text-align:center;padding:14px"><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div><div class="clock" id="clock" style="margin-top:8px">00:00:00 WIB</div><div class="badge-live" style="margin-top:8px"><span class="dot"></span> LIVE</div></div>
+<div class="card" style="text-align:center"><h2 style="font-family:'Bangers',cursive;font-size:28px;letter-spacing:2px">⚙️ PILIH VPS</h2><p style="font-size:13px">Klik VPS nya, pilih durasi, terus RAKIT SERVER!</p><div style="font-size:14px;margin-top:8px">✦ ━━━━━━━━━━━ ✦</div><p style="font-size:13px;margin-top:8px">Server NVMe Gen4 + 1Gbps<br>Anti lemot, anti ngelag, garansi full!</p></div>
+<div id="vpsList"></div>
+<div id="rakitSection" class="card" style="display:none;text-align:center"><h2>⚙️ RAKIT SERVER</h2><div id="rakitBox"></div><br><button class="btn btn-back" onclick="document.getElementById('rakitSection').style.display='none'">⬅️ KEMBALI</button></div>
+<div id="rincianSection" class="card" style="display:none;text-align:center"><h2>🧾 RINCIAN ORDER</h2><div id="rincianBox"></div></div>
+<a href="home.html" class="btn btn-back" style="margin-top:16px">⬅️ KEMBALI KE HOME</a>
+<div class="card" style="text-align:center"><b style="font-family:'Bangers',cursive;font-size:20px">BUTUH YANG LAIN?</b><p class="sub" style="margin-top:6px">Chat owner langsung, fast respon!</p><button class="btn" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button></div>
+</div>
+<script>
+function tick(){ let d=new Date(); let el=document.getElementById('clock'); if(el) el.innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'; } setInterval(tick,1000); tick();
+try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+let vpsData=[
+ {name:'VPS 1GB', vcpu:'1 vCPU', ram:'1 GB', nvme:'20 GB', port:'100 Mbps', harga:{1:2000,3:4000,5:6000,7:9000,14:16000,30:30000}},
+ {name:'VPS 2GB', vcpu:'1 vCPU', ram:'2 GB', nvme:'30 GB', port:'100 Mbps', harga:{1:2500,3:6000,5:9000,7:12000,14:22000,30:42000}},
+ {name:'VPS 4GB', vcpu:'2 vCPU', ram:'4 GB', nvme:'60 GB', port:'200 Mbps', harga:{1:5000,3:11000,5:17000,7:23000,14:44000,30:85000}},
+ {name:'VPS 8GB', vcpu:'4 vCPU', ram:'8 GB', nvme:'100 GB', port:'300 Mbps', harga:{1:9000,3:20000,5:32000,7:43000,14:82000,30:160000}},
+ {name:'VPS 12GB', vcpu:'6 vCPU', ram:'12 GB', nvme:'160 GB', port:'500 Mbps', harga:{1:13000,3:30000,5:48000,7:65000,14:125000,30:245000}},
+ {name:'VPS 16GB', vcpu:'8 vCPU', ram:'16 GB', nvme:'200 GB', port:'500 Mbps', harga:{1:17000,3:39000,5:62000,7:85000,14:162000,30:315000}},
+ {name:'VPS 24GB', vcpu:'12 vCPU', ram:'24 GB', nvme:'300 GB', port:'1 Gbps', harga:{1:25000,3:58000,5:92000,7:125000,14:240000,30:470000}},
+ {name:'VPS 32GB', vcpu:'16 vCPU', ram:'32 GB', nvme:'400 GB', port:'1 Gbps', harga:{1:33000,3:77000,5:122000,7:165000,14:320000,30:630000}},
+];
+let pilihVPS=null, pilihHari=null, pilihLokasi=null, pilihOS=null, pilihVersi=null;
+function showVPS(){
+  let html='';
+  vpsData.forEach((v,i)=>{
+    html+='<div class="prod"><span class="tag">VPS</span><h3>'+v.name+'</h3><p>'+v.vcpu+' / '+v.ram+' / '+v.nvme+'<br>Lokasi: Indonesia / Unlimited / '+v.port+'</p><button class="btn" onclick="pilihPaketVPS('+i+')">PILIH '+v.name+'</button><div id="durasi-'+i+'"></div></div>';
+  });
+  document.getElementById('vpsList').innerHTML=html;
+  observeCards();
+}
+function pilihPaketVPS(i){
+  pilihVPS=i; pilihHari=null;
+  let v=vpsData[i];
+  let h='';
+  [1,3,5,7,14,30].forEach(d=>{
+    h+='<button class="btn" style="margin:3px" onclick="pilihDurasiVPS('+d+','+i+')">'+d+' Hari - Rp '+v.harga[d].toLocaleString('id-ID')+'</button>';
+  });
+  document.getElementById('durasi-'+i).innerHTML='<div style="margin-top:10px"><b>PILIH DURASI '+v.name+':</b><br>'+h+'</div>';
+}
+function pilihDurasiVPS(d,i){
+  pilihHari=d;
+  let v=vpsData[i];
+  document.getElementById('durasi-'+i).innerHTML='<div style="margin-top:10px;background:#111;padding:10px;border-radius:10px"><b>'+v.name+' - '+d+' Hari</b><br>Harga: Rp '+v.harga[d].toLocaleString('id-ID')+'<br><br><button class="btn" onclick="goRakit()">⚙️ RAKIT SERVER</button></div>';
+}
+function goRakit(){
+  let v=vpsData[pilihVPS];
+  document.getElementById('rakitSection').style.display='block';
+  document.getElementById('rakitSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('rakitBox').innerHTML='<b>'+v.name+' - '+pilihHari+' Hari - Rp '+v.harga[pilihHari].toLocaleString('id-ID')+'</b><br><br><b>1. PILIH LOKASI:</b><br><button class="btn" onclick="pilihLokasiVPS(\'Indonesia\')">🇮🇩 Indonesia</button><button class="btn" onclick="pilihLokasiVPS(\'Singapore\')">🇸🇬 Singapore</button><button class="btn" onclick="pilihLokasiVPS(\'USA\')">🇺🇸 USA</button><div id="osBox"></div>';
+}
+function pilihLokasiVPS(lok){
+  pilihLokasi=lok;
+  document.getElementById('osBox').innerHTML='<br><b>Lokasi: '+lok+' ✅</b><br><br><b>2. PILIH OS:</b><br><button class="btn" onclick="pilihOSVPS(\'Ubuntu\')">Ubuntu</button><button class="btn" onclick="pilihOSVPS(\'Debian\')">Debian</button><button class="btn" onclick="pilihOSVPS(\'CentOS\')">CentOS</button><button class="btn" onclick="pilihOSVPS(\'Windows\')">Windows</button><div id="versiBox"></div>';
+}
+function pilihOSVPS(os){
+  pilihOS=os;
+  let versi = os=='Ubuntu' ? ['22.04','20.04'] : os=='Debian' ? ['11','12'] : os=='CentOS' ? ['7','8'] : ['2019','2022'];
+  let h='<br><b>OS: '+os+' ✅</b><br><br><b>3. VERSI OS:</b><br>';
+  versi.forEach(vv=>{ h+='<button class="btn" onclick="pilihVersiVPS(\''+vv+'\')">'+os+' '+vv+'</button> '; });
+  document.getElementById('versiBox').innerHTML=h+'<div id="lanjutBox"></div>';
+}
+function pilihVersiVPS(vv){
+  pilihVersi=vv;
+  document.getElementById('lanjutBox').innerHTML='<br><b>Versi: '+pilihOS+' '+vv+' ✅</b><br><br><button class="btn" onclick="goRincian()">➡️ LIHAT RINCIAN ORDER</button>';
+}
+function goRincian(){
+  let v=vpsData[pilihVPS];
+  document.getElementById('rincianSection').style.display='block';
+  document.getElementById('rincianSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('rincianBox').innerHTML='<div style="text-align:left; background:#222; padding:12px; border-radius:10px"><b>Paket:</b> '+v.name+'<br><b>Spek:</b> '+v.vcpu+' / '+v.ram+' / '+v.nvme+' / '+v.port+'<br><b>Durasi:</b> '+pilihHari+' Hari<br><b>Lokasi:</b> '+pilihLokasi+'<br><b>OS:</b> '+pilihOS+' '+pilihVersi+'<br><b>Harga:</b> Rp '+v.harga[pilihHari].toLocaleString('id-ID')+'<br></div><br><b>Order sudah benar?</b><br><br><button class="btn btn-back" onclick="document.getElementById(\'rincianSection\').style.display=\'none\'">⬅️ BACK</button><button class="btn" onclick="goBayarVPS()">✅ YA, BAYAR</button><div id="bayarBox"></div>';
+}
+function goBayarVPS(){
+  document.getElementById('bayarBox').innerHTML='<br><div style="background:#222; padding:12px; border-radius:10px"><b>ISI DATA AWAN:</b><br><br><input id="emailAwan" placeholder="Email Awan"><br><input id="passAwan" type="password" placeholder="Password Awan"><br><br><button class="btn" onclick="kunciOrder()">🔒 KUNCI ORDER</button></div>';
+}
+function kunciOrder(){
+  let em=document.getElementById('emailAwan').value;
+  let ps=document.getElementById('passAwan').value;
+  if(!em || !ps){ alert('Isi Email + Password Awan dulu bang!'); return; }
+  let v=vpsData[pilihVPS];
+  document.getElementById('bayarBox').innerHTML='<br><div style="background:green; padding:12px; border-radius:10px"><b>✅ ORDER DIKUNCI!</b><br><br>Paket: '+v.name+'<br>Durasi: '+pilihHari+' Hari<br>Lokasi: '+pilihLokasi+'<br>OS: '+pilihOS+' '+pilihVersi+'<br>Email: '+em+'<br>Harga: Rp '+v.harga[pilihHari].toLocaleString('id-ID')+'<br><br>Silahkan lanjut ke Metode Pembayaran!<br><i>(Pembayaran kita bahas di langkah berikutnya)</i></div>';
+}
+function observeCards(){
+  const cards = document.querySelectorAll('#vpsList > div, .prod');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+      else{ e.target.classList.remove('in-view'); }
+    });
+  },{threshold:0.4});
+  cards.forEach(c=>obs.observe(c));
+}
+showVPS();
+</script>
+</body>
+</html>

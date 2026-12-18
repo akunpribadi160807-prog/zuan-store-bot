@@ -9,97 +9,86 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#FFF6E5;background-image:radial-gradient(#000 1.5px,transparent 1.5px);background-size:20px 20px;font-family:'Space Grotesk',Arial,sans-serif;padding:16px;color:#000}
+body{background:#FFF6E5;background-image:radial-gradient(#000 1.5px,transparent 1.5px);background-size:20px 20px;font-family:'Space Grotesk',Arial,sans-serif;padding:14px;color:#000}
 .wrap{max-width:480px;margin:auto}
-.header{background:#FFDE59;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:20px;text-align:center}
-.logo{font-family:'Archivo Black';font-size:38px;line-height:1;text-transform:uppercase}
-.logo span{background:#FF2D95;color:#fff;padding:0 8px;border:3px solid #000;box-shadow:4px 4px 0 #000;display:inline-block;transform:rotate(-2deg)}
-.sub{font-weight:700;letter-spacing:3px;font-size:11px;margin-top:10px}
-.card{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:20px;margin-top:20px}
-.card.ungu{background:#E9D5FF}
-.tag{display:inline-block;background:#000;color:#FFDE59;font-family:'Archivo Black';padding:6px 12px;transform:rotate(-1deg)}
-h2{font-family:'Archivo Black';font-size:28px;line-height:1.1;margin:14px 0;text-transform:uppercase}
-p{font-weight:600;line-height:1.6;color:#333}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.badge{border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 10px;font-weight:700;font-size:12px;background:#fff}
-.b1{background:#7B2FFF;color:#fff}.b2{background:#FF2D95;color:#fff}.b3{background:#00C853;color:#fff}
-label{display:block;font-weight:700;font-size:12px;letter-spacing:1px;margin-top:16px;text-transform:uppercase}
-.input{width:100%;padding:13px;border:3px solid #000;box-shadow:4px 4px 0 #000;background:#FFF6E5;font-family:inherit;font-weight:700;font-size:15px;margin-top:6px;outline:none}
+.header{background:#FFDE59;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:14px;text-align:center}
+.logo{font-family:'Archivo Black';font-size:28px;line-height:1;text-transform:uppercase}
+.logo span{background:#FF2D95;color:#fff;padding:0 8px;border:3px solid #000;box-shadow:3px 3px 0 #000;display:inline-block;transform:rotate(-2deg)}
+.sub{font-weight:700;letter-spacing:3px;font-size:10px;margin-top:8px}
+.card{background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:18px;margin-top:16px}
+.tag{display:inline-block;background:#000;color:#FFDE59;font-family:'Archivo Black';font-size:14px;padding:5px 10px;transform:rotate(-1deg)}
+p{font-weight:600;line-height:1.5;font-size:14px}
+label{display:block;font-weight:700;font-size:11px;letter-spacing:1px;margin-top:14px;text-transform:uppercase}
+.input{width:100%;padding:12px;border:3px solid #000;box-shadow:4px 4px 0 #000;background:#FFF6E5;font-family:inherit;font-weight:700;font-size:15px;margin-top:6px;outline:none}
 .input:focus{background:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #7B2FFF}
-.btn{width:100%;padding:15px;border:3px solid #000;box-shadow:6px 6px 0 #000;font-family:'Archivo Black';font-size:17px;cursor:pointer;margin-top:16px;transition:all .08s;text-transform:uppercase}
-.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 #000}
-.btn-ungu{background:#7B2FFF;color:#fff}
-.btn-pink{background:#FF2D95;color:#fff}
-.btn-putih{background:#fff;color:#000}
-.btn-item{background:#000;color:#FFDE59;box-shadow:6px 6px 0 #FF2D95}
-.btn-item:active{box-shadow:0 0 0 #FF2D95}
-.divider{text-align:center;font-weight:700;letter-spacing:2px;margin-top:18px}
-.owner-box{display:none;margin-top:16px;background:#FFF6E5;border:3px dashed #000;padding:16px}
+.btn{width:100%;padding:14px;border:3px solid #000;box-shadow:5px 5px 0 #000;font-family:'Archivo Black';font-size:15px;cursor:pointer;margin-top:14px;background:#7B2FFF;color:#fff;transition:.08s;text-transform:uppercase}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #000}
+.btn.putih{background:#fff;color:#000}
+.btn.item{background:#000;color:#FFDE59;box-shadow:5px 5px 0 #FF2D95}
+.btn.item:active{box-shadow:0 0 0 #FF2D95}
+.btn.pink{background:#FF2D95}
+.divider{text-align:center;font-weight:700;letter-spacing:2px;margin-top:16px;font-size:12px}
+.owner-box{display:none;margin-top:14px;background:#FFF6E5;border:3px dashed #000;padding:14px}
 .owner-box.show{display:block}
-#loginMsg{font-weight:700;margin-top:14px;text-align:center}
-.footer{text-align:center;font-weight:700;margin-top:24px;font-size:12px}
-.manga{width:100%;height:150px;object-fit:cover;border:3px solid #000;box-shadow:5px 5px 0 #000;margin-top:16px}
+#loginMsg{font-weight:700;margin-top:12px;text-align:center;font-size:14px}
+.strip{background:#E9D5FF;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:14px;margin-top:16px;text-align:center}
+.strip b{font-family:'Archivo Black';text-transform:uppercase}
+.badge-row{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.badge{flex:1;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 2px;font-weight:700;font-size:10px;text-align:center;background:#fff}
+.b1{background:#7B2FFF;color:#fff}.b2{background:#FF2D95;color:#fff}.b3{background:#00C853;color:#fff}
+.footer{text-align:center;font-weight:700;margin-top:20px;font-size:11px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
     <div class="logo">NEXUS <span>STORE</span></div>
-    <div class="sub">DIGITAL MARKETPLACE ⚡ LOGIN</div>
+    <div class="sub">VPS • PANEL • UBOT • NOKOS</div>
   </div>
 
   <div class="card">
-    <span class="tag">YOOO, SELAMAT DATANG!</span>
-    <h2>Butuh apa hari ini? Semua ada di Nexus!</h2>
-    <p>Dari VPS sampai Ubot, dari Nokos sampai Panel. Lengkap, proses ngebut, harga bersahabat.</p>
-    <div class="badge-row">
-      <span class="badge b1">TERPERCAYA</span>
-      <span class="badge b2">PROSES NGEBUT</span>
-      <span class="badge b3">HARGA BERSAHABAT</span>
-    </div>
-    <img class="manga" src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=800&q=80">
-  </div>
-
-  <div class="card ungu">
     <span class="tag">MASUK DULU, YUK!</span>
-    <p id="teleInfo" style="margin-top:12px">Lagi ngintip akun Telegram kamu...</p>
+    <p id="teleInfo" style="margin-top:10px">Lagi ngintip akun Telegram kamu...</p>
 
     <label>Nama / Email Kamu</label>
     <input id="email" class="input" placeholder="Tulis nama atau email kamu">
     <label>Password Kamu</label>
     <input id="pass" class="input" type="password" placeholder="Password rahasia kamu">
 
-    <button class="btn btn-ungu" onclick="loginMember()">LOGIN MEMBER</button>
-    <button class="btn btn-putih" onclick="location.href='register.html'">BELUM PUNYA AKUN? DAFTAR 👇</button>
+    <button class="btn" onclick="loginMember()">LOGIN MEMBER</button>
+    <button class="btn putih" onclick="location.href='register.html'">BELUM PUNYA AKUN? DAFTAR 👇</button>
 
     <div class="divider">— ATAU —</div>
-    <button class="btn btn-item" onclick="toggleOwner()">LOGIN OWNER</button>
+    <button class="btn item" onclick="toggleOwner()">LOGIN OWNER</button>
 
     <div id="ownerBox" class="owner-box">
       <label style="margin-top:0">Kode Rahasia Owner</label>
       <input id="ownerCode" class="input" type="password" placeholder="Cuma owner yang tau">
-      <button class="btn btn-pink" onclick="loginOwner()">MASUK SEBAGAI OWNER</button>
+      <button class="btn pink" onclick="loginOwner()">MASUK SEBAGAI OWNER</button>
     </div>
     <p id="loginMsg"></p>
   </div>
 
-  <div class="card">
-    <span class="tag">STATUS LAYANAN</span>
-    <p style="margin-top:12px"><b style="color:#00a000">● Online</b> - WebApp Telegram<br>Semua layanan jalan normal, siap digas!</p>
+  <div class="strip">
+    <b>⚡ Proses Ngebut • Garansi Full ⚡</b>
+    <p style="margin-top:6px">Dari VPS sampai Ubot, dari Nokos sampai Panel. Lengkap, harga bersahabat.</p>
+    <div class="badge-row">
+      <span class="badge b1">TERPERCAYA</span>
+      <span class="badge b2">PROSES NGEBUT</span>
+      <span class="badge b3">HARGA BERSAHABAT</span>
+    </div>
   </div>
 
-  <div class="footer">NEXUS STORE - 2026<br>Toko Digital Paling Ngebut & Terpercaya</div>
+  <div class="footer">NEXUS STORE - 2026 • <span style="color:#00a000">● Online</span></div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://mzocuagwsvzfohzluuaat.supabase.co";
+const SUPABASE_KEY="sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 document.querySelectorAll('.btn').forEach(b=>{
-  b.addEventListener('click',()=>{
-    try{ Telegram.WebApp.HapticFeedback.impactOccurred('light') }catch(e){}
-  });
+  b.addEventListener('click',()=>{try{Telegram.WebApp.HapticFeedback.impactOccurred('light')}catch(e){}});
 });
 
 function getBaseUser(){
@@ -109,13 +98,12 @@ function getBaseUser(){
     let tu=Telegram.WebApp.initDataUnsafe.user;
     if(tu){
       if(tu.username){user.username='@'+tu.username;user.name='@'+tu.username;user.id=tu.id}
-      if(tu.photo_url) user.photo=tu.photo_url;
-      if(tu.first_name && !tu.username){user.username=tu.first_name;user.name=tu.first_name}
+      if(tu.photo_url)user.photo=tu.photo_url;
+      if(tu.first_name&&!tu.username){user.username=tu.first_name;user.name=tu.first_name}
     }
   }catch(e){}
   return user;
 }
-
 async function loginMember(){
   let email=document.getElementById('email').value.trim();
   let pass=document.getElementById('pass').value.trim();
@@ -123,19 +111,16 @@ async function loginMember(){
   if(!email){msg.style.color='#d00';msg.innerText='Isi email dulu!';return}
   if(!pass){msg.style.color='#d00';msg.innerText='Isi password dulu!';return}
   msg.style.color='#7B2FFF';msg.innerText='Lagi ngecek ke Supabase... ⏳';
-
   let {data:foundSupa}=await supabaseClient.from('users').select('*').eq('username',email).single();
   if(foundSupa){
     if(foundSupa.password!==pass){msg.style.color='#d00';msg.innerText='Password salah!';return}
   }else{
     await supabaseClient.from('users').insert([{username:email,password:pass}]);
   }
-
   let users=[];try{users=JSON.parse(localStorage.getItem('nexus_users')||'[]')}catch(e){}
   let found=users.find(u=>u.email&&u.email.toLowerCase()===email.toLowerCase());
   if(found&&found.pass!==pass){msg.style.color='#d00';msg.innerText='Password salah!';return}
   if(!found){users.push({email:email,pass:pass});localStorage.setItem('nexus_users',JSON.stringify(users))}
-
   let user=getBaseUser();user.role='member';user.email=email;
   localStorage.setItem('nexus_user',JSON.stringify(user));
   localStorage.setItem('user',JSON.stringify(user));
@@ -143,13 +128,11 @@ async function loginMember(){
   msg.style.color='#00a000';msg.innerText='Yess! Masuk sebagai '+user.name;
   setTimeout(()=>location.replace('home.html'),600);
 }
-
 function toggleOwner(){
   let box=document.getElementById('ownerBox');
   box.classList.toggle('show');
-  if(box.classList.contains('show')) document.getElementById('ownerCode').focus();
+  if(box.classList.contains('show'))document.getElementById('ownerCode').focus();
 }
-
 function loginOwner(){
   let code=document.getElementById('ownerCode').value.trim();
   let msg=document.getElementById('loginMsg');
@@ -160,7 +143,6 @@ function loginOwner(){
   msg.style.color='#00a000';msg.innerText='BOOM! Masuk sebagai OWNER';
   setTimeout(()=>location.replace('home.html'),600);
 }
-
 let justReg=new URLSearchParams(location.search).get('registered')||localStorage.getItem('nexus_just_registered');
 if(justReg){
   document.getElementById('email').value=justReg;
@@ -169,7 +151,6 @@ if(justReg){
   m.style.color='#00a000';
   localStorage.removeItem('nexus_just_registered');
 }
-
 try{
   Telegram.WebApp.ready();Telegram.WebApp.expand();
   let tgUser=Telegram.WebApp.initDataUnsafe.user;
@@ -178,10 +159,9 @@ try{
     document.getElementById('email').value=tgUser.first_name;
   }
 }catch(e){}
-
 try{
   let saved=localStorage.getItem('nexus_user')||localStorage.getItem('user');
-  if(saved&&JSON.parse(saved).username) location.replace('home.html');
+  if(saved&&JSON.parse(saved).username)location.replace('home.html');
 }catch(e){}
 </script>
 </body>

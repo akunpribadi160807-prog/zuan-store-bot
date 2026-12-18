@@ -6,214 +6,315 @@
 <title>NEXUS STORE - Home</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#FFF6D6;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;color:#000;font-family:'Baloo 2',sans-serif;padding:14px;padding-bottom:110px}
-.wrap{max-width:480px;margin:0 auto}
-.header{background:#fff;background-image:linear-gradient(90deg,#7B2FFF 0 18px,transparent 18px);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px 14px 14px 26px;display:flex;justify-content:space-between;align-items:center}
-.logo-name{font-family:'Bangers',cursive;font-size:30px;letter-spacing:1px;text-shadow:2px 2px 0 #E9D5FF,3px 3px 0 #000;line-height:1}
-.logo-sub{font-size:10px;font-weight:800;letter-spacing:2px;color:#7B2FFF}
-.badge-live{background:#FF2D95;color:#fff;border:2px solid #000;padding:4px 10px;font-family:'Bangers',cursive;letter-spacing:1px;font-size:14px;box-shadow:2px 2px 0 #000}
+body{background:#FFF6E5;background-image:radial-gradient(#000 1.5px,transparent 1.5px);background-size:20px 20px;font-family:'Space Grotesk',Arial,sans-serif;padding:16px;padding-bottom:110px;color:#000}
+video.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.25}
+.wrap{max-width:480px;margin:auto;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;background:#FFDE59;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:10px 12px}
+.tlogo{font-family:'Archivo Black';letter-spacing:1px}
+.tbtn{width:44px;height:44px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;font-size:20px;cursor:pointer;transition:.08s}
+.tbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+.card{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:20px;margin-top:20px}
+.card.kuning{background:#FFDE59}.card.ungu{background:#E9D5FF}.card.pink{background:#FF2D95;color:#fff}
+.logo{font-family:'Archivo Black';font-size:36px;line-height:1;text-transform:uppercase;text-align:center}
+.logo span{background:#FF2D95;color:#fff;padding:0 8px;border:3px solid #000;box-shadow:4px 4px 0 #000;display:inline-block;transform:rotate(-2deg)}
+.sub{text-align:center;font-weight:700;letter-spacing:3px;font-size:11px;margin-top:10px}
+.clock{display:block;width:fit-content;margin:14px auto 0;background:#000;color:#00FF88;font-family:'Archivo Black';padding:6px 14px;letter-spacing:2px}
+.live{display:block;width:fit-content;margin:10px auto 0;background:#FF2D95;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:4px 12px;font-weight:700}
 .dot{width:9px;height:9px;background:#00FF88;border:2px solid #000;border-radius:50%;display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
-.card{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;margin-top:14px}
-.halo{font-family:'Bangers',cursive;font-size:26px;letter-spacing:1px}
-.sub{font-size:12px;color:#555;font-weight:600}
-.clock{font-family:'Bangers',cursive;font-size:20px;background:#000;color:#00FF88;display:inline-block;padding:5px 12px;letter-spacing:2px;margin-top:8px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.stat{background:#F5EFFF;border:3px solid #000;padding:10px 5px;text-align:center}
-.stat b{font-size:20px;display:block}
-.stat span{font-size:10px;font-weight:800}
-.flash{background:linear-gradient(90deg,#FF2D95,#7B2FFF);color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;margin-top:14px;text-align:center}
-.flash b{font-family:'Bangers',cursive;font-size:22px;letter-spacing:2px}
-.count{font-family:'Bangers',cursive;font-size:28px;letter-spacing:3px;background:#000;color:#fff;display:inline-block;padding:4px 14px;margin-top:6px}
-.feed-item{display:flex;gap:8px;align-items:center;background:#FFF6D6;border:2px solid #000;padding:8px 10px;margin-top:8px;font-size:12px;font-weight:600;text-align:left}
-.cat{display:flex;gap:8px;overflow-x:auto;padding:5px 2px;margin-top:14px}
-.cat button{white-space:nowrap;border:3px solid #000;background:#fff;padding:7px 14px;font-family:'Bangers',cursive;letter-spacing:1px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.profil{display:flex;gap:14px;align-items:center;background:#FFF6E5;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:12px;margin-top:16px}
+#pp{width:72px;height:72px;border:3px solid #000;box-shadow:4px 4px 0 #FF2D95;object-fit:cover;display:none}
+#ppFallback{width:72px;height:72px;min-width:72px;border:3px solid #000;box-shadow:4px 4px 0 #FF2D95;background:#7B2FFF;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:32px}
+.halo{font-family:'Archivo Black';font-size:24px;line-height:1.1}
+#emailShow{font-size:12px;color:#666;font-weight:700}
+.tag{display:inline-block;background:#000;color:#FFDE59;font-family:'Archivo Black';padding:6px 12px;transform:rotate(-1deg)}
+h2{font-family:'Archivo Black';font-size:26px;text-transform:uppercase;line-height:1.15;margin:12px 0}
+p{font-weight:600;line-height:1.6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.stat{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;text-align:center}
+.stat b{font-family:'Archivo Black';font-size:26px;display:block}
+.stat span{font-size:11px;font-weight:700;letter-spacing:1px}
+.feed-item{background:#FFF6E5;border:3px solid #000;padding:9px 12px;margin-top:10px;font-weight:700;font-size:13px}
+.count{font-family:'Archivo Black';font-size:32px;letter-spacing:3px;background:#000;color:#FFDE59;display:inline-block;padding:6px 16px;margin-top:10px}
+.cat{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;margin-top:20px}
+.cat button{white-space:nowrap;border:3px solid #000;background:#fff;padding:9px 16px;font-family:'Archivo Black';cursor:pointer;box-shadow:4px 4px 0 #000;transition:.08s}
+.cat button:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
 .cat button.on{background:#7B2FFF;color:#fff}
-.prod{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:14px;margin-top:12px;text-align:left}
-.prod .tag{background:#FF2D95;color:#fff;font-family:'Bangers',cursive;padding:2px 10px;font-size:13px;letter-spacing:1px;display:inline-block}
-.prod h3{font-family:'Bangers',cursive;font-size:22px;letter-spacing:1px;margin-top:8px}
-.prod p{font-size:12px;color:#555;font-weight:600}
-.price{font-size:18px;font-weight:800;color:#7B2FFF;margin-top:6px}
-.btn{width:100%;padding:11px;border:3px solid #000;font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;cursor:pointer;margin-top:10px;background:linear-gradient(90deg,#FF2D95,#FF6AB0);color:#fff;box-shadow:3px 3px 0 #000}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid #000;display:flex;max-width:480px;margin:0 auto;z-index:99}
-.bottom button{flex:1;padding:12px 2px;border:none;background:#fff;font-family:'Bangers',cursive;letter-spacing:1px;cursor:pointer;font-size:15px}
-.bottom button.on{background:#7B2FFF;color:#fff}
-.wrap,.wrap div,.wrap section,.wrap header,.wrap main,.card,.stat,.prod,.header,.hero,.box,.section,.cat button,.bottom,.bottom button{background:transparent !important;background-image:none !important;border:none !important;outline:none !important;box-shadow:none !important;backdrop-filter:none !important;}
-.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b,.prod h3{color:#fff !important;text-shadow:0 0 12px #A855F7,0 2px 6px rgba(0,0,0,0.9) !important;}
-.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;text-shadow:0 2px 6px rgba(0,0,0,0.9),0 0 8px rgba(168,85,247,0.6) !important;}
-.price,.prod .price{color:#D8B4FE !important;text-shadow:0 0 14px #A855F7,0 2px 4px rgba(0,0,0,0.9) !important;}
-.cat button.on,.bottom button.on{background:rgba(168,85,247,0.65) !important;color:#fff !important;box-shadow:0 0 18px rgba(168,85,247,0.8) !important;}
-.btn,.prod .btn{background:linear-gradient(135deg,#A855F7,#7B2FFF) !important;color:#fff !important;border:none !important;box-shadow:0 0 20px rgba(168,85,247,0.9) !important;}
-.wrap,.wrap>div,.wrap section,.wrap header,.card,.stat,.prod,.header,.hero,.box,.section{border:2px solid rgba(0,255,240,0.9) !important;border-radius:22px !important;box-shadow:0 0 14px rgba(0,255,240,0.6),inset 0 0 14px rgba(0,255,240,0.25) !important;background:transparent !important;}
-.wrap>div:nth-child(even),.prod:nth-child(even){border-color:#FFE600 !important;box-shadow:0 0 14px rgba(255,230,0,0.7),inset 0 0 14px rgba(255,230,0,0.25) !important;}
-.wrap>div:nth-child(odd),.prod:nth-child(odd){border-color:#FF00E5 !important;box-shadow:0 0 14px rgba(255,0,229,0.7),inset 0 0 14px rgba(255,0,229,0.25) !important;}
-.cat button,.bottom,.bottom button,.btn,.prod .btn{border-radius:20px !important;}
-.cat button{border:2px solid #FFE600 !important;box-shadow:0 0 10px rgba(255,230,0,0.6) !important;}
-.cat button.on{background:#FF00E5 !important;box-shadow:0 0 18px #FF00E5 !important;border-color:#FF00E5 !important;}
-.wrap h1,.wrap h2,.wrap h3,.logo-name,.wrap b{color:#fff !important;-webkit-text-stroke:1px #FFE600 !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #A855F7,0 3px 6px rgba(0,0,0,0.9) !important;}
-.wrap p,.wrap span,.wrap div,.wrap small{color:#fff !important;-webkit-text-stroke:0.4px rgba(0,255,240,0.9) !important;text-shadow:1.5px 0 0 rgba(255,0,229,0.8),-1.5px 0 0 rgba(0,255,240,0.8),0 2px 5px rgba(0,0,0,0.9) !important;}
-.price,.prod .price{color:#FFE600 !important;-webkit-text-stroke:0.6px #fff !important;text-shadow:2px 0 0 #FF00E5,-2px 0 0 #00FFF0,0 0 18px #FFE600 !important;}
-@keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-1px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(1px,1px)}}
-.wrap h1,.wrap h2{animation:glitch 2.5s infinite !important;}
-.wrap{border:none !important;box-shadow:none !important;outline:none !important;background:transparent !important;}
-.hex-mini{display:inline-flex;align-items:center;justify-content:center;width:26px;height:28px;font-size:14px;font-weight:900;color:#FFE600 !important;background:rgba(255,230,0,0.2) !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);filter:drop-shadow(0 0 6px #FFE600) !important;margin-right:5px;}
-#list{display:flex !important;flex-direction:column !important;gap:18px !important;}
-#list > div,.prod{position:sticky !important;top:85px !important;filter:blur(10px) brightness(0.6) !important;opacity:0.5 !important;transform:scale(0.94) translateY(30px) !important;transition:filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease !important;}
-#list > div.in-view,.prod.in-view{filter:blur(0px) brightness(1) !important;opacity:1 !important;transform:scale(1) translateY(0) !important;}
-#list > div:nth-child(1){top:85px !important;z-index:1 !important;}
-#list > div:nth-child(2){top:100px !important;z-index:2 !important;}
-#list > div:nth-child(3){top:115px !important;z-index:3 !important;}
-#list > div:nth-child(4){top:130px !important;z-index:4 !important;}
-#list > div:nth-child(5){top:145px !important;z-index:5 !important;}
-#list > div:nth-child(6){top:160px !important;z-index:6 !important;}
-#list > div:nth-child(7){top:175px !important;z-index:7 !important;}
-#list > div:nth-child(8){top:190px !important;z-index:8 !important;}
-#list > div:nth-child(9){top:205px !important;z-index:9 !important;}
-#list > div:nth-child(10){top:220px !important;z-index:10 !important;}
-.topbar{position:sticky !important;top:0 !important;z-index:100 !important;display:flex !important;align-items:center !important;justify-content:space-between !important;padding:10px 12px !important;background:rgba(0,0,0,0.85) !important;backdrop-filter:blur(10px) !important;border-bottom:1px solid rgba(255,230,0,0.4) !important;border-radius:0 0 16px 16px !important;}
-.tbtn{width:42px !important;height:42px !important;font-size:22px !important;background:rgba(255,230,0,0.15) !important;color:#FFE600 !important;border:1px solid #FFE600 !important;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%) !important;display:flex !important;align-items:center !important;justify-content:center !important;cursor:pointer;}
-.tlogo{font-weight:900 !important;letter-spacing:2px !important;color:#fff !important;text-shadow:0 0 10px #A855F7 !important;font-size:14px !important;}
-.drawer,.setbox{position:fixed !important;top:0 !important;width:270px !important;height:100% !important;background:#0a0a12 !important;z-index:9999 !important;padding:16px !important;transition:0.35s !important;border:1px solid #A855F7 !important;overflow-y:auto;}
-.drawer{left:-290px !important;} .drawer.open{left:0 !important;}
-.setbox{right:-290px !important;} .setbox.open{right:0 !important;}
-.dhead{display:flex !important;justify-content:space-between !important;font-weight:900 !important;color:#FFE600 !important;margin-bottom:14px !important;letter-spacing:1px;}
-.dhead span{cursor:pointer;}
-.drawer button{width:100% !important;text-align:left !important;padding:12px !important;margin-bottom:8px !important;background:rgba(255,255,255,0.06) !important;color:#fff !important;border:1px solid rgba(255,255,255,0.1) !important;border-radius:10px !important;cursor:pointer;font-family:'Baloo 2',sans-serif;font-weight:700;}
-.srow{display:flex !important;justify-content:space-between !important;align-items:center !important;padding:12px 0 !important;border-bottom:1px solid rgba(255,255,255,0.08) !important;color:#fff !important;font-size:14px;}
-.sw{padding:5px 12px !important;border-radius:20px !important;background:#333 !important;color:#fff !important;border:none;cursor:pointer;} .sw.on{background:#FFE600 !important;color:#000 !important;}
-.sbtn{width:100% !important;padding:12px !important;margin-top:12px !important;background:#222 !important;color:#fff !important;border-radius:10px !important;border:none;cursor:pointer;font-weight:700;}
-.sbtn.red{background:#ff2d55 !important;}
-#overlay{position:fixed !important;inset:0 !important;background:rgba(0,0,0,0.6) !important;z-index:9998 !important;display:none !important;} #overlay.show{display:block !important;}
-.bottomnav{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;display:flex !important;justify-content:space-between !important;align-items:flex-end !important;background:rgba(5,0,15,0.95) !important;border-top:1px solid #A855F7 !important;padding:6px 2px 8px !important;z-index:999 !important;backdrop-filter:blur(10px) !important;max-width:480px !important;margin:0 auto !important;}
-.bottomnav button{background:none !important;color:#ccc !important;border:none !important;display:flex !important;flex-direction:column !important;align-items:center !important;font-size:19px !important;gap:1px !important;flex:1 !important;min-width:0 !important;padding:0 !important;cursor:pointer;}
-.bottomnav button span{font-size:9px !important;font-weight:800 !important;letter-spacing:0.5px !important;white-space:nowrap !important;}
-.order-center{transform:translateY(-22px) !important;background:linear-gradient(135deg,#FFE600,#A855F7) !important;color:#000 !important;width:60px !important;height:60px !important;max-width:60px !important;min-width:60px !important;border-radius:50% !important;border:3px solid #0a0a12 !important;box-shadow:0 0 20px #A855F7 !important;font-size:24px !important;justify-content:center !important;flex:none !important;}
-.order-center span{color:#000 !important;font-size:9px !important;}
-.popup{position:fixed !important;left:50% !important;bottom:80px !important;transform:translateX(-50%) translateY(20px) !important;width:92% !important;max-width:380px !important;max-height:70vh !important;overflow:auto !important;background:#0a0a12 !important;border:1px solid #A855F7 !important;border-radius:16px !important;z-index:10000 !important;padding:14px !important;display:none !important;}
-.popup.open{display:block !important;}
-.phead{display:flex !important;justify-content:space-between !important;color:#FFE600 !important;font-weight:900 !important;margin-bottom:10px !important;}
-.phead span{cursor:pointer;}
-.tabs{display:flex !important;gap:6px !important;margin-bottom:10px !important;} .tabs button{flex:1 !important;padding:7px !important;background:#222 !important;color:#fff !important;border-radius:8px !important;font-size:11px !important;border:none;cursor:pointer;} .tabs button.on{background:#FFE600 !important;color:#000 !important;}
-.hist-item{padding:10px !important;background:rgba(255,255,255,0.06) !important;border-radius:10px !important;margin-bottom:8px !important;color:#fff !important;font-size:13px !important;}
-.hist-item small{color:#aaa !important;}
-.tqcard{background:rgba(255,230,0,0.08) !important;border:1px solid rgba(255,230,0,0.3) !important;padding:12px !important;border-radius:12px !important;margin-bottom:10px !important;color:#fff !important;font-size:14px;}
-#overlay2{position:fixed !important;inset:0 !important;background:rgba(0,0,0,0.6) !important;z-index:9999 !important;display:none !important;} #overlay2.show{display:block !important;}
-@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-.prod, .card, .header, .flash { position: relative !important; overflow: visible !important; }
-.prod::before, .card::before, .header::before, .flash::before { content: '' !important; position: absolute !important; inset: -2px !important; border-radius: 22px !important; padding: 2px !important; background: conic-gradient(from var(--a), #00FFF0 0%, #FFE600 25%, #FF00E5 50%, #A855F7 75%, #00FFF0 100%) !important; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important; -webkit-mask-composite: xor !important; mask-composite: exclude !important; animation: drawSpin 4s linear infinite !important; pointer-events: none !important; z-index: 1 !important; }
-@keyframes drawSpin { from { --a: 0deg; } to { --a: 360deg; } }
-.prod > *, .card > *, .header > * { position: relative !important; z-index: 2 !important; }
-.btn-musik-float{position:fixed !important;bottom:78px !important;right:14px !important;z-index:9999 !important;width:54px;height:54px;background:#05060F;border:2px solid #00F0FF;border-radius:12px;color:#00F0FF;font-size:24px;cursor:pointer;box-shadow:none !important}
-.btn-musik-float.playing{border-color:#FF2D78;color:#FF2D78}
-.playlist-panel{position:fixed !important;bottom:140px !important;right:12px !important;left:12px !important;z-index:9999 !important;background:#0A0E1E;border:2px solid #00F0FF;border-radius:12px;padding:12px;display:none;text-align:left}
+.prod{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:18px;margin-top:16px}
+.prod .tag{background:#FF2D95;color:#fff}
+.prod h3{font-family:'Archivo Black';font-size:24px;margin-top:12px;text-transform:uppercase}
+.btn{width:100%;padding:14px;border:3px solid #000;box-shadow:6px 6px 0 #000;font-family:'Archivo Black';font-size:16px;cursor:pointer;margin-top:14px;background:#FF2D95;color:#fff;transition:.08s;text-transform:uppercase}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 #000}
+.btn.ungu{background:#7B2FFF}.btn.hijau{background:#00C853}
+.drawer,.setbox{position:fixed;top:0;width:280px;max-width:85vw;height:100%;background:#FFF6E5;z-index:9999;padding:18px;transition:.3s;border:4px solid #000;overflow-y:auto}
+.drawer{left:-300px}.drawer.open{left:0}
+.setbox{right:-300px}.setbox.open{right:0}
+.dhead{display:flex;justify-content:space-between;font-family:'Archivo Black';font-size:20px;margin-bottom:16px}
+.dhead span{cursor:pointer;background:#FF2D95;color:#fff;border:3px solid #000;width:34px;height:34px;text-align:center;line-height:28px;box-shadow:3px 3px 0 #000}
+.drawer button{width:100%;text-align:left;padding:13px;margin-bottom:10px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;font-family:inherit;font-weight:700;cursor:pointer;transition:.08s}
+.drawer button:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:3px solid #000;font-weight:700}
+.sw{padding:6px 14px;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;font-weight:700;cursor:pointer}
+.sw.on{background:#00C853;color:#fff}
+.sbtn{width:100%;padding:13px;margin-top:12px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;font-weight:700;cursor:pointer;font-family:inherit}
+.sbtn.red{background:#FF5757;color:#fff}
+#overlay,#overlay2{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998;display:none}
+#overlay.show,#overlay2.show{display:block}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:#fff;border-top:4px solid #000;z-index:999;padding:8px 4px}
+.bottomnav button{flex:1;background:none;border:none;font-size:20px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit}
+.bottomnav button span{font-size:9px;font-weight:700}
+.order-center{background:#FFDE59!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000;transform:translateY(-18px);padding:10px 0}
+.popup{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:92%;max-width:400px;max-height:70vh;overflow:auto;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;z-index:10000;padding:18px;display:none}
+.popup.open{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:8px 2px;background:#fff;border:3px solid #000;font-weight:700;font-size:11px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#FFDE59}
+.hist-item,.tqcard{padding:12px;background:#FFF6E5;border:3px solid #000;margin-bottom:10px;font-weight:600;font-size:14px}
+.btn-musik-float{position:fixed;bottom:92px;right:14px;z-index:9999;width:56px;height:56px;background:#FFDE59;border:3px solid #000;box-shadow:5px 5px 0 #000;font-size:24px;cursor:pointer;transition:.08s}
+.btn-musik-float:active{transform:translate(5px,5px);box-shadow:0 0 0 #000}
+.btn-musik-float.playing{background:#FF2D95;color:#fff}
+.playlist-panel{position:fixed;bottom:160px;right:12px;left:12px;max-width:456px;margin:auto;z-index:9999;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:16px;display:none}
 .playlist-panel.open{display:block}
-.lagu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#05060F;border:1px solid #2A3555;color:#fff;padding:11px 10px;margin-top:8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700}
-.lagu-item.active{border-color:#FF2D78;color:#FF2D78}
-.lagu-nomor{background:#00F0FF;color:#000;font-weight:900;font-size:11px;padding:4px 8px;border-radius:4px;min-width:28px;text-align:center}
-.lagu-stop{background:#FF2D78;color:#fff;border:none;width:100%;padding:11px;border-radius:8px;font-weight:900;margin-top:10px;cursor:pointer}
+.lagu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#FFF6E5;border:3px solid #000;color:#000;padding:11px;margin-top:8px;cursor:pointer;font-weight:700;font-family:inherit}
+.lagu-item.active{background:#FF2D95;color:#fff}
+.lagu-nomor{background:#000;color:#FFDE59;font-weight:900;padding:4px 8px}
+.lagu-stop{background:#FF5757;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;width:100%;padding:12px;font-family:'Archivo Black';margin-top:12px;cursor:pointer}
 </style>
 </head>
 <body>
-<video autoplay muted loop playsinline style="position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1;"><source src="bg.mp4" type="video/mp4"></video>
-<div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,246,214,0.15); z-index:0;"></div>
-<div style="position:fixed; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; z-index:0; pointer-events:none;"><div style="text-align:center; opacity:0.30;"><div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#A855F7; letter-spacing:4px; text-shadow:0 0 20px #A855F7;">NEXUS</div><div style="font-family:Arial Black, sans-serif; font-size:44px; font-weight:900; color:#fff; letter-spacing:8px; text-shadow:0 0 20px #fff;">STORE</div></div></div>
-<div class="wrap" style="position:relative; z-index:1;">
-<div class="topbar"><button class="tbtn" onclick="openDrawer()">☰</button><div class="tlogo">NEXUS STORE</div><button class="tbtn" onclick="openSet()">⚙</button></div>
-<div class="header" style="flex-direction:column;text-align:center;padding:14px"><div class="logo-name">NEXUS STORE</div><div class="logo-sub">DIGITAL MARKETPLACE</div><div class="clock" id="clock" style="margin-top:8px">00:00:00 WIB</div><div class="badge-live" style="margin-top:8px"><span class="dot"></span> LIVE</div></div>
-<div style="background:#ffffff; border:3px solid #000; box-shadow:5px 5px 0 #000; padding:16px; margin-top:12px; text-align:center; color:#000;">
-<div style="font-size:14px; letter-spacing:2px;">✦ ━━━━━━━━━━━ ✦</div>
-<div style="font-family:'Bangers',cursive; font-size:32px; letter-spacing:2px; margin:6px 0 0; line-height:1;">⚡ NEXUS STORE ⚡</div>
-<div style="font-family:'Bangers',cursive; font-size:20px; letter-spacing:2px;">CEPAT. STABIL. TANPA RIBET.</div>
-<div style="display:flex; gap:12px; align-items:center; justify-content:center; background:#fff; border:2px solid #000; padding:10px; margin:14px 0 4px;">
-<img id="pp" src="" style="width:72px; height:72px; min-width:72px; border:3px solid #000; box-shadow:3px 3px 0 #FF2D95; object-fit:cover; display:none;">
-<div id="ppFallback" style="width:72px; height:72px; min-width:72px; border:3px solid #000; box-shadow:3px 3px 0 #FF2D95; background:#7B2FFF; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Bangers',cursive; font-size:32px;">S</div>
-<div style="text-align:left;"><div class="halo" id="halo" style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:1px; line-height:1;">Halo, member</div><div id="emailShow" style="font-size:11px; color:#999;"></div></div>
+<video class="bg" autoplay muted loop playsinline><source src="bg.mp4" type="video/mp4"></video>
+<div class="wrap">
+  <div class="topbar"><button class="tbtn" onclick="openDrawer()">☰</button><div class="tlogo">NEXUS STORE</div><button class="tbtn" onclick="openSet()">⚙</button></div>
+
+  <div class="card kuning">
+    <div class="logo">NEXUS <span>STORE</span></div>
+    <div class="sub">DIGITAL MARKETPLACE</div>
+    <div class="clock" id="clock">00:00:00 WIB</div>
+    <div class="live"><span class="dot"></span> LIVE</div>
+    <div class="profil">
+      <img id="pp" src="">
+      <div id="ppFallback">S</div>
+      <div><div class="halo" id="halo">Halo, member!</div><div id="emailShow"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">WELCOME TO NEXUS STORE</span>
+    <h2>Cepat. Stabil. Tanpa Ribet.</h2>
+    <p>Terima kasih udah mampir dan percaya sama kami. Di sini kakak nggak cuma beli produk, tapi juga dapet <b>KENYAMANAN</b> dan <b>KEAMANAN</b>.</p>
+    <div class="stats">
+      <div class="stat"><b id="online">-</b><span>LAGI ONLINE</span></div>
+      <div class="stat"><b id="orderToday">-</b><span>ORDER HARI INI</span></div>
+    </div>
+    <div id="onlineList"></div>
+    <div id="feed"></div>
+    <p id="emptyFeed" style="display:none;margin-top:10px">Belum ada order hari ini, jadi yang pertama yuk!</p>
+  </div>
+
+  <div class="card ungu">
+    <span class="tag">KEUNGGULAN KAMI</span>
+    <p style="margin-top:14px"><b>1. ⚡ SPEED NGEBUT</b><br>NVMe Gen4 + 1Gbps. Anti lemot buat bot, web, atau game.</p>
+    <p style="margin-top:12px"><b>2. 🛡️ ANTI DOWN 99.9%</b><br>Dipantau 24 jam nonstop, server tetap stabil.</p>
+    <p style="margin-top:12px"><b>3. 🕹️ FULL KONTROL</b><br>Bebas install apa aja, kakak yang pegang kendali penuh.</p>
+    <p style="margin-top:12px"><b>4. 👨‍💼 ADMIN FAST RESPON</b><br>Chat dibalas 1-5 menit, dibantu sampai beres.</p>
+    <p style="margin-top:12px"><b>5. 💎 FULL GARANSI</b><br>Server down tanpa sebab, kami ganti.</p>
+  </div>
+
+  <div class="card pink" style="text-align:center">
+    <h2 style="margin-top:0">⚡ FLASH SALE - DISKON 20%</h2>
+    <p>Beli VPS 2GB ke atas: GRATIS Setup + GRATIS Panel Pterodactyl!</p>
+    <div class="count" id="countdown">02:59:59</div>
+  </div>
+
+  <div class="cat">
+    <button class="on" onclick="filterCat('ALL',this)">SEMUA</button>
+    <button onclick="filterCat('VPS',this)">VPS</button>
+    <button onclick="filterCat('PANEL',this)">PANEL</button>
+    <button onclick="filterCat('UBOT',this)">UBOT</button>
+    <button onclick="filterCat('NOKOS',this)">NOKOS</button>
+  </div>
+  <div id="list"></div>
+
+  <div class="card" style="text-align:center">
+    <h2 style="margin-top:0">BUTUH YANG LAIN?</h2>
+    <p>Chat owner langsung, fast respon!</p>
+    <button class="btn hijau" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button>
+  </div>
 </div>
-<div style="font-size:14px; letter-spacing:2px; margin:6px 0;">✦ ━━━━━━━━━━━ ✦</div>
-<div style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:2px; margin-top:10px;">WELCOME TO</div>
-<div style="font-family:'Bangers',cursive; font-size:28px; letter-spacing:2px;">✦ NEXUS STORE ✦</div>
-<p style="font-size:14px; margin:12px 0; text-align:center; line-height:1.5;"><b>「 Terima kasih banyak 」</b><br>udah mampir dan percaya sama kami.<br>Di sini kakak nggak cuma beli produk,<br>tapi kakak juga dapet <b>KENYAMANAN</b> dan <b>KEAMANAN.</b></p>
-<div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
-<div style="font-family:'Bangers',cursive; font-size:24px; letter-spacing:2px; margin:8px 0;">KEUNGGULAN BELI DI KAMI</div>
-<div style="text-align:center; font-size:14px; line-height:1.5;">
-<p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">1. ⚡ SPEED NGEBUT</b><br>Server kami memakai NVMe Gen4 + 1Gbps. Dijamin ngebut, anti lemot, anti ngelag buat bot, web, atau game.</p>
-<p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">2. 🛡️ ANTI DOWN - UPTIME 99.9%</b><br>Server kami dipantau 24 jam nonstop. Kakak bisa tidur tenang, server tetap jalan stabil.</p>
-<p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">3. 🕹️ FULL KONTROL</b><br>Kakak bebas install apa aja, bebas atur sesuka hati. Ini server anda yang punya kendali penuh.</p>
-<p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">4. 👨‍💼 ADMIN FAST RESPON 24 JAM</b><br>Nggak ada cerita kakak ditidurin admin. Chat dibalas 1-5 menit, dibantu sampai beres.</p>
-<p><b style="font-family:'Bangers',cursive; font-size:18px; letter-spacing:1px;">5. 💎 FULL GARANSI</b><br>Kalau server down tanpa sebab, kami ganti! Kakak nggak akan rugi sepeserpun.</p>
+
+<div id="drawer" class="drawer"><div class="dhead">MENU <span onclick="closeDrawer()">✕</span></div>
+  <button onclick="filterCat('NOKOS',document.querySelectorAll('.cat button')[4]);closeDrawer()">✦ NOKOS</button>
+  <button onclick="filterCat('UBOT',document.querySelectorAll('.cat button')[3]);closeDrawer()">⬡ UBOT</button>
+  <button onclick="alert('Promo hari ini: VPS 2GB diskon!');closeDrawer()">🔥 PROMO HARI INI</button>
+  <button onclick="alert('Cara order: Pilih produk > Klik Order > Chat Owner!');closeDrawer()">❓ CARA ORDER</button>
+  <button onclick="alert('Testimoni: 1000+ pembeli puas, rating 4.9!');closeDrawer()">⭐ TESTIMONI</button>
 </div>
-<div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
-<div style="background:#ffeb3b; border:2px solid #000; padding:10px; margin:10px 0;"><div style="font-family:'Bangers',cursive; font-size:24px; letter-spacing:2px;">🔥 PROMO HARI INI 🔥</div><div style="font-weight:700; font-size:14px; line-height:1.5;">Beli VPS 2 GB ke atas :<br>➤ GRATIS Setup VPS sampe Selesai!<br>➤ GRATIS Panel Pterodactyl!</div></div>
-<div style="font-size:14px;">✦━━━━━━━━━━━━━━━━━━✦</div>
-<p style="font-size:14px; text-align:left; margin-top:10px; line-height:1.5;">| Mau order yang mana nih ?<br>| Langsung klik aja di bawah,<br>| jangan sampe kehabisan slotnya</p>
-<div style="font-family:'Bangers',cursive; font-size:22px; letter-spacing:1px; margin-top:10px;">「 Salam sukses dari NEXUS STORE 」</div>
-<div style="font-size:14px; margin-top:6px;">✦━━━━━━━━━━━━━━━━━━✦</div>
+
+<div id="setBox" class="setbox"><div class="dhead">PENGATURAN <span onclick="closeSet()">✕</span></div>
+  <div class="srow"><span>👤 Profil</span><b id="setUname">@member</b></div>
+  <div class="srow"><span>🌙 Mode Gelap</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <div class="srow"><span>🔊 Suara Klik</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <div class="srow"><span>🔔 Notif Promo</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div>
+  <button class="sbtn" onclick="localStorage.removeItem('nexus_hist');alert('Cache dibersihkan!')">🗑️ HAPUS CACHE</button>
+  <button class="sbtn red" onclick="doLogout()">🚪 LOGOUT</button>
 </div>
-<div class="flash"><b>⚡ FLASH SALE - DISKON 20%</b><br><span style="font-size:12px;font-weight:700">Berakhir dalam:</span><br><div class="count" id="countdown">02:59:59</div></div>
-<div class="cat"><button class="on" onclick="filterCat('ALL',this)">SEMUA</button><button onclick="filterCat('VPS',this)">VPS</button><button onclick="filterCat('PANEL',this)">PANEL</button><button onclick="filterCat('UBOT',this)">UBOT</button><button onclick="filterCat('NOKOS',this)">NOKOS</button></div>
-<div id="list"></div>
-<div class="card" style="text-align:center"><b style="font-family:'Bangers',cursive;font-size:20px">BUTUH YANG LAIN?</b><p class="sub" style="margin-top:6px">Chat owner langsung, fast respon!</p><button class="btn" onclick="window.open('https://t.me/nexusst0re','_blank')">💬 CHAT OWNER</button></div>
-</div>
-<div id="drawer" class="drawer"><div class="dhead">MENU <span onclick="closeDrawer()">✕</span></div><button onclick="filterCat('NOKOS',document.querySelectorAll('.cat button')[4]);closeDrawer()">✦ NOKOS</button><button onclick="filterCat('UBOT',document.querySelectorAll('.cat button')[3]);closeDrawer()">⬡ UBOT</button><button onclick="alert('Promo hari ini: VPS 2GB diskon!');closeDrawer()">🔥 PROMO HARI INI</button><button onclick="alert('Cara order: Pilih produk > Klik Order > Chat Owner!');closeDrawer()">❓ CARA ORDER</button><button onclick="alert('Testimoni: 1000+ pembeli puas, rating 4.9!');closeDrawer()">⭐ TESTIMONI</button></div>
-<div id="setBox" class="setbox"><div class="dhead">PENGATURAN <span onclick="closeSet()">✕</span></div><div class="srow"><span>👤 Profil</span><b id="setUname">@member</b></div><div class="srow"><span>🌙 Mode Gelap</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div><div class="srow"><span>🔊 Suara Klik</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div><div class="srow"><span>🔔 Notif Promo</span><button class="sw on" onclick="this.classList.toggle('on')">ON</button></div><button class="sbtn" onclick="localStorage.removeItem('nexus_hist');alert('Cache dibersihkan!')">🗑️ HAPUS CACHE</button><button class="sbtn red" onclick="doLogout()">🚪 LOGOUT</button></div>
 <div id="overlay" onclick="closeDrawer();closeSet()"></div>
-<div class="bottomnav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<span>HOME</span></button><button onclick="openRiwayat()">📜<span>RIWAYAT</span></button><button class="order-center" onclick="openOrder()">🛒<span>ORDER</span></button><button onclick="openTq()">💖<span>TQ TO</span></button><button onclick="openSejarah()">📖<span>SEJARAH</span></button></div>
-<div id="riwayatBox" class="popup"><div class="phead">📜 RIWAYAT KAMU <span onclick="closeAll()">✕</span></div><div class="tabs"><button onclick="showHist('all',this)" class="on">SEMUA</button><button onclick="showHist('login',this)">LOGIN</button><button onclick="showHist('pending',this)">PENDING</button><button onclick="showHist('selesai',this)">SELESAI</button></div><div id="histList"></div><button class="sbtn" onclick="if(confirm('Hapus semua riwayat?')){localStorage.removeItem('nexus_hist');showHist('all')}">🗑️ HAPUS RIWAYAT</button></div>
-<div id="tqBox" class="popup"><div class="phead">💖 TQ TO <span onclick="closeAll()">✕</span></div><div class="tqcard">🙏 <b>ALLAH SWT</b><br><span>Yang kasih rezeki & kesehatan</span></div><div class="tqcard">👨‍👩‍👧 <b>KELUARGA</b><br><span>Yang selalu support dari 0</span></div><div class="tqcard">💎 <b>CUSTOMER NEXUS</b><br><span>@SHANXPLD & semua yang udah percaya!</span></div><div class="tqcard">🤝 <b>RESELLER & PARTNER</b><br><span>Yang bantu gedein store ini</span></div><div class="tqcard">⚡ <b>TEAM NEXUS STORE</b><br><span>Admin yang 24 jam standby</span></div><p style="text-align:center;color:#aaa;font-size:12px">Tanpa kalian, Nexus Store bukan apa-apa ❤️</p></div>
-<div id="sejarahBox" class="popup"><div class="phead">📖 SEJARAH NEXUS <span onclick="closeAll()">✕</span></div><div class="tqcard">🌱 <b>2023 - AWAL MULA</b><br><span>Berdiri dari 0, jualan dari HP doang. Modal nekat + niat bantu orang yang butuh VPS murah tapi kenceng.</span></div><div class="tqcard">⚡ <b>2024 - MULAI NAIK</b><br><span>100+ customer pertama! Mulai jual PANEL, NOKOS, UBOT. Banyak yang repeat order.</span></div><div class="tqcard">🔥 <b>2025 - NEXUS STORE</b><br><span>Resmi jadi NEXUS STORE. 1000+ order selesai. Rating 4.9, CS 24 jam standby.</span></div><div class="tqcard">🚀 <b>2026 - SEKARANG</b><br><span>Udah jadi toko langganan ribuan orang. Visi: Jadi toko VPS & Panel paling dipercaya di Indo!</span></div><p style="text-align:center;color:#FFE600;font-size:12px;font-weight:800">DARI 0, BUAT KALIAN ❤️</p></div>
+
+<div class="bottomnav">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<span>HOME</span></button>
+  <button onclick="openRiwayat()">📜<span>RIWAYAT</span></button>
+  <button class="order-center" onclick="openOrder()">🛒<span>ORDER</span></button>
+  <button onclick="openTq()">💖<span>TQ TO</span></button>
+  <button onclick="openSejarah()">📖<span>SEJARAH</span></button>
+</div>
+
+<div id="riwayatBox" class="popup"><div class="dhead">📜 RIWAYAT <span onclick="closeAll()">✕</span></div>
+  <div class="tabs"><button onclick="showHist('all',this)" class="on">SEMUA</button><button onclick="showHist('login',this)">LOGIN</button><button onclick="showHist('pending',this)">PENDING</button><button onclick="showHist('selesai',this)">SELESAI</button></div>
+  <div id="histList"></div>
+  <button class="sbtn" onclick="if(confirm('Hapus semua riwayat?')){localStorage.removeItem('nexus_hist');showHist('all')}">🗑️ HAPUS RIWAYAT</button>
+</div>
+
+<div id="tqBox" class="popup"><div class="dhead">💖 TQ TO <span onclick="closeAll()">✕</span></div>
+  <div class="tqcard">🙏 <b>ALLAH SWT</b><br>Yang kasih rezeki & kesehatan</div>
+  <div class="tqcard">👨‍👩‍👧 <b>KELUARGA</b><br>Yang selalu support dari 0</div>
+  <div class="tqcard">💎 <b>CUSTOMER NEXUS</b><br>@SHANXPLD & semua yang udah percaya!</div>
+  <div class="tqcard">🤝 <b>RESELLER & PARTNER</b><br>Yang bantu gedein store ini</div>
+  <div class="tqcard">⚡ <b>TEAM NEXUS STORE</b><br>Admin yang 24 jam standby</div>
+</div>
+
+<div id="sejarahBox" class="popup"><div class="dhead">📖 SEJARAH <span onclick="closeAll()">✕</span></div>
+  <div class="tqcard">🌱 <b>2023 - AWAL MULA</b><br>Berdiri dari 0, jualan dari HP doang.</div>
+  <div class="tqcard">⚡ <b>2024 - MULAI NAIK</b><br>100+ customer pertama! Mulai jual PANEL, NOKOS, UBOT.</div>
+  <div class="tqcard">🔥 <b>2025 - NEXUS STORE</b><br>1000+ order selesai. Rating 4.9, CS 24 jam.</div>
+  <div class="tqcard">🚀 <b>2026 - SEKARANG</b><br>Toko langganan ribuan orang.</div>
+</div>
 <div id="overlay2" onclick="closeAll()"></div>
+
 <audio id="bgMusicHome" loop preload="auto"></audio>
+<button class="btn-musik-float" id="btnMusikFloat" onclick="togglePlaylist()">♫</button>
+<div class="playlist-panel" id="playlistPanel">
+  <div style="font-family:'Archivo Black';text-align:center">▶ NEXUS PLAYLIST</div>
+  <div id="listLagu"></div>
+  <button class="lagu-stop" onclick="stopMusik()">■ STOP MUSIK</button>
+</div>
+
 <script>
-const SUPABASE_URL = "https://mzocuagwsvzfohzluuaat.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let user=null; try{ user=JSON.parse(localStorage.getItem('nexus_user') || localStorage.getItem('user') || '{}'); }catch(e){ user={}; }
+const SUPABASE_URL="https://mzocuagwsvzfohzluuaat.supabase.co";
+const SUPABASE_KEY="sb_publishable_3M9xOvLjtZ1U_NE9T5v9pw_o29DVAMP";
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let user={};try{user=JSON.parse(localStorage.getItem('nexus_user')||localStorage.getItem('user')||'{}')}catch(e){}
 let uname=user.username||user.name||'@member';
-let supaUsername = localStorage.getItem('zuan_user') || user.email || uname;
-let jam=new Date().getHours(); let sapa='Selamat Malam'; if(jam<11) sapa='Selamat Pagi'; else if(jam<15) sapa='Selamat Siang'; else if(jam<19) sapa='Selamat Sore';
+let supaUsername=localStorage.getItem('zuan_user')||user.email||uname;
+
 document.getElementById('halo').innerText='Halo, '+uname+'!';
 document.getElementById('setUname').innerText=uname;
-function tick(){ let d=new Date(); document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'; } setInterval(tick,1000); tick();
-let cdSec = 2*3600 + 59*60 + 59; setInterval(()=>{ if(cdSec>0) cdSec--; let h=String(Math.floor(cdSec/3600)).padStart(2,'0'), m=String(Math.floor((cdSec%3600)/60)).padStart(2,'0'), s=String(cdSec%60).padStart(2,'0'); let el=document.getElementById('countdown'); if(el) el.innerText=h+':'+m+':'+s; },1000);
-let photo=user.photo||''; if(photo){ document.getElementById('pp').src=photo; document.getElementById('pp').style.display='block'; document.getElementById('ppFallback').style.display='none'; }else{ document.getElementById('ppFallback').innerText=(uname.replace('@','').charAt(0)||'S').toUpperCase(); }
-if(user.email) document.getElementById('emailShow').innerText=user.email;
-async function loadStatsFromSupabase(){ try{ let { data } = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false}); if(!data) return; let today=new Date().toDateString(); let todayOrders=data.filter(o=>new Date(o.created_at).toDateString()===today); let el1=document.getElementById('orderToday'); if(el1) el1.innerText=todayOrders.length; let feed=document.getElementById('feed'); if(feed){ feed.innerHTML=''; if(todayOrders.length===0){ let ef=document.getElementById('emptyFeed'); if(ef) ef.style.display='block'; } else { let ef=document.getElementById('emptyFeed'); if(ef) ef.style.display='none'; todayOrders.slice(0,4).forEach(o=>{ let div=document.createElement('div'); div.className='feed-item'; div.innerHTML='🟢 <b>'+o.username+'</b> order '+o.produk; feed.appendChild(div); }); } } }catch(e){ console.log(e); } }
+if(user.email)document.getElementById('emailShow').innerText=user.email;
+if(user.photo){let pp=document.getElementById('pp');pp.src=user.photo;pp.style.display='block';document.getElementById('ppFallback').style.display='none'}
+else document.getElementById('ppFallback').innerText=(uname.replace('@','').charAt(0)||'S').toUpperCase();
+
+function tick(){let d=new Date();document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB'}
+setInterval(tick,1000);tick();
+
+let cdSec=2*3600+59*60+59;
+setInterval(()=>{if(cdSec>0)cdSec--;let h=String(Math.floor(cdSec/3600)).padStart(2,'0'),m=String(Math.floor(cdSec%3600/60)).padStart(2,'0'),s=String(cdSec%60).padStart(2,'0');document.getElementById('countdown').innerText=h+':'+m+':'+s},1000);
+
+async function loadStatsFromSupabase(){
+  try{
+    let {data}=await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
+    if(!data)return;
+    let today=new Date().toDateString();
+    let todayOrders=data.filter(o=>new Date(o.created_at).toDateString()===today);
+    document.getElementById('orderToday').innerText=todayOrders.length;
+    let feed=document.getElementById('feed');feed.innerHTML='';
+    document.getElementById('emptyFeed').style.display=todayOrders.length?'none':'block';
+    todayOrders.slice(0,4).forEach(o=>{
+      let div=document.createElement('div');div.className='feed-item';
+      div.innerHTML='🟢 <b>'+o.username+'</b> order '+o.produk;feed.appendChild(div);
+    });
+  }catch(e){}
+}
 loadStatsFromSupabase();
-async function heartbeat(){ try{ let { error } = await supabaseClient.from('online_users').upsert({ username: supaUsername, last_seen: new Date().toISOString() }); if(error){ console.log('HEARTBEAT GAGAL:', error.message); return; } let { data } = await supabaseClient.from('online_users').select('*').gte('last_seen', new Date(Date.now() - 15000).toISOString()); if(data){ let el=document.getElementById('online'); if(el) el.innerText = data.length; let ol=document.getElementById('onlineList'); if(ol) ol.innerHTML = data.map(u=>`<div class="feed-item">🟢 <b>${u.username}</b> lagi online</div>`).join(''); } }catch(e){} }
-heartbeat(); setInterval(heartbeat, 5000);
-window.addEventListener('beforeunload', ()=>{ supabaseClient.from('online_users').delete().eq('username', supaUsername); });
-let products=[{name:'PAKET VPS',cat:'VPS',spec:'',price:'',tag:''},{name:'PANEL PTERO LEGAL',cat:'PANEL',spec:'',price:'',tag:''},{name:'PANEL PTERO',cat:'PANEL',spec:'',price:'',tag:''},{name:'UBOT PREMIUM',cat:'UBOT',spec:'',price:'',tag:''},{name:'NOKOS INDO',cat:'NOKOS',spec:'',price:'',tag:''}];
+
+async function heartbeat(){
+  try{
+    await supabaseClient.from('online_users').upsert({username:supaUsername,last_seen:new Date().toISOString()});
+    let {data}=await supabaseClient.from('online_users').select('*').gte('last_seen',new Date(Date.now()-15000).toISOString());
+    if(data){
+      document.getElementById('online').innerText=data.length;
+      document.getElementById('onlineList').innerHTML=data.map(u=>'<div class="feed-item">🟢 <b>'+u.username+'</b> lagi online</div>').join('');
+    }
+  }catch(e){}
+}
+heartbeat();setInterval(heartbeat,5000);
+
+let products=[
+  {name:'PAKET VPS',cat:'VPS',spec:'VPS NVMe lokasi Indonesia / Jerman, root access.',link:'vps.html',btn:'LIHAT VPS & RAKIT SERVER'},
+  {name:'PANEL PTERO LEGAL',cat:'PANEL',spec:'Panel legal, garansi full.',link:'panel-legal.html',btn:'LIHAT HARGA PANEL LEGAL'},
+  {name:'PANEL PTERO',cat:'PANEL',spec:'Panel Pterodactyl buat bot & game server.',link:'panel.html',btn:'LIHAT HARGA PANEL'},
+  {name:'UBOT PREMIUM',cat:'UBOT',spec:'Ubot premium, proses cepat.',link:'',btn:'ORDER'},
+  {name:'NOKOS INDO',cat:'NOKOS',spec:'Nomor kosong Indonesia, ready.',link:'',btn:'ORDER'}
+];
 let curCat='ALL';
-function render(){ let html=''; products.filter(p=>curCat==='ALL'||p.cat===curCat).forEach(p=>{ if(p.cat==='VPS'){ html+='<div class="prod"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.spec+'</p><button class="btn" onclick="location.href=\'vps.html\'">LIHAT VPS & RAKIT SERVER</button></div>'; } else if(p.name==='PANEL PTERO LEGAL'){ html+='<div class="prod"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.spec+'</p><button class="btn" onclick="location.href=\'panel-legal.html\'">LIHAT HARGA PANEL LEGAL</button></div>'; } else if(p.name==='PANEL PTERO'){ html+='<div class="prod"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.spec+'</p><button class="btn" onclick="location.href=\'panel.html\'">LIHAT HARGA PANEL</button></div>'; } else { html+='<div class="prod"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.spec+'</p><button class="btn" onclick="order(\''+p.name+'\',0)">ORDER</button></div>'; } }); document.getElementById('list').innerHTML=html; observeCards(); }
-function filterCat(c,btn){ curCat=c; document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); render(); }
-async function order(n,p){ addHist('pending','Order '+n+' - Pending'); let { error } = await supabaseClient.from('orders').insert([{ username: supaUsername, produk: n, harga: p, status: 'pending' }]); if(error){ alert('Gagal order: '+error.message); return; } loadStatsFromSupabase(); let msg='Halo owner! Saya '+uname+' mau order '+n+' (Rp '+p.toLocaleString('id-ID')+')'; window.open('https://t.me/nexusst0re?text='+encodeURIComponent(msg),'_blank'); }
-async function doLogout(){ addHist('login','Logout dari Nexus Store'); await supabaseClient.from('online_users').delete().eq('username', supaUsername); localStorage.removeItem('nexus_user'); localStorage.removeItem('user'); localStorage.removeItem('zuan_user'); location.href='index.html'; }
-render(); try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
-function observeCards(){ const cards = document.querySelectorAll('#list > div, .prod'); const obs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } else{ e.target.classList.remove('in-view'); } }); },{threshold:0.4}); cards.forEach(c=>obs.observe(c)); } observeCards();
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function openSet(){document.getElementById('setBox').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function closeSet(){document.getElementById('setBox').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function addHist(type, teks){ let h = JSON.parse(localStorage.getItem('nexus_hist')||'[]'); h.unshift({type:type, teks:teks, time:new Date().toLocaleString('id-ID')}); localStorage.setItem('nexus_hist', JSON.stringify(h.slice(0,50))); }
-function showHist(filter, btn){ if(btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); } let h = JSON.parse(localStorage.getItem('nexus_hist')||'[]'); let f = filter==='all' ? h : h.filter(x=>x.type===filter || (filter==='pending' && x.type.includes('pending')) || (filter==='selesai' && x.type.includes('selesai'))); document.getElementById('histList').innerHTML = f.length ? f.map(x=>`<div class="hist-item">📋 ${x.teks}<br><small>${x.time} • ${x.type.toUpperCase()}</small></div>`).join('') : '<p style="color:#aaa;text-align:center">Belum ada riwayat</p>'; }
-function openRiwayat(){ showHist('all'); document.getElementById('riwayatBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
-function openTq(){ document.getElementById('tqBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
-function openSejarah(){ document.getElementById('sejarahBox').classList.add('open'); document.getElementById('overlay2').classList.add('show'); }
-function closeAll(){ document.querySelectorAll('.popup').forEach(p=>p.classList.remove('open')); document.getElementById('overlay2').classList.remove('show'); }
-function openOrder(){ let el=document.getElementById('list'); if(el) window.scrollTo({top:el.offsetTop-100, behavior:'smooth'}); addHist('pending','Klik tombol ORDER - Lihat katalog'); }
+function render(){
+  document.getElementById('list').innerHTML=products.filter(p=>curCat==='ALL'||p.cat===curCat).map(p=>
+    '<div class="prod"><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.spec+'</p>'+
+    (p.link?'<button class="btn ungu" onclick="location.href=\''+p.link+'\'">'+p.btn+'</button>'
+           :'<button class="btn" onclick="order(\''+p.name+'\',0)">'+p.btn+'</button>')+'</div>'
+  ).join('');
+}
+function filterCat(c,btn){curCat=c;document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');render()}
+render();
+
+async function order(n,p){
+  addHist('pending','Order '+n+' - Pending');
+  let {error}=await supabaseClient.from('orders').insert([{username:supaUsername,produk:n,harga:p,status:'pending'}]);
+  if(error){alert('Gagal order: '+error.message);return}
+  loadStatsFromSupabase();
+  window.open('https://t.me/nexusst0re?text='+encodeURIComponent('Halo owner! Saya '+uname+' mau order '+n),'_blank');
+}
+async function doLogout(){
+  addHist('login','Logout dari Nexus Store');
+  await supabaseClient.from('online_users').delete().eq('username',supaUsername);
+  localStorage.removeItem('nexus_user');localStorage.removeItem('user');localStorage.removeItem('zuan_user');
+  location.href='index.html';
+}
+
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function openSet(){document.getElementById('setBox').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeSet(){document.getElementById('setBox').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+
+function addHist(type,teks){let h=JSON.parse(localStorage.getItem('nexus_hist')||'[]');h.unshift({type:type,teks:teks,time:new Date().toLocaleString('id-ID')});localStorage.setItem('nexus_hist',JSON.stringify(h.slice(0,50)))}
+function showHist(filter,btn){
+  if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+  let h=JSON.parse(localStorage.getItem('nexus_hist')||'[]');
+  let f=filter==='all'?h:h.filter(x=>x.type===filter);
+  document.getElementById('histList').innerHTML=f.length?f.map(x=>'<div class="hist-item">📋 '+x.teks+'<br><small>'+x.time+' • '+x.type.toUpperCase()+'</small></div>').join(''):'<p style="text-align:center">Belum ada riwayat</p>';
+}
+function openRiwayat(){showHist('all');document.getElementById('riwayatBox').classList.add('open');document.getElementById('overlay2').classList.add('show')}
+function openTq(){document.getElementById('tqBox').classList.add('open');document.getElementById('overlay2').classList.add('show')}
+function openSejarah(){document.getElementById('sejarahBox').classList.add('open');document.getElementById('overlay2').classList.add('show')}
+function closeAll(){document.querySelectorAll('.popup').forEach(p=>p.classList.remove('open'));document.getElementById('overlay2').classList.remove('show')}
+function openOrder(){let el=document.getElementById('list');window.scrollTo({top:el.offsetTop-100,behavior:'smooth'});addHist('pending','Klik tombol ORDER - Lihat katalog')}
 addHist('login','Login ke Nexus Store');
-const PLAYLIST = [{ judul: '01 - Musik 1', file: 'musik1.mp3', artis: 'NEXUS' },{ judul: '02 - Musik 2', file: 'musik2.mp3', artis: 'NEXUS' },{ judul: '03 - Musik 3', file: 'musik3.mp3', artis: 'NEXUS' },];
-let laguAktif = -1; let audioHome = document.getElementById('bgMusicHome'); audioHome.volume = 0.5;
-function renderPlaylist(){ let wrap = document.getElementById('listLagu'); wrap.innerHTML = ''; PLAYLIST.forEach((lagu, i) => { let b = document.createElement('button'); b.className = 'lagu-item' + (i === laguAktif ? ' active' : ''); b.innerHTML = '<span class="lagu-nomor">' + (i+1) + '</span><span style="flex:1">' + lagu.judul + '</span><span>' + (i === laguAktif ? '▶' : '♫') + '</span>'; b.onclick = () => playLagu(i); wrap.appendChild(b); }); }
-function togglePlaylist(){ document.getElementById('playlistPanel').classList.toggle('open'); }
-function playLagu(i){ laguAktif = i; audioHome.src = PLAYLIST[i].file; audioHome.play().then(()=>{ document.getElementById('btnMusikFloat').classList.add('playing'); document.getElementById('btnMusikFloat').innerText = '⏸'; renderPlaylist(); }); }
-function stopMusik(){ audioHome.pause(); audioHome.currentTime = 0; laguAktif = -1; document.getElementById('btnMusikFloat').classList.remove('playing'); document.getElementById('btnMusikFloat').innerText = '♫'; renderPlaylist(); }
+
+const PLAYLIST=[{judul:'01 - Musik 1',file:'musik1.mp3'},{judul:'02 - Musik 2',file:'musik2.mp3'},{judul:'03 - Musik 3',file:'musik3.mp3'}];
+let laguAktif=-1,audioHome=document.getElementById('bgMusicHome');audioHome.volume=.5;
+function renderPlaylist(){
+  document.getElementById('listLagu').innerHTML=PLAYLIST.map((l,i)=>
+    '<button class="lagu-item'+(i===laguAktif?' active':'')+'" onclick="playLagu('+i+')"><span class="lagu-nomor">'+(i+1)+'</span><span style="flex:1">'+l.judul+'</span><span>'+(i===laguAktif?'▶':'♫')+'</span></button>'
+  ).join('');
+}
+function togglePlaylist(){document.getElementById('playlistPanel').classList.toggle('open')}
+function playLagu(i){laguAktif=i;audioHome.src=PLAYLIST[i].file;audioHome.play().then(()=>{let b=document.getElementById('btnMusikFloat');b.classList.add('playing');b.innerText='⏸';renderPlaylist()})}
+function stopMusik(){audioHome.pause();audioHome.currentTime=0;laguAktif=-1;let b=document.getElementById('btnMusikFloat');b.classList.remove('playing');b.innerText='♫';renderPlaylist()}
 renderPlaylist();
+
+try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
 </script>
-<button class="btn-musik-float" id="btnMusikFloat" onclick="togglePlaylist()">♫</button>
-<div class="playlist-panel" id="playlistPanel"><div style="font-size:11px;letter-spacing:2px;color:#FCEE0A;font-weight:900;margin-bottom:8px;text-align:center">▶ NEXUS PLAYLIST // CYBERPUNK</div><div id="listLagu"></div><button class="lagu-stop" onclick="stopMusik()">■ STOP MUSIK</button></div>
 </body>
 </html>
